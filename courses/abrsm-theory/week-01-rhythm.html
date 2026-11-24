@@ -139,6 +139,8 @@ ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
   </div>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap"><div id="test"></div></div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap grid2">
   <div class="card">
     <h2>Watch</h2>
@@ -269,5 +271,162 @@ const LINKS={4:'week-04-clefs.html'};
 document.getElementById('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===1?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('');
 }
 </script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>
+window.TEST = {
+ "course": "abrsm-theory",
+ "courseTitle": "ABRSM Music Theory · Grades 1–5",
+ "week": 1,
+ "title": "Basic rhythm and extreme time values",
+ "questions": [
+  {
+   "prompt": "How many crotchet beats does a semibreve last?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "answer": 2,
+   "explain": "A semibreve (whole note) = 4 crotchet beats."
+  },
+  {
+   "prompt": "What is the US name for a quaver?",
+   "options": [
+    "Quarter note",
+    "Eighth note",
+    "Half note",
+    "16th note"
+   ],
+   "answer": 1,
+   "explain": "Quaver = eighth note. Two quavers make one crotchet."
+  },
+  {
+   "prompt": "How many crotchet beats is this note worth?",
+   "visual": {
+    "type": "glyph",
+    "g": "𝅗𝅥",
+    "dot": true,
+    "alt": "a dotted minim"
+   },
+   "options": [
+    "2",
+    "2½",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "Minim = 2, the dot adds half (1), so 2 + 1 = 3."
+  },
+  {
+   "prompt": "Which rest hangs down from the 4th line of the stave?",
+   "options": [
+    "Minim rest",
+    "Semibreve rest",
+    "Crotchet rest",
+    "Breve rest"
+   ],
+   "answer": 1,
+   "explain": "The semibreve rest hangs from the 4th line; the minim rest sits on the 3rd line."
+  },
+  {
+   "prompt": "How many demisemiquavers fit into one crotchet?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "answer": 2,
+   "explain": "Crotchet → 2 quavers → 4 semiquavers → 8 demisemiquavers."
+  },
+  {
+   "prompt": "How many crotchet beats does a breve last?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "16"
+   ],
+   "answer": 2,
+   "explain": "A breve is twice a semibreve: 8 crotchet beats."
+  },
+  {
+   "prompt": "How many crotchet beats do these tied notes last?",
+   "visual": {
+    "type": "glyph",
+    "g": "𝅘𝅥",
+    "tieTo": "𝅘𝅥𝅮",
+    "alt": "a crotchet tied to a quaver"
+   },
+   "options": [
+    "1",
+    "1½",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explain": "Crotchet (1) + quaver (½) = 1½. A tie adds the two values together."
+  },
+  {
+   "prompt": "In 3/4 time, what does the top number 3 tell you?",
+   "options": [
+    "3 beats in each bar",
+    "Each beat is a dotted note",
+    "The piece has 3 bars",
+    "Play 3 times faster"
+   ],
+   "answer": 0,
+   "explain": "Top number = how many beats in a bar."
+  },
+  {
+   "prompt": "In 3/2 time, what kind of note gets one beat?",
+   "options": [
+    "Crotchet",
+    "Minim",
+    "Quaver",
+    "Semibreve"
+   ],
+   "answer": 1,
+   "explain": "Bottom number 2 = minim (half note) beat."
+  },
+  {
+   "prompt": "Common time (C) is the same as which time signature?",
+   "options": [
+    "2/2",
+    "3/4",
+    "4/4",
+    "2/4"
+   ],
+   "answer": 2,
+   "explain": "C = 4/4. Cut time (¢) = 2/2."
+  },
+  {
+   "prompt": "In 3/8 time, each beat is a …",
+   "options": [
+    "crotchet",
+    "quaver",
+    "minim",
+    "semiquaver"
+   ],
+   "answer": 1,
+   "explain": "Bottom number 8 = quaver (eighth note) beat."
+  },
+  {
+   "prompt": "In 4/2 time, which rest is used for a whole bar of silence?",
+   "options": [
+    "Semibreve rest",
+    "Minim rest",
+    "Breve rest",
+    "Two crotchet rests"
+   ],
+   "answer": 2,
+   "explain": "4/2 has 8 crotchet beats in a bar, so a whole-bar rest is the breve rest."
+  }
+ ]
+};
+</script>
+<script src="../../assets/test.js"></script>
 </body>
 </html>

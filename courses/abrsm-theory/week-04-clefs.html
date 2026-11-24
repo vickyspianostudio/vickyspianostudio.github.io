@@ -109,6 +109,8 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 
 
 
+<section class="band" style="padding-top:0"><div class="wrap"><div id="test"></div></div></section>
+
 <script>
 {
 const L='CDEFGAB',SEMI=[0,2,4,5,7,9,11],CN={C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',B:'B'};
@@ -221,5 +223,230 @@ newQ();
 drawStaff();drawKB();readout();
 }
 </script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>
+window.TEST = {
+ "course": "abrsm-theory",
+ "courseTitle": "ABRSM Music Theory · Grades 1–5",
+ "week": 4,
+ "title": "The stave, treble/bass clefs and ledger lines",
+ "questions": [
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "treble",
+    "note": "E4"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 2,
+   "explain": "Treble lines from the bottom: E G B D F. This is the 1st line."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "treble",
+    "note": "A4"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 5,
+   "explain": "Treble spaces spell F A C E. This is the 2nd space."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "treble",
+    "note": "D5"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 1,
+   "explain": "4th line of the treble stave: E G B D F → D."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "treble",
+    "note": "C4"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 0,
+   "explain": "Middle C, on the ledger line just below the treble stave."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "treble",
+    "note": "G5"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 4,
+   "explain": "The space just above the top line (F) is G."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "bass",
+    "note": "G2"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 4,
+   "explain": "Bass lines from the bottom: G B D F A. This is the 1st line."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "bass",
+    "note": "C3"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 0,
+   "explain": "Bass spaces: A C E G. This is the 2nd space."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "bass",
+    "note": "A3"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 5,
+   "explain": "Top line of the bass stave is A."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "bass",
+    "note": "C4"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 0,
+   "explain": "Middle C, on the ledger line just above the bass stave."
+  },
+  {
+   "prompt": "Name this note.",
+   "visual": {
+    "type": "note",
+    "clef": "bass",
+    "note": "F2"
+   },
+   "options": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "B"
+   ],
+   "answer": 3,
+   "explain": "The space just below the bottom line (G) is F."
+  },
+  {
+   "prompt": "What do the four spaces of the treble stave spell, from the bottom up?",
+   "options": [
+    "F A C E",
+    "E G B D",
+    "A C E G",
+    "G B D F"
+   ],
+   "answer": 0,
+   "explain": "Treble spaces: F A C E."
+  },
+  {
+   "prompt": "Middle C on the treble stave and middle C on the bass stave are …",
+   "options": [
+    "the same key on the piano",
+    "an octave apart",
+    "two different notes called C",
+    "only used in Grade 2"
+   ],
+   "answer": 0,
+   "explain": "Both are C4, the same piano key, written on a ledger line."
+  }
+ ]
+};
+</script>
+<script src="../../assets/test.js"></script>
 </body>
 </html>
