@@ -1,0 +1,55 @@
+/* VOICE: a teacher's own studio site, calm and tidy
+   IDEA: a theory workbook's contents page
+   PICTURE: the 16-week course map as a staircase of weeks
+   COLOUR and TYPE: paper white, ink black, one red accent; Noto Serif + Inter
+   LAYOUT: sidebar with name and nav (top bar on phones), one main column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#e4e2dc,#2c2d30);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.side{background:var(--paper);padding:40px 28px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 40px/1 "Noto Serif",serif}
+.side h1{font:700 22px/1.2 "Noto Serif",serif;margin:0}
+.side h1 a{text-decoration:none}
+.side p{margin:0;color:var(--mute);font-size:14px}
+.nav{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:var(--line)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.side .foot{margin-top:auto;font-size:13px;color:var(--mute)}
+main{padding:clamp(28px,5vw,64px) max(5vw,20px);max-width:900px;width:100%}
+h2{font:700 clamp(28px,4vw,40px)/1.1 "Noto Serif",serif;margin:0 0 .4em;text-wrap:balance}
+h3{font:700 22px/1.25 "Noto Serif",serif;margin:0 0 .3em}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 28px}
+.sec{margin-top:44px}
+.sec>h4{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.post{display:block;text-decoration:none;padding:18px 0;border-bottom:1px solid var(--line)}
+.post:hover h3{color:var(--red)}
+.post p{margin:.2em 0 .5em;color:var(--mute);max-width:66ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute);align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);white-space:nowrap;text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.course{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:20px}
+.weeks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:6px}
+.weeks li>a,.weeks li>.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;min-height:48px;text-decoration:none;background:var(--bg)}
+.weeks li>a{border:1.5px solid var(--red)}
+.weeks li>a:hover{background:var(--hi)}
+.weeks li>.it{color:var(--mute);border:1.5px solid transparent}
+.wk{font-weight:700;font-size:14px;white-space:nowrap}
+.weeks li>a .wk{color:var(--red)}
+.st{font-size:13px;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--red)}
+.empty{color:var(--mute)}
+.edit{background:var(--hi);color:var(--red);padding:2px 6px;border-radius:6px;font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;padding:16px 20px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;font-size:22px}
+  .side .who{flex:1}.side p,.side .foot{display:none}
+  .nav{flex-direction:row;flex-wrap:wrap;margin:0;width:100%}
+  .weeks li>a,.weeks li>.it{grid-template-columns:60px minmax(0,1fr)}.st{grid-column:2}
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicky's Piano Studio</title>
+<meta name="description" content="Interactive course materials for piano and music theory students.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="home" data-root="">
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <main>
+    <h2>Learn music theory by seeing and hearing it</h2>
+    <p class="lead">Lessons you can play with: tap the stave, hear the rhythm, check your answers right away. Made for my students, and for anyone getting ready for an ABRSM theory exam.</p>
+    <p><a class="tag" href="courses/index.html" style="font-size:15px;padding:8px 16px">See all courses →</a></p>
+
+    <div class="sec">
+      <h4>Recently added</h4>
+      <div id="recent"></div>
+    </div>
+    <div class="sec">
+      <h4>Topics</h4>
+      <div class="tags" id="tags"></div>
+    </div>
+  </main>
+</div>
+<script src="assets/courses.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

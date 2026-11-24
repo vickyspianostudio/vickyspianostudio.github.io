@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1: Rhythm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a theory workbook that makes sound
+   IDEA: the note-value tree: one long bar split in half again and again
+   PICTURE: the ladder from breve to demisemiquaver, each row playable, blocks lighting in time
+   COLOUR and TYPE: paper white, ink black, one red for what is sounding; Noto Serif + Inter, Noto Music glyphs
+   LAYOUT: ladder first, then time signatures, dots & ties, quiz, videos and homework */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+/* ladder */
+.lad{display:grid;gap:6px;margin-top:14px}
+.rung{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 64px;gap:12px;align-items:center;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;min-height:56px}
+.rung:hover,.rung.on{border-color:var(--red)}
+.nm{display:flex;gap:10px;align-items:center;line-height:1.2}
+.nm .m{font-size:30px;width:34px;text-align:center}
+.nm b{display:block}.nm span{font-size:13px;color:var(--mute)}
+.blocks{display:flex;gap:2px;height:26px}
+.blocks i{flex:1;background:var(--blk);border-radius:3px}
+.blocks i.lit{background:var(--red)}
+.beats{font-weight:700;text-align:right;white-space:nowrap}
+/* time sig */
+.tsgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:16px}
+.ts{font-family:"Noto Serif",serif;font-weight:700;font-size:64px;line-height:.85;text-align:center;min-width:90px}
+.ts .m{font-size:84px;line-height:1}
+.pulse{display:flex;flex-wrap:wrap;gap:10px}
+.pulse div{width:64px;height:76px;border-radius:12px;background:var(--bg);display:grid;place-items:center;border:2px solid var(--blk);transition:background .08s}
+.pulse div .m{font-size:34px;line-height:1}
+.pulse div small{font-size:12px;color:var(--mute);font-weight:600}
+.pulse div.lit{background:var(--hi);border-color:var(--red)}
+.pulse div.acc small{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.sum{display:flex;gap:2px;height:34px;margin:14px 0 6px}
+.sum div{border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.big{font-family:"Noto Serif",serif;font-size:clamp(30px,5vw,44px);color:var(--red);line-height:1}
+.fb{min-height:1.6em;font-weight:600}.ok{color:#1e8a4c}.no{color:var(--red)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr) 56px}.rung .blocks{grid-column:1/-1;order:3}.tsgrid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← All weeks · Vicky's Piano Studio</a>
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 1 of 16</span><span class="tag b">Mastering the Basics · Rhythm</span>
+  <h1>Basic rhythm and extreme time values</h1>
+  <p class="sub">Every note value is exactly half of the one above it. Tap a row to hear it against a steady crotchet pulse, and watch the blocks light up in time.</p>
+
+  <div class="card">
+    <div class="row" role="group" aria-label="Names">
+      <button data-names="uk" aria-pressed="true">UK names</button>
+      <button data-names="us" aria-pressed="false">US names</button>
+      <button data-show="notes" aria-pressed="true">Notes</button>
+      <button data-show="rests" aria-pressed="false">Rests</button>
+      <span class="note-s" style="margin-left:auto">Beats are counted in crotchets (quarter notes).</span>
+    </div>
+    <div class="lad" id="lad"></div>
+    <p class="note-s" style="margin:12px 0 0">The breve and the demisemiquaver are the “extremes”: one is 8 beats long, the other is ⅛ of a beat. Eight demisemiquavers fit in one crotchet.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Where rests sit on the stave</h2>
+    <p>The two rests that look alike are easy to tell apart by where they sit.</p>
+    <svg id="rests" viewBox="0 0 440 130" style="width:100%" role="img" aria-label="Semibreve rest hangs from the 4th line; minim rest sits on the 3rd line"></svg>
+    <ul>
+      <li><b>Semibreve rest</b> hangs <b>down</b> from the 4th line. It is also used for a whole bar's rest in most time signatures.</li>
+      <li><b>Minim rest</b> sits <b>on top of</b> the 3rd line.</li>
+      <li><b>Breve rest</b> fills the space between the 3rd and 4th lines. It is the whole-bar rest in 4/2 time.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Dots and ties</h2>
+    <p>A <b>dot</b> adds half of the note's value. A <b>tie</b> joins two notes of the same pitch into one longer sound.</p>
+    <div class="row" role="group" aria-label="First note" id="dtA"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="dot" aria-pressed="false">Add a dot</button>
+      <button id="tie" aria-pressed="false">Tie to another note</button>
+    </div>
+    <div class="row" role="group" aria-label="Tied note" id="dtB" style="margin-top:10px" hidden></div>
+    <div class="sum" id="sum"></div>
+    <div class="row"><div class="big" id="dtTotal"></div><button id="dtPlay">▶ Play</button></div>
+    <p class="note-s" id="dtText"></p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Simple time signatures</h2>
+    <p><b>Top number:</b> how many beats in a bar. <b>Bottom number:</b> what kind of note gets one beat (2 = minim, 4 = crotchet, 8 = quaver).</p>
+    <div class="row" role="group" aria-label="Time signature" id="tsBtns"></div>
+    <div class="tsgrid">
+      <div class="ts" id="tsBig" aria-live="polite"></div>
+      <div>
+        <div class="pulse" id="pulse"></div>
+        <p id="tsText" style="margin-top:12px"></p>
+        <div class="row"><button id="tsPlay">▶ Count two bars</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Quick check: how many crotchet beats?</h2>
+    <div class="row" style="align-items:center;gap:24px">
+      <svg id="qsvg" viewBox="0 0 220 110" style="width:220px;max-width:100%" role="img" aria-label="Question"></svg>
+      <div><div id="qtxt" style="font-weight:600"></div><div class="note-s" id="score">Score 0 / 0 · Streak 0</div></div>
+    </div>
+    <div class="row" id="qopts" style="margin-top:12px"></div>
+    <p class="fb" id="qfb" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Watch</h2>
+    <ul>
+      <li><a href="https://youtu.be/IZWGLLGx-2k">Week 1 overview</a></li>
+      <li><a href="https://youtu.be/6dGaEqERoUY">Note and rest names (UK and US)</a></li>
+      <li><a href="https://youtu.be/13UMg6zfRKA">Simple time signatures</a></li>
+      <li><a href="https://youtu.be/4mSVCRPB3cM">Extreme note values, ties and dots</a></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>This week's homework</h2>
+    <ul>
+      <li><b>Theory:</b> Book 1, Exercises 2–7 (pages 2–6)</li>
+      <li><b>Aural, Book 1:</b> 1A No. 3–6 (p. 20) · 1B No. 3–7 (p. 25) · 1C No. 3–6 (p. 28) · 1D No. 3–6 (pp. 33–34)</li>
+    </ul>
+    <p class="note-s" style="margin-top:12px">Next week: double-dotted notes, grouping, compound time, triplets and duplets, starting on an upbeat.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week course</h2>
+  <div class="weeks" id="weeks"></div>
+</div></section>
+
+<script>
+{
+/* ---------- data ---------- */
+const V=[ // glyph, rest glyph, UK, US, beats
+ ['𝅜','𝄺','Breve','Double whole note',8],
+ ['𝅝','𝄻','Semibreve','Whole note',4],
+ ['𝅗𝅥','𝄼','Minim','Half note',2],
+ ['𝅘𝅥','𝄽','Crotchet','Quarter note',1],
+ ['𝅘𝅥𝅮','𝄾','Quaver','Eighth note',.5],
+ ['𝅘𝅥𝅯','𝄿','Semiquaver','16th note',.25],
+ ['𝅘𝅥𝅰','𝅀','Demisemiquaver','32nd note',.125]];
+const frac=b=>({.5:'½',.25:'¼',.125:'⅛',1.5:'1½',.75:'¾',3:'3',.375:'⅜'}[b]??String(b));
+let names='uk',show='notes';
+
+/* ---------- audio ---------- */
+let ac,timers=[];
+const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac};
+function tone(t,f,dur,vol){const a=ctx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}
+const click=(t,acc)=>tone(t,acc?1760:1180,.05,acc?.35:.2);
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+
+/* ---------- ladder ---------- */
+const lad=document.getElementById('lad'),BPM=96,SPB=60/BPM;
+function drawLad(){
+  lad.innerHTML=V.map((v,i)=>{const n=8/v[4];
+    return `<button class="rung" data-i="${i}" aria-label="${v[2]}, ${v[3]}, ${v[4]} beats">
+      <div class="nm"><span class="m" aria-hidden="true">${show==='notes'?v[0]:v[1]}</span><div><b>${names==='uk'?v[2]:v[3]}</b><span>${names==='uk'?v[3]:v[2]}</span></div></div>
+      <div class="blocks">${'<i></i>'.repeat(n)}</div>
+      <div class="beats">${frac(v[4])} ${v[4]===1?'beat':'beats'}</div></button>`}).join('')}
+lad.addEventListener('click',e=>{const r=e.target.closest('.rung');if(!r)return;playRow(+r.dataset.i,r)});
+function playRow(i,r){stopAll();document.querySelectorAll('.rung').forEach(x=>x.classList.toggle('on',x===r));
+  const a=ctx(),t0=a.currentTime+.08,v=V[i],len=v[4]*SPB,n=8/v[4],blocks=r.querySelectorAll('.blocks i'),rest=show==='rests';
+  for(let b=0;b<8;b++)click(t0+b*SPB,b%4===0);
+  for(let k=0;k<n;k++){if(!rest)tone(t0+k*len,523.25,Math.max(.06,len*.92),.22);at((k*len+.08)*1000,()=>{blocks.forEach((x,j)=>x.classList.toggle('lit',j===k))})}
+  at((8*SPB+.1)*1000,()=>blocks.forEach(x=>x.classList.remove('lit')))}
+document.querySelectorAll('[data-names]').forEach(b=>b.onclick=()=>{names=b.dataset.names;document.querySelectorAll('[data-names]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLad()});
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{show=b.dataset.show;document.querySelectorAll('[data-show]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLad()});
+drawLad();
+
+/* ---------- rests on stave ---------- */
+{const y=l=>100-(l-1)*14;let s='';for(let l=1;l<=5;l++)s+=`<line x1="10" x2="430" y1="${y(l)}" y2="${y(l)}" stroke="var(--line)" stroke-width="1.2"/>`;
+ s+=`<line x1="10" x2="430" y1="${y(4)}" y2="${y(4)}" stroke="var(--red)" stroke-width="2.4" opacity=".55"/><line x1="10" x2="430" y1="${y(3)}" y2="${y(3)}" stroke="var(--red)" stroke-width="2.4" opacity=".25"/>`;
+ s+=`<rect x="70" y="${y(4)}" width="30" height="7" fill="var(--ink)"/><text x="85" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Semibreve</text>`;
+ s+=`<rect x="200" y="${y(3)-7}" width="30" height="7" fill="var(--ink)"/><text x="215" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Minim</text>`;
+ s+=`<rect x="330" y="${y(4)}" width="12" height="14" fill="var(--ink)"/><text x="336" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Breve</text>`;
+ s+=`<text x="420" y="${y(4)-4}" text-anchor="end" font-size="10" fill="var(--red)">4th line</text><text x="420" y="${y(3)-4}" text-anchor="end" font-size="10" fill="var(--mute)">3rd line</text>`;
+ document.getElementById('rests').innerHTML=s}
+
+/* ---------- dots and ties ---------- */
+const DT=[1,2,3,4,5]; // indices into V
+let A=2,B=3,dot=false,tie=false;
+const btns=(id,sel,cb)=>{const el=document.getElementById(id);el.innerHTML=DT.map(i=>`<button data-i="${i}" aria-pressed="${i===sel}"><span class="m" style="font-size:22px">${V[i][0]}</span> ${V[i][2]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.i)}};
+btns('dtA',A,i=>{A=i;drawDT()});btns('dtB',B,i=>{B=i;drawDT()});
+function parts(){const a=V[A][4],p=[[V[A][2],a,'var(--ink)']];if(dot)p.push(['dot',a/2,'var(--red)']);if(tie)p.push([V[B][2],V[B][4],'#7a7a76']);return p}
+function drawDT(){const p=parts(),tot=p.reduce((s,x)=>s+x[1],0),scale=100/12;
+  document.getElementById('sum').innerHTML=p.map(x=>`<div style="width:${x[1]*scale}%;background:${x[2]}">${x[1]*scale>7?frac(x[1]):''}</div>`).join('');
+  document.getElementById('dtTotal').textContent=`${frac(tot)} ${tot===1?'beat':'beats'}`;
+  document.getElementById('dtText').textContent=p.map(x=>x[0]==='dot'?`dot (half of ${frac(V[A][4])} = ${frac(x[1])})`:`${x[0]} (${frac(x[1])})`).join(' + ')+` = ${frac(tot)}`;
+  document.getElementById('dtB').hidden=!tie}
+document.getElementById('dot').onclick=e=>{dot=!dot;e.currentTarget.setAttribute('aria-pressed',dot);drawDT()};
+document.getElementById('tie').onclick=e=>{tie=!tie;e.currentTarget.setAttribute('aria-pressed',tie);drawDT()};
+document.getElementById('dtPlay').onclick=()=>{stopAll();const t0=ctx().currentTime+.08,tot=parts().reduce((s,x)=>s+x[1],0);for(let b=0;b<Math.ceil(tot);b++)click(t0+b*SPB,b===0);tone(t0,523.25,tot*SPB*.95,.25)};
+drawDT();
+
+/* ---------- time signatures ---------- */
+const TS=[['2/4',2,4],['3/4',3,4],['4/4',4,4],['C',4,4,'𝄴','Common time = 4/4'],['2/2',2,2],['3/2',3,2],['4/2',4,2],['¢',2,2,'𝄵','Cut time = 2/2'],['3/8',3,8]];
+const UNIT={2:[2,'minim'],4:[3,'crotchet'],8:[4,'quaver']};
+let ts=TS[1];
+document.getElementById('tsBtns').innerHTML=TS.map((t,i)=>`<button data-i="${i}" aria-pressed="${t===ts}" aria-label="${t[4]||t[0]}">${t[3]?`<span class="m" style="font-size:24px">${t[3]}</span>`:t[0]}</button>`).join('');
+document.getElementById('tsBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();ts=TS[+b.dataset.i];document.querySelectorAll('#tsBtns button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTS()};
+function drawTS(){const [lab,top,bot,g,alias]=ts,[ui,un]=UNIT[bot];
+  document.getElementById('tsBig').innerHTML=g?`<span class="m">${g}</span>`:`${top}<br>${bot}`;
+  document.getElementById('pulse').innerHTML=Array.from({length:top},(_,i)=>`<div class="${i?'':'acc'}"><span class="m">${V[ui][0]}</span><small>${i+1}</small></div>`).join('');
+  document.getElementById('tsText').innerHTML=`${alias?`<b>${alias}.</b> `:''}<b>${top}</b> beats in a bar, and each beat is a <b>${un}</b> (${V[ui][3].toLowerCase()}). One full bar = ${top} ${un}s = ${frac(top*V[ui][4])} crotchet beats.`}
+document.getElementById('tsPlay').onclick=()=>{stopAll();const [,top,bot]=ts,spb=bot===8?SPB*.75:bot===2?SPB*1.25:SPB,t0=ctx().currentTime+.08,cells=document.querySelectorAll('#pulse div');
+  for(let k=0;k<top*2;k++){click(t0+k*spb,k%top===0);at((k*spb+.08)*1000,()=>cells.forEach((c,j)=>c.classList.toggle('lit',j===k%top)))}
+  at((top*2*spb+.1)*1000,()=>cells.forEach(c=>c.classList.remove('lit')))};
+drawTS();
+
+/* ---------- quiz ---------- */
+let q,right=0,total=0,streak=0,done=false;
+function newQ(){done=false;const a=1+Math.floor(Math.random()*5),kind=Math.random();let items,txt;
+  if(kind<.4){items=[[a,true]];txt=`Dotted ${V[a][2].toLowerCase()}`}
+  else if(kind<.75){let b=1+Math.floor(Math.random()*5);items=[[a,false],[b,false]];txt=`${V[a][2]} tied to a ${V[b][2].toLowerCase()}`}
+  else{items=[[0,false]];txt='Breve';if(Math.random()<.5){items=[[6,false]];txt='Demisemiquaver'}}
+  const ans=items.reduce((s,[i,d])=>s+V[i][4]*(d?1.5:1),0);q={items,ans,txt};
+  const pool=[.125,.25,.375,.5,.75,1,1.5,2,2.5,3,4,5,6,8].filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[ans,...pool].sort((x,y)=>x-y);
+  let s='',x=50;items.forEach(([i,d],k)=>{s+=`<text class="m" x="${x}" y="78" font-size="56" fill="var(--ink)">${V[i][0]}</text>`;if(d)s+=`<circle cx="${x+40}" cy="70" r="4" fill="var(--ink)"/>`;if(k===0&&items.length>1)s+=`<path d="M${x+14} 88 Q${x+48} 106 ${x+82} 88" fill="none" stroke="var(--red)" stroke-width="3"/>`;x+=70});
+  document.getElementById('qsvg').innerHTML=s;document.getElementById('qtxt').textContent=txt;
+  document.getElementById('qopts').innerHTML=opts.map(o=>`<button data-v="${o}">${frac(o)}</button>`).join('')+'<button data-next="1">Next →</button>';
+  const f=document.getElementById('qfb');f.className='fb';f.textContent='Choose the number of crotchet beats.'}
+document.getElementById('qopts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.next)return newQ();if(done)return;done=true;total++;
+  const ok=+b.dataset.v===q.ans;ok?(right++,streak++):streak=0;const f=document.getElementById('qfb');f.className='fb '+(ok?'ok':'no');
+  f.textContent=ok?`Yes, ${frac(q.ans)} ${q.ans===1?'beat':'beats'}.`:`Not quite. ${q.txt} = ${frac(q.ans)} ${q.ans===1?'beat':'beats'}.`;
+  document.getElementById('score').textContent=`Score ${right} / ${total} · Streak ${streak}`;if(ok)setTimeout(newQ,1300)};
+newQ();
+
+/* ---------- course map ---------- */
+const W=['Basic rhythm','Grouping, triplets, compound time','Irregular metres','Stave, clefs, ledger lines','C clefs, enharmonics, transposing','Major keys, tones & semitones','Minors, technical names, chromatic','Circle of fifths','Diatonic intervals','Any interval','Tonic triad','Primary chords, inversions','Cadences, harmonizing','Terms and articulation','Ornaments, instruments, voices','Music in context'];
+const LINKS={4:'week-04-clefs.html'};
+document.getElementById('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===1?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('');
+}
+</script>
+</body>
+</html>
