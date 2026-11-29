@@ -7,7 +7,8 @@
 window.SITE = {
   name: "Vicky's Piano Studio",
   tagline: "Interactive course materials for piano and music theory students.",
-  initial: "V"
+  initial: "V",
+  email: "vickyspianostudio@gmail.com"
 };
 
 window.COURSES = [

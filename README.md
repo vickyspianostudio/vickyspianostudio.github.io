@@ -57,3 +57,7 @@ Make a new folder under `courses/` (for example `courses/sight-reading/`), then 
 ## 中文简要说明
 
 **上传新课件：**到 `courses/abrsm-theory/` 文件夹 → **Add file → Upload files** → 拖入 .html 文件 → **Commit changes**。然后编辑 `assets/courses.js`，在 `lessons` 列表里加一行（照上面的格式），再 **Commit changes**。大约一分钟后刷新网站就能看到。
+
+## License
+
+© 2026 Vicky's Piano Studio. **All rights reserved.** The course content may be viewed on the website for personal study, but may not be downloaded, copied, republished or adapted, free or paid, without written consent. See [LICENSE](LICENSE) and the site's [terms of use](https://vickyspianostudio.github.io/terms.html). Permission requests: vickyspianostudio@gmail.com.

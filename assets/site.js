@@ -14,7 +14,10 @@ document.getElementById("side").innerHTML = `
   <p>${esc(S.tagline)}</p>
   <nav class="nav" aria-label="Main">${nav.map(([id,href,label]) =>
     `<a href="${root}${href}"${id===page?' aria-current="page"':''}>${label}</a>`).join("")}</nav>
-  <div class="foot">© ${new Date().getFullYear()} ${esc(S.name)}</div>`;
+  <div class="foot">© 2026 ${esc(S.name)}. All rights reserved.<br><a href="${root}terms.html">Terms of use</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div>`;
+
+const main = document.querySelector("main");
+if (main) main.insertAdjacentHTML("beforeend", `<footer class="pfoot">© 2026 ${esc(S.name)}. All rights reserved. <a href="${root}terms.html">Terms of use</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a></footer>`);
 
 /* all lessons, flat */
 const all = C.flatMap(c => c.lessons.map(l => ({...l, course:c, title:c.weeks[l.week-1], href:root + c.folder + l.file})));
