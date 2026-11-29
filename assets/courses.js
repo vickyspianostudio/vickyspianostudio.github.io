@@ -11,10 +11,16 @@ window.SITE = {
   email: "vickyspianostudio@gmail.com"
 };
 
+window.GROUPS = [
+  { id: "ABRSM", title: "ABRSM", note: "Theory exams of the Associated Board of the Royal Schools of Music" },
+  { id: "CM", title: "CM · Certificate of Merit", note: "MTAC Certificate of Merit theory, by level" }
+];
+
 window.COURSES = [
   {
     id: "abrsm-theory",
-    title: "ABRSM Music Theory · Grades 1–5",
+    group: "ABRSM",
+    title: "ABRSM Music Theory Levels 1 to 5",
     summary: "A 16-week visual course for students preparing for ABRSM theory exams. Every week lets you see it, hear it and try it, and ends with an 18-question quiz.",
     folder: "courses/abrsm-theory/",
     weeks: [
@@ -85,5 +91,25 @@ window.COURSES = [
         summary: "The final week brings everything together. Instead of learning new rules, you will hunt for them in real music: keys, intervals, chords, cadences, terms, ornaments, instruments and voices.",
         tags: ["score reading"] }
     ]
-  }
+  },
+
+  /* ---------- CM (MTAC Certificate of Merit) ----------
+     These are placeholders. When a course is ready, upload its pages into
+     its folder and fill in "weeks" (the outline) and "lessons" (the pages
+     that are ready), exactly like the ABRSM course above. */
+  { id: "cm-level-1-2", group: "CM", title: "CM Level 1 & 2",
+    summary: "Certificate of Merit theory for Levels 1 and 2.",
+    folder: "courses/cm-level-1-2/", weeks: [], lessons: [] },
+  { id: "cm-level-3-4", group: "CM", title: "CM Level 3 & 4",
+    summary: "Certificate of Merit theory for Levels 3 and 4.",
+    folder: "courses/cm-level-3-4/", weeks: [], lessons: [] },
+  { id: "cm-level-5-6", group: "CM", title: "CM Level 5 & 6",
+    summary: "Certificate of Merit theory for Levels 5 and 6.",
+    folder: "courses/cm-level-5-6/", weeks: [], lessons: [] },
+  { id: "cm-level-7-8", group: "CM", title: "CM Level 7 & 8",
+    summary: "Certificate of Merit theory for Levels 7 and 8.",
+    folder: "courses/cm-level-7-8/", weeks: [], lessons: [] },
+  { id: "cm-level-9-advanced", group: "CM", title: "CM Level 9 + Advanced",
+    summary: "Certificate of Merit theory for Level 9 and Advanced.",
+    folder: "courses/cm-level-9-advanced/", weeks: [], lessons: [] }
 ];

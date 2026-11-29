@@ -32,7 +32,7 @@ function setup() {
 /* Sends a sample submission to yourself, so you can see the email before students use it. */
 function sendTestEmail() {
   handle_({
-    studio: "Vicky's Piano Studio", course: 'abrsm-theory', courseTitle: 'ABRSM Music Theory · Grades 1–5',
+    studio: "Vicky's Piano Studio", course: 'abrsm-theory', courseTitle: 'ABRSM Music Theory Levels 1 to 5',
     week: 1, title: 'Basic rhythm and extreme time values', student: 'Sample Student', code: '',
     answers: [
       { n: 1, question: 'How many crotchet beats does a semibreve last?', given: '4', correct: '4' },

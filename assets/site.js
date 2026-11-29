@@ -36,12 +36,41 @@ if (tagBox) {
   const tags = [...new Set(all.flatMap(l => l.tags))].sort();
   tagBox.innerHTML = tags.map(t => `<span class="tag">${esc(t)}</span>`).join("");
 }
-const courseBox = document.getElementById("courses");
+const courseURL = c => root + c.folder + "index.html";
+const ready = c => c.lessons.length > 0;
+
+/* course picker: Home and Courses pages */
+const picker = document.getElementById("picker");
+if (picker) {
+  const G = window.GROUPS || [{ id: undefined, title: "" }];
+  picker.innerHTML = G.map(g => {
+    const list = C.filter(c => c.group === g.id);
+    if (!list.length) return "";
+    return `<section class="grp"><h4>${esc(g.title)}</h4>${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}
+      <div class="cards">${list.map(c => `<a class="card${ready(c) ? "" : " soon"}" href="${esc(courseURL(c))}">
+        <span class="badge">${esc(c.group || "")}</span>
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.summary)}</p>
+        <span class="go">${ready(c) ? `${c.lessons.length} of ${c.weeks.length} weeks ready · Start →` : "Coming soon"}</span>
+      </a>`).join("")}</div></section>`;
+  }).join("");
+}
+
+/* one course: courses/<id>/index.html */
+const courseBox = document.getElementById("course");
 if (courseBox) {
-  courseBox.innerHTML = C.map(c => {
+  const c = C.find(x => x.id === document.body.dataset.course);
+  if (!c) { courseBox.innerHTML = `<p class="empty">Course not found. <a href="${root}courses/index.html">See all courses</a>.</p>`; }
+  else {
+    document.title = `${c.title} · ${S.name}`;
     const done = new Map(c.lessons.map(l => [l.week, l]));
-    return `<section class="course" id="${esc(c.id)}">
-      <h3>${esc(c.title)}</h3><p class="lead" style="margin:0">${esc(c.summary)}</p>
+    const head = `<p class="crumb"><a href="${root}courses/index.html">← All courses</a></p>
+      <span class="badge">${esc(c.group || "")}</span><h2>${esc(c.title)}</h2><p class="lead">${esc(c.summary)}</p>`;
+    if (!c.weeks.length) {
+      courseBox.innerHTML = head + `<div class="course"><h3>Coming soon</h3>
+        <p style="margin:0">The lessons for this course are being prepared. Check back soon, or ask your teacher when it will open.</p></div>`;
+    } else {
+      courseBox.innerHTML = head + `<section class="course">
       <div class="bar" role="img" aria-label="${done.size} of ${c.weeks.length} weeks ready"><i style="width:${done.size/c.weeks.length*100}%"></i></div>
       <p class="meta" style="margin:6px 0 0">${done.size} of ${c.weeks.length} weeks ready</p>
       <ol class="weeks">${c.weeks.map((w,i) => {
@@ -49,6 +78,7 @@ if (courseBox) {
         return l ? `<li><a href="${esc(root + c.folder + l.file)}">${inner}<span class="st">Open →</span></a></li>`
                  : `<li><div class="it">${inner}<span class="st">Coming soon</span></div></li>`;
       }).join("")}</ol></section>`;
-  }).join("");
+    }
+  }
 }
 }

@@ -27,22 +27,36 @@ Every week ends with an 18-question quiz. When a student types their name and pr
   ```html
   <script src="../../assets/test-config.js"></script>
   <script src="../../assets/worksheet.js"></script>
-  <script>window.QUIZ_META={"course":"abrsm-theory","courseTitle":"ABRSM Music Theory · Grades 1–5","week":17,"title":"..."};</script>
+  <script>window.QUIZ_META={"course":"abrsm-theory","courseTitle":"ABRSM Music Theory Levels 1 to 5","week":17,"title":"..."};</script>
   <script src="../../assets/quiz-bridge.js"></script>
   ```
 
   and its quiz questions are exposed as `window.__QZ`.
 
-## Starting a new course
+## The courses
 
-Make a new folder under `courses/` (for example `courses/sight-reading/`), then copy the whole `{ id: ..., title: ..., lessons: [...] }` block in `assets/courses.js` and change the title, folder and week list.
+The Courses page lets students pick a course; each course has its own page at `courses/<course-id>/`.
+
+| Course | Folder | Status |
+| --- | --- | --- |
+| ABRSM Music Theory Levels 1 to 5 | `courses/abrsm-theory/` | 16 weeks |
+| CM Level 1 & 2 | `courses/cm-level-1-2/` | placeholder |
+| CM Level 3 & 4 | `courses/cm-level-3-4/` | placeholder |
+| CM Level 5 & 6 | `courses/cm-level-5-6/` | placeholder |
+| CM Level 7 & 8 | `courses/cm-level-7-8/` | placeholder |
+| CM Level 9 + Advanced | `courses/cm-level-9-advanced/` | placeholder |
+
+**Filling in a CM course:** upload its lesson pages into its folder, then in `assets/courses.js` find that course and fill in `weeks` (the full outline, one title per week) and `lessons` (one entry per page that is ready, same format as the ABRSM lessons). Its page switches from "Coming soon" to the week list automatically.
+
+**A brand-new course:** copy one of the CM folders (it only holds `index.html`), change `data-course="..."` in that file to the new id, and add a matching entry in `assets/courses.js`.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home page: intro, recently added lessons, topics |
-| `courses/index.html` | All courses with the week-by-week list |
+| `courses/index.html` | Course picker |
+| `courses/<course-id>/index.html` | One course's week-by-week list |
 | `about.html` | About and contact (edit the highlighted line) |
 | `assets/courses.js` | **The only file you edit to add lessons** |
 | `assets/site.css`, `assets/site.js` | Look and layout of the site |
