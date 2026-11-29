@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM Week 14: Time Signatures & Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a theory workbook that makes sound
+   IDEA: beats can be split into smaller counts; an upbeat borrows a few beats from the last measure
+   PICTURE: staff + keyboard that light up and play together
+   COLOUR and TYPE: paper white, ink black, one red for what matters; Noto Serif + Inter, Noto Music clefs
+   LAYOUT: video, interactive explainers, practice, 18-question quiz, course map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a);--gold:#f2b33d;--blue:#3a7bd5;--green:#1e8a4c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.band+.band{padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:52px;padding:0 10px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px;margin-top:16px;max-width:760px}
+.staffbox svg{width:100%;display:block}
+.big{font-family:"Noto Serif",serif;font-size:clamp(28px,4.6vw,42px);color:var(--red);line-height:1}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;margin-top:16px}
+.kb{position:relative;height:120px;margin-top:12px;user-select:none}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s}
+.kb .w{height:120px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:74px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .bl{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)}
+.kb .play{outline:4px solid var(--gold);outline-offset:-4px}
+.kb .cnt{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--gold);color:#151515;display:grid;place-items:center;font-size:13px;font-weight:800}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.fb{min-height:1.6em;font-weight:600}.ok{color:var(--green)}.no{color:var(--red)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:14px;background:var(--hi);color:var(--red)}
+.pill.g{background:light-dark(#e3f3ea,#1d3a2a);color:var(--green)}.pill.b{background:light-dark(#e1ebfa,#1f2c44);color:var(--blue)}.pill.k{background:var(--blk);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--blk);vertical-align:top}.tbl th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.flash{min-height:150px;border-radius:16px;background:var(--bg);border:2px solid var(--blk);display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;font-size:20px}
+.flash b{font-family:"Noto Serif",serif;font-size:28px}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+.weeks .lv{border:none;font-weight:700;color:var(--mute);padding-left:0}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:200px;background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg.wide{width:min(100%,420px)}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true],button.right{border-color:var(--green);background:#e3f3ea;color:#145c33}.qz button.wrong,.qz button.wrong[aria-pressed=true],button.wrong{border-color:var(--red);background:var(--hi);color:var(--red)}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style></head>
+<body>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← CM Level 3 &amp; 4 · all weeks</a>
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 14 of 16</span><span class="tag b">CM Level 4 · Lesson 12 &amp; Review</span>
+  <h1>Time signatures, upbeats and Level 4 review</h1>
+  <p class="sub">The bottom number of the time signature tells which note gets one beat, so it also tells you how to <b>count the divisions</b> of the beat. An <b>upbeat</b> is an incomplete measure at the start of a piece.</p>
+  <div class="card"><h2>Watch</h2><ul><li><a href="https://youtu.be/oNbwSK-Eba4">Week 14: Time signatures, upbeat and review</a></li></ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>Count the divisions</h2>
+    <div class="row" id="tsb" role="group" aria-label="Time signature"></div>
+    <p id="tsx" style="margin-top:12px"></p>
+    <div id="rh" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:12px"><button id="rp">▶ Play and count</button></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>The upbeat</h2>
+    <p>The piece starts with only part of a measure: the <b>upbeat</b> (pickup). The <b>last measure</b> is short by the same amount, so together they make one full measure.</p>
+    <div class="row" id="ub" role="group" aria-label="Example"></div>
+    <div id="uv" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:12px"><button id="up" class="pri">▶ Play with the beat</button></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap grid2">
+  <div class="card"><h2>Level 4 review cards</h2><p class="note-s" style="margin-top:0">Lessons 1–11, with the revised definitions.</p><div id="cards"></div></div>
+  <div class="card"><h2>Practice</h2><p class="note-s" style="margin-top:0">These don't count.</p><div id="prac"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>Week 14 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week CM theory course (Levels 3 &amp; 4)</h2>
+  <div class="weeks" id="weeks"></div>
+  <p class="note-s" style="margin-top:14px">Next week: advanced signs and terms, trills and transposition.</p>
+  <div class="row" id="wnav" style="margin-top:10px;gap:18px"></div>
+</div></section>
+<div style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap"><a href="week-13-dominant-7th-and-cadences.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">← Week 13</a><a href="week-15-terms-and-transposition.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">Week 15 →</a></div>
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{
+/* ===== shared music library ===== */
+const $=id=>document.getElementById(id);
+const SH='FCGDAEB',FL='BEADGCF',LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const SHARPKEYS=['C','G','D','A','E','B','F♯','C♯'],FLATKEYS=['F','B♭','E♭','A♭','D♭','G♭','C♭'];
+const MAJ=[...SHARPKEYS.map((k,n)=>({k,type:'#',n})),...FLATKEYS.map((k,i)=>({k,type:'b',n:i+1}))];
+const AS={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'};
+const MAJSTEPS=[2,2,1,2,2,2,1],NAT=[2,1,2,2,1,2,2],HAR=[2,1,2,2,1,3,1];
+const parse=k=>({l:k[0].toUpperCase(),a:(k.match(/♯/g)||[]).length-(k.match(/♭/g)||[]).length+(k.includes('𝄪')?2:0)});
+const nm=n=>n.l+AS[n.a];
+const mk=(name,o)=>{const t=parse(name);return {l:t.l,a:t.a,o,m:12*(o+1)+BASE[t.l]+t.a}};
+const majKey=k=>MAJ.find(x=>x.k===k);
+function spell(tonic,steps,oct=4){const t=parse(tonic);let o=oct,m=12*(o+1)+BASE[t.l]+t.a;if(oct===4&&m<60){o=5;m+=12}
+  let li=LET.indexOf(t.l);const out=[{l:t.l,a:t.a,o,m}];
+  steps.forEach(s=>{m+=s;li++;if(li===7){li=0;o++}const L=LET[li];out.push({l:L,a:m-(12*(o+1)+BASE[L]),o,m})});return out}
+// note a given number of letters up with a given number of semitones
+function up(n,num,semis){let li=LET.indexOf(n.l)+(num-1),o=n.o+Math.floor(li/7);li%=7;const L=LET[li],m=n.m+semis;return {l:L,a:m-(12*(o+1)+BASE[L]),o,m}}
+function down(n,num,semis){let li=LET.indexOf(n.l)-(num-1),o=n.o;while(li<0){li+=7;o--}const L=LET[li],m=n.m-semis;return {l:L,a:m-(12*(o+1)+BASE[L]),o,m}}
+const relMinor=key=>{const s=spell(key.k,MAJSTEPS)[5];return {l:s.l,a:s.a,name:s.l.toLowerCase()+AS[s.a]}};
+const MIN=MAJ.map(k=>({...relMinor(k),maj:k}));
+const sigOf=(type,n)=>{const set=(type==='#'?SH:FL).slice(0,n);return l=>set.includes(l)?(type==='#'?1:-1):0};
+const PERF={1:0,4:5,5:7,8:12},MAJI={2:2,3:4,6:9,7:11},ORD=['','unison','2nd','3rd','4th','5th','6th','7th','8th (octave)'];
+function ivName(a,b){let num=(b.o*7+LET.indexOf(b.l))-(a.o*7+LET.indexOf(a.l))+1,s=b.m-a.m;
+  if(num in PERF){const d=s-PERF[num];return {num,q:d===0?'Perfect':d===1?'Augmented':d===-1?'diminished':'?',ab:(d===0?'P':d===1?'A':d===-1?'d':'?')+num,s}}
+  const d=s-MAJI[num];return {num,q:d===0?'Major':d===-1?'minor':d===1?'Augmented':d===-2?'diminished':'?',ab:(d===0?'M':d===-1?'m':d===1?'A':d===-2?'d':'?')+num,s}}
+function triadQ(r,t,f){const a=t.m-r.m,b=f.m-r.m;return a===4&&b===7?'Major':a===3&&b===7?'minor':a===3&&b===6?'diminished':a===4&&b===8?'Augmented':'?'}
+const QSYM={Major:'',minor:'m',diminished:'°',Augmented:'+'};
+const ROMAN=['I','II','III','IV','V','VI','VII'];
+const romanOf=(deg,q)=>{const r=ROMAN[deg];return q==='Major'?r:q==='minor'?r.toLowerCase():q==='diminished'?r.toLowerCase()+'°':r+'+'};
+// triad on scale degree from a 2-octave scale
+function triadOn(sc,deg){return [sc[deg],sc[deg+2],sc[deg+4]]}
+const oct=(n,k)=>({...n,o:n.o+k,m:n.m+12*k});
+
+/* ----- staff drawing ----- */
+const POS={treble:{'#':[8,5,9,6,3,7,4],b:[4,7,3,6,2,5,1]},bass:{'#':[6,3,7,4,1,5,2],b:[2,5,1,4,0,3,-1]}};
+function sharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/>
+  <polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/>
+  <polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function flat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/>
+  <path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+function natural(x,y,S,c){const t=.11*S,a=x-.25*S,b=x+.25*S;
+  return `<g fill="${c}"><rect x="${a-t/2}" y="${y-1.3*S}" width="${t}" height="${1.75*S}"/><rect x="${b-t/2}" y="${y-.45*S}" width="${t}" height="${1.75*S}"/>
+  <polygon points="${a},${y-.25*S} ${b},${y-.45*S} ${b},${y-.2*S} ${a},${y}"/><polygon points="${a},${y+.3*S} ${b},${y+.1*S} ${b},${y+.35*S} ${a},${y+.55*S}"/></g>`}
+function dsharp(x,y,S,c){const r=.38*S;return `<g stroke="${c}" stroke-width="${.16*S}" stroke-linecap="round"><line x1="${x-r}" y1="${y-r}" x2="${x+r}" y2="${y+r}"/><line x1="${x-r}" y1="${y+r}" x2="${x+r}" y2="${y-r}"/></g>`}
+function dflat(x,y,S,c){return flat(x-.35*S,y,S,c)+flat(x+.35*S,y,S,c)}
+const ACC={1:sharp,'-1':flat,0:natural,2:dsharp,'-2':dflat};
+const clefG=(c,S,y)=>c==='treble'?`<text class="m" x="${S*.75}" y="${y(2)+S*1.2}" font-size="${3.7*S}" fill="var(--ink)">𝄞</text>`:`<text class="m" x="${S*.75}" y="${y(6)+S*2.45}" font-size="${3.7*S}" fill="var(--ink)">𝄢</text>`;
+const posIn=(n,clef)=>clef==='treble'?(n.o-4)*7+LET.indexOf(n.l)-2:(n.o-2)*7+LET.indexOf(n.l)-4;
+/* staff({clef:'treble'|'bass'|'grand', sig:{type,n}, time:[3,4], cols:[{notes,hl:[i],color,label,top,stem,open,glow,bar}], S, dx, steps, width}) */
+function staff(o){const S=o.S||12,clefs=o.clef==='grand'?['treble','bass']:[o.clef||'treble'],gap=o.clef==="grand"?4.6*S:0,top0=o.topPad!=null?o.topPad*S:4*S;
+  const sig=o.sig||{type:'#',n:0},sigA=sigOf(sig.type,sig.n),sdx=1.08*S,sx=4.6*S;
+  let x0=5.2*S+(sig.n?sig.n*sdx+.5*S:0);if(o.time)x0+=2.4*S;
+  const dx=o.dx||3.1*S,cols=o.cols||[];let xs=[],x=x0;cols.forEach(c=>{if(c.bar){xs.push(x+.4*S);x+=2.2*S}else{xs.push(x+1.7*S);x+=dx}});
+  const W=o.width||x+1.4*S,staffTop=ci=>top0+ci*(4*S+gap),bot=ci=>staffTop(ci)+4*S,H=bot(clefs.length-1)+(o.steps?5*S:o.bottomPad!=null?o.bottomPad*S:3.2*S)+(cols.some(c=>c.label)?1.2*S:0);
+  let s='';
+  clefs.forEach((c,ci)=>{const t=staffTop(ci),y=p=>bot(ci)-p*S/2;
+    for(let l=0;l<5;l++)s+=`<line x1="${S*.3}" x2="${W-S*.2}" y1="${t+l*S}" y2="${t+l*S}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+    s+=clefG(c,S,y);for(let i=0;i<sig.n;i++)s+=(sig.type==='#'?sharp:flat)(sx+i*sdx,y(POS[c][sig.type][i]),S,'var(--ink)');
+    if(o.time)s+=`<text x="${x0-1.6*S}" y="${t+1.85*S}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.3*S}" fill="var(--ink)">${o.time[0]}</text><text x="${x0-1.6*S}" y="${t+3.85*S}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.3*S}" fill="var(--ink)">${o.time[1]}</text>`});
+  if(clefs.length>1)s+=`<line x1="${S*.3}" x2="${S*.3}" y1="${top0}" y2="${bot(1)}" stroke="var(--line)" stroke-width="${S*.14}"/>`;
+  s+=`<line x1="${W-S*.25}" x2="${W-S*.25}" y1="${top0}" y2="${bot(clefs.length-1)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;
+  cols.forEach((c,i)=>{const X=xs[i];
+    if(c.bar){s+=`<line x1="${X}" x2="${X}" y1="${top0}" y2="${bot(clefs.length-1)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;return}
+    if(c.glow)s+=`<rect x="${X-1.6*S}" y="${top0-2*S}" width="${3.2*S}" height="${bot(clefs.length-1)-top0+4*S}" rx="${S*.6}" fill="var(--gold)" opacity=".3"/>`;
+    const notes=(c.notes||[]).map((n,j)=>{const ci=clefs.length>1?(n.staff!=null?n.staff:(n.m>=60?0:1)):0,cl=clefs[ci],p=posIn(n,cl);return {n,j,ci,p,y:bot(ci)-p*S/2,col:(c.hl||[]).includes(j)?'var(--red)':(c.colors&&c.colors[j])||c.color||'var(--ink)'}});
+    // ledger lines
+    notes.forEach(q=>{const yy=pp=>bot(q.ci)-pp*S/2,ext=1.05*S;for(let pp=-2;pp>=q.p;pp-=2)s+=`<line x1="${X-ext}" x2="${X+ext+(q.shift?1.3*S:0)}" y1="${yy(pp)}" y2="${yy(pp)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;for(let pp=10;pp<=q.p;pp+=2)s+=`<line x1="${X-ext}" x2="${X+ext}" y1="${yy(pp)}" y2="${yy(pp)}" stroke="var(--line)" stroke-width="${S*.1}"/>`});
+    // seconds: shift upper note right
+    const byStaff=[...notes].sort((a,b)=>a.ci-b.ci||a.p-b.p);for(let k=1;k<byStaff.length;k++){const a=byStaff[k-1],b=byStaff[k];if(a.ci===b.ci&&b.p-a.p===1&&!a.shift)b.shift=true}
+    const accCols=[];[...notes].sort((a,b)=>a.y-b.y).forEach(q=>{const show=q.n.acc!=null?q.n.acc:q.n.a!==sigA(q.n.l);if(!show)return;let col=0;while(accCols.some(z=>z.col===col&&Math.abs(z.y-q.y)<2.6*S))col++;accCols.push({col,y:q.y});s+=ACC[q.n.a](X-1.6*S-col*1.1*S,q.y,S,q.col)});
+    notes.forEach(q=>{const hx=X+(q.shift?1.3*S:0);
+      s+=c.open?`<ellipse cx="${hx}" cy="${q.y}" rx="${.62*S}" ry="${.42*S}" transform="rotate(-20 ${hx} ${q.y})" fill="none" stroke="${q.col}" stroke-width="${.22*S}"/>`:`<ellipse cx="${hx}" cy="${q.y}" rx="${.66*S}" ry="${.44*S}" transform="rotate(-20 ${hx} ${q.y})" fill="${q.col}"/>`;
+      if(c.stem&&notes.length===1){const upS=q.p<4;s+=upS?`<line x1="${hx+.6*S}" x2="${hx+.6*S}" y1="${q.y-.1*S}" y2="${q.y-3.4*S}" stroke="${q.col}" stroke-width="${.12*S}"/>`:`<line x1="${hx-.6*S}" x2="${hx-.6*S}" y1="${q.y+.1*S}" y2="${q.y+3.4*S}" stroke="${q.col}" stroke-width="${.12*S}"/>`}});
+    if(c.label!=null)s+=`<text x="${X}" y="${bot(clefs.length-1)+(o.labelY||2.8)*S}" text-anchor="middle" font-size="${(c.lsize||1)*S}" font-weight="700" fill="${c.lcolor||c.color||'var(--ink)'}" font-family="Inter,sans-serif">${c.label}</text>`;
+    if(c.top!=null)s+=`<text x="${X}" y="${top0-1.6*S}" text-anchor="middle" font-size="${S}" font-weight="700" fill="${c.tcolor||'var(--red)'}" font-family="Inter,sans-serif">${c.top}</text>`});
+  if(o.steps)o.steps.forEach((st,i)=>{if(st==null)return;const a=xs[i],b=xs[i+1],xx=(a+b)/2,w=(b-a),yb=bot(clefs.length-1)+4.2*S,lab=st===1?'H':st===2?'W':st===3?'1½':st,c=st===2?'var(--mute)':'var(--red)';
+    s+=`<path d="M${xx-w*.38},${yb-.8*S} Q${xx},${yb+.3*S} ${xx+w*.38},${yb-.8*S}" fill="none" stroke="${c}" stroke-width="${S*.1}"/><text x="${xx}" y="${yb+1.3*S}" text-anchor="middle" font-size="${S}" font-weight="800" fill="${c}" font-family="Inter,sans-serif">${lab}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-width:${Math.round(W*(o.maxScale||2.2))}px" role="img" aria-label="${o.aria||'music notation'}">${s}</svg>`}
+const sigSVG=(type,n,clef='treble',S=10)=>staff({clef,sig:{type,n},S,cols:[],width:Math.max(4.6*S+7*1.08*S+1.2*S,6.6*S),bottomPad:2.6*S/S,topPad:3});
+
+/* ----- keyboard ----- */
+const WH=[0,2,4,5,7,9,11],BL={1:0,3:1,6:3,8:4,10:5};
+function makeKB(el,startOct=4,nOct=2){el.dataset.lo=12*(startOct+1);const nW=nOct*7+1,lo=12*(startOct+1);let h='';
+  for(let i=0;i<nW;i++){const m=lo+12*Math.floor(i/7)+WH[i%7];h+=`<div class="w" data-m="${m}" style="left:${i/nW*100}%;width:${100/nW}%"></div>`}
+  for(let o=0;o<nOct;o++)for(const [pc,wi] of Object.entries(BL)){const m=lo+12*o+ +pc,left=(o*7+wi+1)/nW*100-100/nW*.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*.62}%"></div>`}
+  el.innerHTML=h}
+function clearKB(el){el.querySelectorAll('[data-m]').forEach(e=>{e.className=e.className.split(' ')[0];e.innerHTML=''})}
+function markKB(el,notes,cls=()=>'',lab=nm){clearKB(el);notes.forEach((n,i)=>{const e=el.querySelector(`[data-m="${n.m}"]`);if(!e)return;e.classList.add('in');const c=cls(n,i);if(c)e.classList.add(c);e.insertAdjacentHTML('beforeend',`<span>${lab(n,i)}</span>`)})}
+
+/* ----- audio ----- */
+let ac,timers=[];
+const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,dur,vol=.2){const a=ctx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}
+const click=(t,acc)=>tone(t,acc?1760:1180,.05,acc?.35:.2);
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.play').forEach(e=>e.classList.remove('play'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+/* seq: [{ms:[midi..], dur:sec, vol}] played back to back; onStep(i) then onStep(-1) at end */
+function playSeq(seq,onStep=()=>{},gapF=.95){stopAll();const t0=ctx().currentTime+.06;let t=0;
+  seq.forEach((e,i)=>{const v=(e.vol||.22)/Math.sqrt(Math.max(1,e.ms.length));e.ms.forEach(m=>tone(t0+t,hz(m),e.dur*(e.legato?1.02:gapF)*(e.staccato?.35:1),v*(e.acc?1.8:1)));const tt=t;at(tt*1000+60,()=>onStep(i));t+=e.dur});
+  at(t*1000+150,()=>onStep(-1));return t}
+function glowKB(el,ms){el.querySelectorAll('.play').forEach(e=>e.classList.remove('play'));(ms||[]).forEach(m=>el.querySelector(`[data-m="${m}"]`)?.classList.add('play'))}
+
+/* ----- UI helpers ----- */
+function btnRow(id,items,cur,cb){const el=$(id);el.innerHTML=items.map(it=>{const [v,l]=Array.isArray(it)?it:[it,it];return `<button data-v="${v}" aria-pressed="${v==cur}">${l}</button>`}).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)}}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const qimg=(h,wide)=>`<div class="qimg${wide?' wide':''}">${h}</div>`;
+/* practice widget: gen() -> {html, opts:[..], ans, why} */
+function practice(id,gen){const box=$(id);let cur,done,r=0,t=0;
+  box.innerHTML=`<div class="staffbox pq" style="margin-top:0"></div><div class="row po" style="margin-top:12px" role="group"></div><p class="fb pf" aria-live="polite" style="margin-top:10px"></p><div class="row"><button class="pn">Next one ▸</button><span class="note-s ps"></span></div>`;
+  const q=box.querySelector('.pq');q.style.maxWidth='460px';const po=box.querySelector('.po'),pf=box.querySelector('.pf');
+  function next(){cur=gen();done=false;q.innerHTML=cur.html;po.innerHTML=shuffle(cur.opts).map(o=>`<button data-o="${o}">${o}</button>`).join('');pf.textContent='';pf.className='fb pf'}
+  po.onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;t++;const ok=b.dataset.o===cur.ans;if(ok)r++;po.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.o===cur.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    if(cur.after)q.innerHTML=cur.after;pf.className='fb pf '+(ok?'ok':'no');pf.textContent=(ok?'✓ Yes! ':`✗ It's ${cur.ans}. `)+(cur.why||'');box.querySelector('.ps').textContent=`${r} / ${t} correct`;if(cur.play)cur.play()};
+  box.querySelector('.pn').onclick=next;next()}
+/* flashcards: [[front, back]] */
+function flashcards(id,cards){const box=$(id);let i=0,back=false,order=shuffle(cards.map((_,k)=>k));
+  box.innerHTML=`<div class="flash fc" role="button" tabindex="0" aria-live="polite"></div><div class="row" style="margin-top:12px"><button class="fp">◂ Back</button><button class="ff pri">Flip</button><button class="fn">Next ▸</button><span class="note-s fi"></span></div>`;
+  const f=box.querySelector('.fc'),draw=()=>{const c=cards[order[i]];f.innerHTML=back?`<div>${c[1]}</div>`:`<b>${c[0]}</b>`;f.style.borderColor=back?'var(--red)':'';box.querySelector('.fi').textContent=`Card ${i+1} of ${cards.length}`};
+  const flip=()=>{back=!back;draw()};f.onclick=flip;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};box.querySelector('.ff').onclick=flip;
+  box.querySelector('.fn').onclick=()=>{i=(i+1)%cards.length;back=false;draw()};box.querySelector('.fp').onclick=()=>{i=(i-1+cards.length)%cards.length;back=false;draw()};draw()}
+
+/* ----- quiz ----- */
+function initQuiz(Q0){const QZ=Q0.map(q=>{if(q[2].length<4||q[2].every(o=>/^[\d½ ]+$/.test(o)))return q;const ord=shuffle(q[2].map((_,i)=>i));return [q[0],q[1],ord.map(i=>q[2][i]),ord.indexOf(q[3]),q[4]]});const qz=$('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+  const draw=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]||''}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');$('qwarn').textContent=''};
+  $('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=$('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    submitted=true;w.textContent='';let score=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]].replace(/<[^>]+>/g,'')+'. ')+q[4]});
+    const n=$('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=$('qres');
+    r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${n?`<b>${n.replace(/[<>&]/g,'')}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('qreset').onclick=()=>{submitted=false;ans.fill(-1);draw();$('qres').hidden=true;$('qwarn').textContent=''};draw()}
+
+/* ----- course map ----- */
+const WEEKS=['Key signatures','Scales: major & minor','Intervals & triads','Triad inversions','Primary triads & cadences','Review: Lessons 1–8','Time signatures & terms','Motive & Level 3 test',
+ 'Scales & key signatures','Minor intervals & diminished triads','Inversions in music','Primary & secondary triads','Dominant 7th & cadences','Time signatures & review','Terms & transposition','Motive, history & final test'];
+function courseMap(CUR,LINKS){$('weeks').innerHTML='<span class="lv">Level 3</span>'+WEEKS.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return (n===9?'<span class="lv" style="flex-basis:100%;height:0;padding:0;margin:0"></span><span class="lv">Level 4</span>':'')+(n===CUR?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`)}).join('');
+  const nav=$('wnav');if(nav)nav.innerHTML=(LINKS[CUR-1]?`<a href="${LINKS[CUR-1]}">← Week ${CUR-1}</a>`:'')+(LINKS[CUR+1]?`<a href="${LINKS[CUR+1]}">Week ${CUR+1} →</a>`:'')}
+
+/* ===== week 14 ===== */
+
+const GL={4:'𝅝',3:'𝅗𝅥.',2:'𝅗𝅥',1.5:'𝅘𝅥.',1:'𝅘𝅥',.5:'𝅘𝅥𝅮',.25:'𝅘𝅥𝅯'};
+const RH={'2/4':[[1,.5,.5],[.25,.25,.25,.25,1]],'3/4':[[2,1],[1,.5,.5,1]],'4/4':[[1,1,.5,.5,1],[3,1]],'6/8':[[1.5,.5,.5,.5],[1,.5,1.5]],'2/2':[[2,1,1],[4]]};
+const UNIT={4:1,8:.5,2:2},UN={4:'quarter note',8:'eighth note',2:'half note'};
+let ts='4/4';
+const lab=(pos,u)=>{const b=pos/u,f=b-Math.floor(b);return f===0?String(Math.floor(b)+1):f===.5?'&':f===.25?'e':'a'};
+function rhDraw(hi=-1){const [top,bot]=ts.split('/').map(Number),u=UNIT[bot],ms=RH[ts];let k=0;
+  $('tsx').innerHTML=`<b>${ts}</b>: ${top} beats in a measure, the <b>${UN[bot]}</b> gets one beat. ${bot===8?'An eighth note = 1 count, a quarter note = 2, a dotted quarter = 3.':bot===2?'A half note = 1 count, a quarter note = ½ (“&”), a whole note = 2.':'A quarter note = 1 count, eighth notes = “1 &”, sixteenth notes = “1 e & a”.'}`;
+  $('rh').innerHTML=`<div style="display:flex;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)">`+ms.map((m,mi)=>{let pos=0;return `<div style="flex:1;display:flex;${mi?'border-left:2px solid var(--line)':''}">`+m.map(d=>{const c=lab(pos,u),i=k++;pos+=d;return `<div style="flex:${d};min-width:0;text-align:center;padding:8px 2px;${i===hi?'background:var(--hi)':''}"><div class="m" style="font-size:30px;line-height:1.3">${GL[d]}</div><div style="font-weight:800;color:${/\d/.test(c)?'var(--red)':'var(--mute)'}">${c}</div></div>`}).join('')+'</div>'}).join('')+'</div>'}
+btnRow('tsb',Object.keys(RH),ts,v=>{ts=v;rhDraw()});rhDraw();
+$('rp').onclick=()=>{const [top,bot]=ts.split('/').map(Number),u=UNIT[bot],spq=.5,flat=RH[ts].flat(),t0=ctx().currentTime+.08;stopAll();
+  const beatSec=u*spq,total=RH[ts].length*top;for(let b=0;b<total;b++)click(t0+b*beatSec,b%top===0||(bot===8&&b%3===0));
+  let t=0;const notes=[67,69,71,72,74,72,71,69,67,65];flat.forEach((d,i)=>{tone(t0+t,hz(notes[i%notes.length]),d*spq*.9,.18);at((t+.08)*1000,()=>rhDraw(i));t+=d*spq});at((t+.2)*1000,()=>rhDraw())};
+
+const UPB={'3/4':{top:3,m:[[[67,1]],[[72,2],[71,1]],[[69,1],[67,1],[65,1]],[[64,2]]]},'4/4':{top:4,m:[[[67,1]],[[72,1],[74,1],[76,1],[72,1]],[[74,2],[71,1],[67,1]],[[72,3]]]}};
+let ue='3/4',uh=-1;
+function uDraw(){const e=UPB[ue];let k=0;
+  $('uv').innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:stretch">`+e.m.map((m,mi)=>{const beats=m.reduce((s,x)=>s+x[1],0),first=mi===0,last=mi===e.m.length-1;let pos=first?e.top-beats:0;
+    return `<div style="flex:${beats} 1 0;min-width:${beats*46}px;border:2px solid ${first||last?'var(--red)':'var(--line)'};border-radius:12px;background:var(--bg);padding:8px"><div class="note-s" style="font-weight:700;color:${first||last?'var(--red)':'var(--mute)'}">${first?'Upbeat':last?'Last measure':'Measure '+mi}</div><div style="display:flex">`+
+     m.map(([n,d])=>{const i=k++,c=Array.from({length:d},(_,j)=>pos+j+1);pos+=d;return `<div style="flex:${d};text-align:center;${i===uh?'background:var(--hi);border-radius:8px':''}"><div class="m" style="font-size:30px">${GL[d]}</div><div style="font-weight:800">${c.join(' ')}</div></div>`}).join('')+`</div><div class="note-s" style="text-align:center">${beats} beat${beats>1?'s':''}</div></div>`}).join('')+'</div>'+
+    `<p style="margin-top:12px">Upbeat (${e.m[0].reduce((s,x)=>s+x[1],0)}) + last measure (${e.m.at(-1).reduce((s,x)=>s+x[1],0)}) = <b>${e.top}</b> beats, one full measure of ${ue}.</p>`}
+btnRow('ub',[['3/4','Example in 3/4'],['4/4','Example in 4/4']],ue,v=>{ue=v;uDraw()});uDraw();
+$('up').onclick=()=>{const e=UPB[ue],sp=.5,t0=ctx().currentTime+.1,first=e.m[0].reduce((s,x)=>s+x[1],0);stopAll();const off=e.top-first;
+  const tot=e.m.reduce((s,m)=>s+m.reduce((a,x)=>a+x[1],0),0);for(let b=0;b<tot;b++){const abs=b+off;click(t0+b*sp,abs%e.top===0)}
+  let t=0,k=0;e.m.forEach(m=>m.forEach(([n,d])=>{const i=k++;tone(t0+t*sp,hz(n),d*sp*.92,.2);at((t*sp+.1)*1000,()=>{uh=i;uDraw()});t+=d}));at((t*sp+.2)*1000,()=>{uh=-1;uDraw()})};
+
+flashcards('cards',[['Parallel keys','Major and minor keys with the same letter name (C Major, c minor).'],['Relative minor','Three half steps below the Major key; same key signature.'],['Leading tone','The 7th note, a half step below the tonic. Harmonic minor raises the 7th to make it.'],['Minor interval','A Major 2nd, 3rd, 6th or 7th with the top note lowered a half step.'],['Diminished triad','A Major triad with the 3rd and 5th lowered a half step (3 + 3 half steps).'],['Inversions','Root position (5/3), first inversion (6 or 6/3), second inversion (6/4).'],['Simplest form','Remove doubled notes and stack the letters in 3rds to find the root.'],['Primary triads','I, IV, V. Major in Major keys.'],['Secondary triads','ii, iii, vi (minor) and vii° (diminished) in Major keys.'],['Minor key triads','i, ii°, III+, iv, V, VI, vii° (harmonic minor).'],['Dominant 7th (V7)','V plus a minor 7th above its root; four notes.'],['Authentic cadence','V or V7 going to I.'],['Plagal cadence','IV – I'],['Half cadence','Ends on V.'],['Upbeat','An incomplete measure that begins the piece.']]);
+const PQ=[['In 6/8, a quarter note gets how many counts?','2',['1','2','3','½']],['In 6/8, a dotted quarter note gets how many counts?','3',['1','2','3','6']],['In 4/4, two eighth notes are counted:','1 &',['1 2','1 &','1 e & a','1 2 3']],['In 2/2, a quarter note gets:','½ beat',['1 beat','2 beats','½ beat','4 beats']],['In 3/4, a dotted half note gets:','3 beats',['2 beats','3 beats','4 beats','1½ beats']],['Four sixteenth notes in 2/4 are counted:','1 e & a',['1 & 2 &','1 e & a','1 2 3 4','1 &']],['A piece in 3/4 starts with a 1-beat upbeat. The last measure has:','2 beats',['1 beat','2 beats','3 beats','4 beats']],['A piece in 4/4 starts with a 1-beat upbeat. On which beat does it start?','4',['1','2','3','4']]];
+practice('prac',()=>{const q=pick(PQ);return {html:`<p style="font-size:20px;margin:14px">${q[0]}</p>`,opts:q[2],ans:q[1],why:''}});
+const QZ=window.__QZ=[
+ ['In 4/4, the bottom number 4 means:','',['4 beats in a measure','the quarter note gets one beat','4 measures','play 4 times'],1,'Bottom number = which note gets the beat.'],
+ ['In 6/8, how many counts does an eighth note get?','',['½','1','2','3'],1,'The eighth note gets one beat.'],
+ ['In 6/8, how many counts does a dotted quarter note get?','',['1','1½','2','3'],3,'Quarter = 2, plus the dot = 3.'],
+ ['In 2/2, how many beats does a whole note get?','',['1','2','4','½'],1,'Half note = 1, so whole note = 2.'],
+ ['Two eighth notes in 3/4 are counted:','',['1 2','1 &','1 e','1 a'],1,'1 &.'],
+ ['An upbeat is:','',['the last note','an incomplete measure that begins the piece','a fast tempo','an accent'],1,'An incomplete first measure.'],
+ ['If a piece in 4/4 begins with a 1-beat upbeat, the last measure usually has:','',['1 beat','2 beats','3 beats','4 beats'],2,'4 − 1 = 3.'],
+ ['If a piece in 3/4 begins with a 1-beat upbeat, the upbeat is on beat:','',['1','2','3','4'],2,'It is the last beat of the measure.'],
+ ['Parallel Major and minor keys have the same:','',['key signature','letter name','leading tone','relative minor'],1,'Same letter name.'],
+ ['A minor 3rd above E is:','',['G♯','G','F♯','A'],1,'E–G♯ is M3, so E–G is m3.'],
+ ['A diminished triad has:','',['4 + 3 half steps','3 + 4 half steps','3 + 3 half steps','4 + 4 half steps'],2,'3 + 3.'],
+ ['In a Major key, ii, iii and vi are:','',['Major','minor','diminished','Augmented'],1,'They are minor.'],
+ ['In a minor key, which chord is Augmented?','',['i','III+','iv','V'],1,'III+ (harmonic minor).'],
+ ['The V7 chord in G Major is:','',['D–F♯–A–C','G–B–D–F','D–F–A–C','C–E–G–B♭'],0,'D–F♯–A plus C.'],
+ ['The revised definition of an Authentic cadence is:','',['IV – I','V or V7 – I','I – V','ii – V'],1,'V or V7 going to I.'],
+ ['The symbol 6 (or 6/3) means:','',['root position','first inversion','second inversion','a 6th interval'],1,'First inversion.'],
+ ['To find a chord in a piece, first:','',['find the key','find the tempo','count the measures','play it'],0,'Step 1: find the key.'],
+ ['The leading tone is scale degree:','',['5','6','7','8'],2,'7th degree.']];
+
+initQuiz(QZ);
+courseMap(14,{"1": "https://claude.ai/artifact/MbSCeE2az7Gi9n4XmtDJgd", "2": "https://claude.ai/artifact/JiLXqJJui6hSKizH1A4tST", "3": "https://claude.ai/artifact/FXtDVZJaFFpQw5g9LgjfkF", "4": "https://claude.ai/artifact/6VYMgoNpPjdsGCuhKq94bt", "5": "https://claude.ai/artifact/SPTGBdaT3A2w7S7n6WvQsD", "6": "https://claude.ai/artifact/GsDwAWFspoMQi8UoGbmZYn", "7": "https://claude.ai/artifact/A3BQjrMssF4sL4DgNAu2A8", "8": "https://claude.ai/artifact/McMig7b4ukCVaxMMhgy2uu", "9": "https://claude.ai/artifact/APZWGcACk6DFd9JdCaiiRV", "10": "https://claude.ai/artifact/XAoJN7qokUG6Lm9gJGoRRB", "11": "https://claude.ai/artifact/Hgyin1iFE1QR23znJ24BYY", "12": "https://claude.ai/artifact/4JPoPbbAvQVbT2WJioz6Pa", "13": "https://claude.ai/artifact/29cY3VwMHZsDwWqroBLSsz", "14": "https://claude.ai/artifact/8kjnB8vMEYCfXCtQjNKSwX", "15": "https://claude.ai/artifact/2RA7NCFSp5SEUpJuFHXenp", "16": "https://claude.ai/artifact/6YkHVnAwcutTCuXFCp74cY"});
+}
+</script>
+<script>(function(){var F={"1": "week-01-key-signatures.html", "2": "week-02-scales.html", "3": "week-03-intervals-and-triads.html", "4": "week-04-triad-inversions.html", "5": "week-05-primary-triads-and-cadences.html", "6": "week-06-review-lessons-1-8.html", "7": "week-07-time-signatures-and-terms.html", "8": "week-08-motive-and-level-3-test.html", "9": "week-09-scales-and-key-signatures.html", "10": "week-10-minor-intervals-and-diminished-triads.html", "11": "week-11-inversions-in-music.html", "12": "week-12-primary-and-secondary-triads.html", "13": "week-13-dominant-7th-and-cadences.html", "14": "week-14-time-signatures-and-review.html", "15": "week-15-terms-and-transposition.html", "16": "week-16-motive-history-and-final-test.html"},CUR=14,IDS={"MbSCeE2az7Gi9n4XmtDJgd": "week-01-key-signatures.html", "JiLXqJJui6hSKizH1A4tST": "week-02-scales.html", "FXtDVZJaFFpQw5g9LgjfkF": "week-03-intervals-and-triads.html", "6VYMgoNpPjdsGCuhKq94bt": "week-04-triad-inversions.html", "SPTGBdaT3A2w7S7n6WvQsD": "week-05-primary-triads-and-cadences.html", "GsDwAWFspoMQi8UoGbmZYn": "week-06-review-lessons-1-8.html", "A3BQjrMssF4sL4DgNAu2A8": "week-07-time-signatures-and-terms.html", "McMig7b4ukCVaxMMhgy2uu": "week-08-motive-and-level-3-test.html", "APZWGcACk6DFd9JdCaiiRV": "week-09-scales-and-key-signatures.html", "XAoJN7qokUG6Lm9gJGoRRB": "week-10-minor-intervals-and-diminished-triads.html", "Hgyin1iFE1QR23znJ24BYY": "week-11-inversions-in-music.html", "4JPoPbbAvQVbT2WJioz6Pa": "week-12-primary-and-secondary-triads.html", "29cY3VwMHZsDwWqroBLSsz": "week-13-dominant-7th-and-cadences.html", "8kjnB8vMEYCfXCtQjNKSwX": "week-14-time-signatures-and-review.html", "2RA7NCFSp5SEUpJuFHXenp": "week-15-terms-and-transposition.html", "6YkHVnAwcutTCuXFCp74cY": "week-16-motive-history-and-final-test.html"};var W=document.getElementById("weeks")||document.querySelector(".weeks");if(W){W.querySelectorAll("span,a").forEach(function(e){var mm=(e.textContent||"").match(/^(\d+)\.\s/);if(!mm)return;var k=+mm[1];if(k===CUR||!F[k])return;var a=document.createElement("a");a.href=F[k];a.textContent=e.textContent;e.replaceWith(a)})}document.querySelectorAll('a[href^="https://claude.ai/artifact/"]').forEach(function(a){var id=a.getAttribute("href").split("/").pop();if(IDS[id])a.setAttribute("href",IDS[id])})})();</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-3-4", "courseTitle": "CM Level 3 & 4", "week": 14, "title": "Time Signatures & Review"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

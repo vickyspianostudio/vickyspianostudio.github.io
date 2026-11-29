@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM 7–8 Week 10: Compositional Techniques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a theory workbook that makes sound
+   IDEA: composers grow a whole piece from one small motive by repeating, moving, copying, stretching and squeezing it
+   PICTURE: a piano roll where the original motive is red and each transformation appears in blue beside it
+   COLOUR and TYPE: paper white, ink black, red original, blue transformation; Noto Serif + Inter
+   LAYOUT: video, technique explorer, texture comparison, practice, quiz, course map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a);--blue:light-dark(#2f6fd6,#7aa7ff);--bhi:light-dark(#dfe9fb,#1f2d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:52px;padding:0 10px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px}
+.staffbox svg{width:100%;max-height:300px;display:block}
+.big{font-family:"Noto Serif",serif;font-size:clamp(28px,4.6vw,42px);color:var(--red);line-height:1}
+.big.bl{color:var(--blue)}
+.kb{position:relative;height:130px;margin-top:10px;user-select:none}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s}
+.kb .w{height:130px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:80px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .play{outline:4px solid #f2b33d;outline-offset:-4px}
+.fb{min-height:1.6em;font-weight:600}.ok{color:#1e8a4c}.no{color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--blk);vertical-align:top}.tbl th{font-size:13px;color:var(--mute)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:min(100%,380px);background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:#1e8a4c;background:#e3f3ea;color:#145c33;opacity:1}.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red);opacity:1}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.kb .w,.kb .k{transition:none}}
+.kb .rm{outline:5px solid #2f6fd6;outline-offset:-5px}
+.fig{position:relative;width:100%;overflow:hidden}.fig svg{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.cc{background:var(--paper);border-radius:14px;padding:14px 16px}.cc h3{margin:0 0 4px;font-size:19px}.cc .d{font-size:13px;color:var(--mute);font-weight:600}
+.cc p{margin:.4em 0 0;font-size:15px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ladder .ar{color:var(--mute);font-weight:700}
+.beatrow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.beat{flex:1 1 40px;min-width:40px;height:64px;border-radius:10px;background:var(--bg);border:2px solid var(--blk);display:grid;place-items:center;font-family:"Noto Serif",serif;font-weight:700;font-size:20px;transition:background .08s}
+.beat.strong{border-color:var(--red)}.beat.on{background:var(--hi)}.beat.grp{margin-left:14px}
+.term{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--blk)}.term b{font-family:"Noto Serif",serif;font-size:18px}
+@media(max-width:600px){.term{grid-template-columns:1fr}}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin:12px 0}
+.rule .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Noto Serif",serif;font-size:20px}
+.rule .n.bl{background:#2f6fd6}
+.card .cc{background:var(--bg)}
+</style></head>
+<body>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← CM Level 7 &amp; 8 · all weeks</a>
+
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 10 of 16</span><span class="tag b">CM Levels 7 &amp; 8</span>
+  <h1>Compositional techniques</h1>
+  <p class="sub">A <b>motive</b> is a short group of notes that acts as the main idea. A <b>theme</b> is a whole phrase that the composition is built on. Composers develop these ideas with a handful of techniques. Each one is shown below as a <b>piano roll</b>: time goes left to right, higher notes are higher up.</p>
+  <div class="card">
+    <h2>Watch</h2>
+    <ul><li><a href="https://youtu.be/cOYNw1sIs5M">Week 10: Compositional techniques</a></li></ul>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Technique explorer</h2>
+    <p>The <b style="color:var(--red)">red</b> notes are the original motive or theme. The <b style="color:var(--blue)">blue</b> notes show what the technique does to it.</p>
+    <div class="row" id="xB" role="group" aria-label="Technique"></div>
+    <div class="big" id="xName" style="margin-top:16px" aria-live="polite"></div>
+    <p id="xText" style="margin-top:8px"></p>
+    <div class="fig" id="xRoll"></div>
+    <div class="row" style="margin-top:10px"><button id="xPlay" class="pri">▶ Play</button><button id="xStop">Stop</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Texture</h2>
+    <div class="row" id="tB" role="group" aria-label="Texture"></div>
+    <p id="tText" style="margin-top:12px"></p>
+    <div class="fig" id="tRoll"></div>
+    <div class="row" style="margin-top:10px"><button id="tPlay" class="pri">▶ Play</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Practice: name the technique</h2>
+    <p class="note-s" style="margin-top:0">Red is the original. What happened to it? These don't count.</p>
+    <div class="fig" id="pRoll"></div>
+    <div class="row" id="pOpts" role="group" aria-label="Choose" style="margin-top:12px"></div>
+    <p class="fb" id="pFb" aria-live="polite" style="margin-top:10px"></p>
+    <div class="row"><button id="pPlay">▶ Hear it</button><button id="pNext">Next one ▸</button><span class="note-s" id="pScore"></span></div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Week 10 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week CM theory course (Levels 7 &amp; 8)</h2>
+  <div class="weeks" id="weeks"></div>
+  <p class="note-s" style="margin-top:14px">Next week: transposition. Playing or writing music in a different key.</p>
+</div></section>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap"><a href="week-09-signs-and-terms.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">← Week 9</a><a href="week-11-transposition.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">Week 11 →</a></div>
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{
+/* ---------- note maths ---------- */
+const LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const accStr=a=>a===1?'♯':a===-1?'♭':a===2?'𝄪':a===-2?'𝄫':'';
+const parse=t=>({l:t[0],alt:t.includes('𝄪')?2:t.includes('𝄫')?-2:t.includes('♯')?1:t.includes('♭')?-1:0});
+const mk=(abs,m,extra)=>{const l=LET[((abs%7)+7)%7],oct=Math.floor(abs/7),nat=12*(oct+1)+BASE[l];return Object.assign({l,oct,alt:m-nat,m,abs,name:l+accStr(m-nat)},extra||{})};
+const N=(name,oct=4)=>{const t=parse(name),abs=oct*7+LET.indexOf(t.l);return mk(abs,12*(oct+1)+BASE[t.l]+t.alt)};
+const up=(n,num,semi)=>mk(n.abs+num-1,n.m+semi);
+const dn=(n,num,semi)=>mk(n.abs-num+1,n.m-semi);
+const oc=(n,o)=>mk(n.abs+7*o,n.m+12*o,n.c?{c:n.c}:null);
+const tint=(n,c)=>Object.assign({},n,{c});
+const PAT={maj:[2,2,1,2,2,2,1],nat:[2,1,2,2,1,2,2],har:[2,1,2,2,1,3,1],mel:[2,1,2,2,2,2,1]};
+function spellDia(ton,steps,oct=4){const t=parse(ton);let abs=oct*7+LET.indexOf(t.l),m=12*(oct+1)+BASE[t.l]+t.alt;const out=[mk(abs,m)];
+  steps.forEach(s=>{abs++;m+=s;out.push(mk(abs,m))});return out}
+/* scale degree k (0 = tonic, may be negative or >6) of a key */
+function deg(ton,type,k,oct=4){const sc=spellDia(ton,PAT[type],oct).slice(0,7),o=Math.floor(k/7),i=((k%7)+7)%7;return oc(sc[i],o)}
+const triad=(ton,type,d,oct=4)=>[0,2,4].map(j=>deg(ton,type,d+j,oct));
+const qualOf=ns=>{const a=(ns[1].m-ns[0].m+12)%12,b=(ns[2].m-ns[0].m+12)%12;return a===4&&b===7?'M':a===3&&b===7?'m':a===4&&b===8?'A':a===3&&b===6?'d':'?'};
+const QN={M:'major',m:'minor',A:'augmented',d:'diminished'};
+const ROM=['I','II','III','IV','V','VI','VII'];
+const roman=(d,q)=>q==='M'?ROM[d]:q==='m'?ROM[d].toLowerCase():q==='A'?ROM[d]+'+':ROM[d].toLowerCase()+'°';
+const KSIG={C:['#',0],G:['#',1],D:['#',2],A:['#',3],E:['#',4],B:['#',5],'F♯':['#',6],'C♯':['#',7],F:['b',1],'B♭':['b',2],'E♭':['b',3],'A♭':['b',4],'D♭':['b',5],'G♭':['b',6],'C♭':['b',7]};
+const MINSIG={A:['#',0],E:['#',1],B:['#',2],'F♯':['#',3],'C♯':['#',4],'G♯':['#',5],D:['b',1],G:['b',2],C:['b',3],F:['b',4],'B♭':['b',5],'E♭':['b',6]};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- glyphs ---------- */
+function sharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/>
+  <polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/>
+  <polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function flat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/>
+  <path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+function natural(x,y,S,c){const t=.11*S,l=x-.22*S,r=x+.22*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${l-t/2}" y="${y-1.25*S}" width="${t}" height="${1.75*S}"/><rect x="${r-t/2}" y="${y-.5*S}" width="${t}" height="${1.75*S}"/>
+  <polygon points="${l},${y-.3*S+.1*S} ${r},${y-.3*S-.1*S} ${r},${y-.3*S-.1*S-bt} ${l},${y-.3*S+.1*S-bt}"/>
+  <polygon points="${l},${y+.42*S+.1*S} ${r},${y+.42*S-.1*S} ${r},${y+.42*S-.1*S-bt} ${l},${y+.42*S+.1*S-bt}"/></g>`}
+function dsharp(x,y,S,c){const r=.36*S;return `<g stroke="${c}" stroke-width="${.2*S}" stroke-linecap="round"><line x1="${x-r}" y1="${y-r}" x2="${x+r}" y2="${y+r}"/><line x1="${x-r}" y1="${y+r}" x2="${x+r}" y2="${y-r}"/></g>`}
+const dflat=(x,y,S,c)=>flat(x-.42*S,y,S,c)+flat(x+.38*S,y,S,c);
+const GLY={1:sharp,'-1':flat,0:natural,2:dsharp,'-2':dflat};
+const KPOS={t:{'#':[8,5,9,6,3,7,4],b:[4,7,3,6,2,5,1]},b:{'#':[6,3,7,4,1,5,2],b:[2,5,1,4,0,3,-1]}};
+const SH='FCGDAEB',FL='BEADGCF';
+
+/* ---------- general staff ----------
+   cols: [{n:[notes], lab:'text' or ['6','4'], top:'text', bar:true, labc:'colour'}]
+   notes may carry .c (colour) and .st ('t'|'b') */
+function staff({clef='t',cols=[],S=10,ks=null,dx=3.2,track=true,time=null,end=false}){
+  const hasTop=cols.some(c=>c.top),staves=clef==='g'?['t','b']:[clef],gap=5.2*S,ksn=ks?ks[1]:0,x0=4.6*S+ksn*1.08*S+(time?2.4*S:0)+.6*S,colW=dx*S;
+  const W=x0+Math.max(cols.length,1)*colW+.8*S,top0=(hasTop?6:3.6)*S,labRows=Math.max(1,...cols.map(c=>Array.isArray(c.lab)?c.lab.length:c.lab?1:0));
+  const tops=staves.map((s,i)=>top0+i*(4*S+gap)),botL=tops[tops.length-1]+4*S,H=botL+2.6*S+labRows*1.5*S;let s='';
+  const posOf=(n,st)=>st==='t'?n.abs-30:n.abs-18;
+  staves.forEach((st,si)=>{const top=tops[si],bot=top+4*S,y=p=>bot-p*S/2;
+    for(let l=0;l<5;l++)s+=`<line x1="${S*.3}" x2="${W-S*.2}" y1="${top+l*S}" y2="${top+l*S}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+    s+=st==='t'?`<text class="m" x="${S*.75}" y="${y(2)+S*1.2}" font-size="${3.7*S}" fill="var(--ink)">𝄞</text>`:`<text class="m" x="${S*.75}" y="${y(6)+S*2.45}" font-size="${3.7*S}" fill="var(--ink)">𝄢</text>`;
+    if(ks)for(let i=0;i<ks[1];i++)s+=(ks[0]==='#'?sharp:flat)(4.6*S+i*1.08*S,y(KPOS[st][ks[0]][i]),S,'var(--ink)');
+    if(time){const tx=4.6*S+ksn*1.08*S+1.1*S;
+      if(time==='C'||time==='¢')s+=`<text x="${tx}" y="${y(4)+S*.75}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.6*S}" fill="var(--ink)">C</text>`+(time==='¢'?`<line x1="${tx}" x2="${tx}" y1="${top-.6*S}" y2="${bot+.6*S}" stroke="var(--ink)" stroke-width="${.16*S}"/>`:'');
+      else{const [a,b]=time.split('/');s+=`<text x="${tx}" y="${y(6)+S*.75}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.3*S}" fill="var(--ink)">${a}</text><text x="${tx}" y="${y(2)+S*.75}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.3*S}" fill="var(--ink)">${b}</text>`}}
+  });
+  if(staves.length>1)s+=`<line x1="${S*.3}" x2="${S*.3}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.14}"/>`;
+  const seen={},ksAlt=l=>{if(!ks)return 0;const set=(ks[0]==='#'?SH:FL).slice(0,ks[1]);return set.includes(l)?(ks[0]==='#'?1:-1):0};
+  cols.forEach((col,ci)=>{const cx=x0+ci*colW+colW/2;
+    if(col.bar){const bx=cx-colW/2;s+=`<line x1="${bx}" x2="${bx}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.12}"/>`;for(const k in seen)delete seen[k]}
+    staves.forEach((st,si)=>{const top=tops[si],bot=top+4*S,y=p=>bot-p*S/2;
+      const ns=(col.n||[]).filter(n=>(n.st||(clef==='g'?(n.m<60?'b':'t'):clef))===st).map(n=>({n,p:posOf(n,st)})).sort((a,b)=>a.p-b.p);
+      let prevP=null,prevShift=false,accK=0;
+      ns.forEach(({p})=>{for(let lp=-2;lp>=p;lp-=2)s+=`<line x1="${cx-1.15*S}" x2="${cx+1.15*S+(ns.length>1?.9*S:0)}" y1="${y(lp)}" y2="${y(lp)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;
+        for(let lp=10;lp<=p;lp+=2)s+=`<line x1="${cx-1.15*S}" x2="${cx+1.15*S+(ns.length>1?.9*S:0)}" y1="${y(lp)}" y2="${y(lp)}" stroke="var(--line)" stroke-width="${S*.1}"/>`});
+      const accs=[];
+      ns.forEach(({n,p})=>{const shift=prevP!==null&&p-prevP===1&&!prevShift;prevShift=shift;prevP=p;const x=cx+(shift?1.3*S:0),cy=y(p),col_=n.c||'var(--ink)';
+        const key=n.l+n.oct+st,base=key in seen?seen[key]:ksAlt(n.l),show=track?base!==n.alt:n.alt!==ksAlt(n.l);if(track)seen[key]=n.alt;
+        if(show&&GLY[n.alt]!==undefined)accs.push({n,cy,col:n.c||(n.alt?'var(--red)':'var(--ink)')});
+        s+=`<ellipse cx="${x}" cy="${cy}" rx="${.72*S}" ry="${.5*S}" fill="${col_}"/><ellipse cx="${x}" cy="${cy}" rx="${.36*S}" ry="${.24*S}" transform="rotate(-35 ${x} ${cy})" fill="var(--bg)"/>`});
+      accs.reverse().forEach((a,k)=>{s+=GLY[a.n.alt](cx-1.5*S-(k%2)*1.05*S,a.cy,S*.9,a.col)})});
+    const labs=Array.isArray(col.lab)?col.lab:col.lab?[col.lab]:[];
+    const lx=cx+((col.span||1)-1)*colW/2;labs.forEach((t,li)=>s+=`<text x="${lx}" y="${botL+2.7*S+li*1.45*S}" text-anchor="middle" font-size="${1.35*S}" font-family="Noto Serif,serif" font-weight="700" fill="${col.labc||'var(--ink)'}">${t}</text>`);
+    if(col.top)s+=`<text x="${cx}" y="${1.5*S}" text-anchor="middle" font-size="${1.2*S}" font-family="Inter,sans-serif" font-weight="700" fill="${col.topc||'var(--mute)'}">${col.top}</text>`});
+  if(end){const ex=W-.9*S;s+=`<line x1="${ex-.5*S}" x2="${ex-.5*S}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.1}"/><line x1="${ex}" x2="${ex}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.3}"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Music staff">${s}</svg>`}
+
+/* ---------- audio ---------- */
+let ac,timers=[];
+const actx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,dur,vol){try{const a=actx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=actx().createOscillator(),og=actx().createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+function click(t,acc){try{const a=actx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1500:900;g.gain.setValueAtTime(acc?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.07)}catch(e){}}
+const now=()=>{try{return actx().currentTime}catch(e){return 0}};
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.play').forEach(e=>e.classList.remove('play'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+const chordAt=(t,ms,d=.6,v=.13)=>ms.forEach(m=>tone(t,hz(m),d,v));
+/* seq: array of arrays of midi numbers; plays one after another */
+function playSeq(seq,sp=.6,onStep,vol=.12){stopAll();const t0=now()+.06;seq.forEach((ms,i)=>{chordAt(t0+i*sp,ms,sp*.95,ms.length>1?vol:.22);if(onStep)at(i*sp*1000+60,()=>onStep(i))});if(onStep)at(seq.length*sp*1000+100,()=>onStep(-1))}
+
+/* ---------- keyboard ---------- */
+function makeKB(el,lo=60,nW=15){const WH=[0,2,4,5,7,9,11],BL={1:0,3:1,6:3,8:4,10:5};let h='';const oct0=lo;
+  for(let i=0;i<nW;i++){const m=oct0+12*Math.floor(i/7)+WH[i%7];h+=`<div class="w" data-m="${m}" style="left:${i/nW*100}%;width:${100/nW}%"></div>`}
+  for(let o=0;o<Math.ceil(nW/7);o++)for(const [pc,wi] of Object.entries(BL)){if(o*7+wi+1>=nW)continue;const m=oct0+12*o+ +pc,left=(o*7+wi+1)/nW*100-100/nW*.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*.62}%"></div>`}
+  el.innerHTML=h;
+  return {mark(notes){el.querySelectorAll('[data-m]').forEach(e=>{e.classList.remove('in','alt','play','rm');e.textContent=''});
+      notes.forEach(n=>{const e=el.querySelector(`[data-m="${n.m}"]`);if(!e)return;e.classList.add('in');if(n.alt)e.classList.add('alt');if(n.c)e.classList.add('rm');e.textContent=n.name})},
+    hit(m){el.querySelectorAll('.play').forEach(e=>e.classList.remove('play'));if(m!=null)el.querySelector(`[data-m="${m}"]`)?.classList.add('play')}}}
+
+/* ---------- button groups ---------- */
+function group(id,items,cur,fn){const el=document.getElementById(id);
+  el.innerHTML=items.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${v===cur}">${t}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)}}
+
+/* ---------- practice helper ---------- */
+function practice({gen,render,label,why}){let q,done,right=0,tries=0;
+  const P=id=>document.getElementById(id);
+  function next(){q=gen(q);done=false;render(q,false);P('pOpts').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');P('pFb').textContent=''}
+  P('pOpts').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;tries++;const ok=+b.dataset.i===q.ans;if(ok)right++;
+    P('pOpts').querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===q.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    render(q,true);const fb=P('pFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Yes! ':`✗ It's ${q.opts[q.ans].replace(/<[^>]+>/g,'')}. `)+(why?why(q):'');P('pScore').textContent=`${right} / ${tries} correct`};
+  P('pNext').onclick=()=>{stopAll();next()};next();return ()=>q}
+
+/* ---------- 18-question quiz ---------- */
+function quiz(QZ){if(QZ.length!==18)console.error('quiz length '+QZ.length);QZ.forEach((q,i)=>{if(q.length!==5||!(q[3]>=0&&q[3]<q[2].length)||new Set(q[2]).size!==q[2].length)console.error('bad quiz q'+(i+1))});QZ=QZ.map(q=>{const idx=shuffle(q[2].map((_,j)=>j));return [q[0],q[1],idx.map(j=>q[2][j]),idx.indexOf(q[3]),q[4]]});window.__QZ=QZ;
+  const qz=document.getElementById('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+  const draw=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]?`<div class="qimg">${q[1]}</div>`:''}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');document.getElementById('qwarn').textContent=''};
+  document.getElementById('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=document.getElementById('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    submitted=true;w.textContent='';let score=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]].replace(/<[^>]+>/g,'')+'. ')+q[4]});
+    const nm=document.getElementById('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=document.getElementById('qres');
+    r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${esc(nm)}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  document.getElementById('qreset').onclick=()=>{submitted=false;ans.fill(-1);draw();document.getElementById('qres').hidden=true;document.getElementById('qwarn').textContent=''};
+  draw()}
+
+/* ---------- course map ---------- */
+function courseMap(cur){const W=['Key signatures','Scales & modes','Intervals','Triads & inversions','Primary & secondary triads','Dominant & diminished 7ths','Cadences & progressions','Time signatures',
+ 'Signs & terms','Compositional techniques','Transposition','Modulation','Baroque period','Classical period','Romantic period','20th & 21st centuries'];const LINKS={};
+ document.getElementById('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===cur?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('')}
+
+/* ---------- composer timeline ---------- */
+function timeline(el,{period:[p0,p1],people,from=1560,to=2020}){const draw=()=>{const W=el.clientWidth||800,rowH=30,H=56+people.length*rowH,X=y=>16+(y-from)/(to-from)*(W-32),narrow=W<560;let s='';
+  s+=`<rect x="${X(p0)}" y="0" width="${X(p1)-X(p0)}" height="${H}" fill="var(--hi)"/>`;
+  for(let y=Math.ceil(from/50)*50;y<=to;y+=narrow?100:50)s+=`<line x1="${X(y)}" x2="${X(y)}" y1="22" y2="${H}" stroke="var(--blk)"/><text x="${X(y)}" y="15" text-anchor="middle" font-size="12" fill="var(--mute)">${y}</text>`;
+  s+=`<text x="${(X(p0)+X(p1))/2}" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">${p0}–${p1>2000?'today':p1}</text>`;
+  people.forEach(([n,a,b],i)=>{const y=52+i*rowH,x1=X(a),x2=X(b||2026),lab=`${n} (${a}–${b||''})`,right=x2+8+lab.length*6.6<W;
+    s+=`<rect x="${x1}" y="${y}" width="${Math.max(4,x2-x1)}" height="16" rx="8" fill="var(--ink)"/>`;
+    s+=right?`<text x="${x2+8}" y="${y+13}" font-size="13" fill="var(--ink)">${lab}</text>`:`<text x="${x1-8}" y="${y+13}" font-size="13" text-anchor="end" fill="var(--ink)">${lab}</text>`});
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of composers">${s}</svg>`};
+  const ro=new ResizeObserver(draw);ro.observe(el);draw()}
+
+/* ---------- piano roll ----------
+   lanes: [{name, notes:[[midi,start,dur,colour?]]}]  times in beats */
+function roll(el,{lanes,beats,lo,hi,hlBeat=null}){const W=el.clientWidth||700,lab=W<520?40:60,X=b=>lab+b/beats*(W-lab-8);
+  const L=lanes.map(ln=>{const l=ln.lo??lo,h=ln.hi??hi,rows=h-l+1,rh=rows===1?14:Math.max(6,Math.min(12,150/rows));return {ln,l,h,rh,H:rows*rh+12}});
+  const H=L.reduce((a,x)=>a+x.H,0)+22;let s='',y0=4;
+  for(let b=0;b<=beats;b++)s+=`<line x1="${X(b)}" x2="${X(b)}" y1="0" y2="${H-20}" stroke="var(--blk)" stroke-width="${b%4===0?1.6:.8}"/>`;
+  L.forEach(({ln,l,h,rh,H:lh})=>{const Y=m=>y0+4+(h-m)*rh;
+    s+=`<text x="4" y="${y0+lh/2+4}" font-size="12" font-weight="700" fill="var(--mute)">${ln.name}</text><rect x="${lab}" y="${y0}" width="${W-lab-8}" height="${lh-4}" fill="none" stroke="var(--blk)"/>`;
+    ln.notes.forEach(([m,st,d,c])=>s+=`<rect x="${X(st)+1}" y="${Y(m)}" width="${Math.max(3,X(st+d)-X(st)-2)}" height="${rh-1}" rx="3" fill="${c||'var(--ink)'}"/>`);y0+=lh});
+  for(let b=0;b<beats;b++)if(beats<=16||b%2===0)s+=`<text x="${(X(b)+X(b+1))/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${b+1}</text>`;
+  if(hlBeat!=null)s+=`<line x1="${X(hlBeat)}" x2="${X(hlBeat)}" y1="0" y2="${H-20}" stroke="#f2b33d" stroke-width="3"/>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piano roll">${s}</svg>`}
+function playRoll(lanes,bpm,onBeat){stopAll();const spb=60/bpm,t0=now()+.06;let end=0;
+  lanes.forEach(ln=>ln.notes.forEach(([m,st,d])=>{tone(t0+st*spb,hz(m),d*spb*.95,.16);end=Math.max(end,st+d)}));
+  if(onBeat){for(let b=0;b<=end;b+=.25)at(b*spb*1000+60,()=>onBeat(b));at(end*spb*1000+200,()=>onBeat(null))}}
+
+/* ---------- history helpers ---------- */
+function composerCards(el,list){el.innerHTML=list.map(([n,a,b,c,t])=>`<div class="cc"><h3>${n}</h3><div class="d">${a}–${b||''} · ${c}</div><p>${t}</p></div>`).join('')}
+function meterClicks(groups,bpm=180,bars=2,accentBeat=null){stopAll();const sp=60/bpm,t0=now()+.06;let i=0;
+  for(let b=0;b<bars;b++){let k=0;groups.forEach((g,gi)=>{for(let j=0;j<g;j++){click(t0+i*sp,j===0&&(gi===0||accentBeat===null));if(accentBeat!==null&&k===accentBeat)tone(t0+i*sp,hz(48),.2,.25);i++;k++}})}}
+
+/* ================= this week ================= */
+const R='var(--red)',B='var(--blue)';
+const P=(k,o=5)=>deg('C','maj',k,o).m;
+const MOT=[[0,0,.5],[1,.5,.5],[2,1,1],[0,2,1],[4,3,1]]; /* degree, start, duration */
+const mot=(shift=0,start=0,scale=1,c=R,o=5)=>MOT.map(([d,s,du])=>[P(d+shift,o),start+s*scale,du*scale,c]);
+const THEME=[...MOT,[3,4,.5],[2,4.5,.5],[1,5,1],[4,6,1],[0,7,1]];
+const theme=(start,c,o)=>THEME.map(([d,s,du])=>[P(d,o),start+s,du,c]);
+const TX={
+ motive:['Motive',()=>({beats:4,lanes:[{name:'RH',notes:mot()}]}),'A <b>motive</b> is a short group of notes that acts as the main idea. This one is five notes long.'],
+ rep:['Repetition',()=>({beats:8,lanes:[{name:'RH',notes:[...mot(),...mot(0,4,1,B)]}]}),'<b>Repetition</b>: the motive is repeated <b>exactly, on the same notes</b>.'],
+ seq:['Sequence',()=>({beats:12,lanes:[{name:'RH',notes:[...mot(),...mot(1,4,1,B),...mot(2,8,1,B)]}]}),'<b>Sequence</b>: the motive is repeated <b>immediately, starting on a different note</b> (here one step higher each time).'],
+ imit:['Imitation',()=>({beats:8,lanes:[{name:'RH',notes:[...mot(),[P(2),4,2,'var(--ink)'],[P(1),6,2,'var(--ink)']]},{name:'LH',notes:mot(0,4,1,B,3)}]}),'<b>Imitation</b>: the motive is repeated <b>immediately in another voice</b> (the other hand), while the first hand goes on.'],
+ canon:['Canon',()=>({beats:12,lanes:[{name:'RH',notes:theme(0,R,5)},{name:'LH',notes:theme(4,B,3)}]}),'<b>Canon</b>: a <b>strict copy of the entire theme</b> in another voice, starting a little later. A round is a canon.'],
+ aug:['Augmentation',()=>({beats:12,lanes:[{name:'RH',notes:[...mot(),...mot(0,4,2,B)]}]}),'<b>Augmentation</b>: the rhythmic values are <b>doubled</b>. Same notes, twice as long, so it takes twice the time.'],
+ dim:['Diminution',()=>({beats:8,lanes:[{name:'RH',notes:[...mot(),...mot(0,4,.5,B),...mot(0,6,.5,B)]}]}),'<b>Diminution</b>: the rhythmic values are <b>divided in half</b>. Same notes, twice as fast.'],
+ pedal:['Pedal point',()=>({beats:8,lanes:[{name:'RH',notes:[...mot(),...mot(1,4,1,R)].map(n=>[n[0],n[1],n[2],'var(--ink)'])},{name:'LH',notes:[...Array(8)].map((_,i)=>[P(4,3),i,.9,B])}]}),'<b>Pedal point</b>: a <b>sustained or repeated note in the bass</b> (here G) while the harmonies above it change.']};
+let xt='seq';const xEl=document.getElementById('xRoll');
+const rng=lanes=>{const ms=lanes.flatMap(l=>l.notes.map(n=>n[0]));return [Math.min(...ms)-1,Math.max(...ms)+1]};
+const fitLanes=d=>d.lanes.map(l=>{const ms=l.notes.map(n=>n[0]);return Object.assign({},l,{lo:Math.min(...ms)-1,hi:Math.max(...ms)+1})});
+function drawX(b=null){const d=TX[xt][1]();roll(xEl,{lanes:fitLanes(d),beats:d.beats,hlBeat:b});document.getElementById('xName').textContent=TX[xt][0];document.getElementById('xText').innerHTML=TX[xt][2]}
+group('xB',Object.keys(TX).map(k=>[k,TX[k][0]]),xt,v=>{xt=v;drawX();playX()});
+const playX=()=>{const d=TX[xt][1]();playRoll(d.lanes,100,b=>drawX(b))};
+document.getElementById('xPlay').onclick=playX;document.getElementById('xStop').onclick=()=>{stopAll();drawX()};
+new ResizeObserver(()=>drawX()).observe(xEl);
+/* texture */
+const alb=(r,st)=>[0,4,2,4].map((d,i)=>[P(r+d,3),st+i*.5,.5,B]);
+const TT={
+ poly:['Polyphonic',()=>({beats:8,lanes:[{name:'RH',notes:theme(0,R,5)},{name:'LH',notes:[[P(0,4),0,1],[P(-1,4),1,.5],[P(-2,4),1.5,.5],[P(-3,4),2,1],[P(-1,4),3,1],[P(0,4),4,.5],[P(1,4),4.5,.5],[P(2,4),5,1],[P(-1,4),6,1],[P(0,4),7,1]].map(n=>[...n,R])}]}),'<b>Polyphonic</b> texture: two or more parts of <b>equal melodic importance</b>. Both hands have their own melody, as in a Bach invention.'],
+ homo:['Homophonic',()=>({beats:8,lanes:[{name:'RH',notes:theme(0,R,5)},{name:'LH',notes:[...alb(0,0),...alb(-3,2),...alb(-4,4),...alb(0,6)]}]}),'<b>Homophonic</b> texture: <b>one melody dominates</b> and the other voices accompany it, with chords or an <b>Alberti bass</b> (a broken chord played low, high, middle, high: C G E G).']};
+let tt='homo';const tEl=document.getElementById('tRoll');
+function drawT(b=null){const d=TT[tt][1]();roll(tEl,{lanes:fitLanes(d),beats:d.beats,hlBeat:b});document.getElementById('tText').innerHTML=TT[tt][2]}
+group('tB',Object.keys(TT).map(k=>[k,TT[k][0]]),tt,v=>{tt=v;drawT();const d=TT[tt][1]();playRoll(d.lanes,100,b=>drawT(b))});
+document.getElementById('tPlay').onclick=()=>{const d=TT[tt][1]();playRoll(d.lanes,100,b=>drawT(b))};
+new ResizeObserver(()=>drawT()).observe(tEl);
+/* practice */
+const PT=['rep','seq','imit','canon','aug','dim','pedal'];let pq;const pEl=document.getElementById('pRoll');
+practice({gen(prev){let t;do t=pick(PT);while(prev&&prev.t===t);const opts=shuffle([t,...shuffle(PT.filter(x=>x!==t)).slice(0,3)]);pq={t,opts:opts.map(x=>TX[x][0]),ans:opts.indexOf(t)};return pq},
+ render(q){const d=TX[q.t][1]();roll(pEl,{lanes:fitLanes(d),beats:d.beats})},why(q){return TX[q.t][2].replace(/<[^>]+>/g,'')}});
+document.getElementById('pPlay').onclick=()=>{const d=TX[pq.t][1]();playRoll(d.lanes,100)};
+new ResizeObserver(()=>{if(pq){const d=TX[pq.t][1]();roll(pEl,{lanes:fitLanes(d),beats:d.beats})}}).observe(pEl);
+quiz([
+ ['A <b>motive</b> is:','',['an entire piece','a short group of notes acting as the main idea','a sustained bass note','a broken chord'],1,'A motive is a short group of notes that is the main idea.'],
+ ['A <b>theme</b> is:','',['a single note','an entire phrase that is the basis of the composition','a fast tempo','a type of ornament'],1,'A theme is a whole phrase the composition is built on.'],
+ ['Repeating a motive exactly, on the same notes, is called:','',['Sequence','Repetition','Imitation','Augmentation'],1,'Repetition = exactly the same, on the same notes.'],
+ ['Repeating a motive immediately, starting on a different note, is called:','',['Sequence','Repetition','Canon','Pedal point'],0,'Sequence = repeated on a higher or lower note.'],
+ ['Repeating a motive immediately in another voice or hand is called:','',['Diminution','Imitation','Repetition','Augmentation'],1,'Imitation = repeated in another voice.'],
+ ['A strict copy of an <b>entire theme</b> in another voice is a:','',['Sequence','Canon','Motive','Pedal point'],1,'A canon copies the whole theme strictly.'],
+ ['<b>Augmentation</b> means the rhythmic values are:','',['divided in half','doubled','left the same','played backwards'],1,'Augmentation doubles the note values.'],
+ ['<b>Diminution</b> means the rhythmic values are:','',['doubled','divided in half','tripled','unchanged'],1,'Diminution halves the note values.'],
+ ['A <b>pedal point</b> is:','',['using the damper pedal','a sustained or repeated note in the bass while the harmonies change','a fast run','a melody in the left hand'],1,'A held or repeated bass note under changing harmonies.'],
+ ['<b>Polyphonic</b> texture has:','',['one melody with chords','two or more parts of equal melodic importance','only one note at a time','no melody'],1,'Polyphonic = several equal melodic parts.'],
+ ['<b>Homophonic</b> texture has:','',['one dominating melody with accompaniment','two equal melodies','no accompaniment','only drums'],0,'Homophonic = melody plus accompaniment.'],
+ ['An <b>Alberti bass</b> is:','',['a held bass note','a broken-chord accompaniment (low, high, middle, high)','a canon in the bass','a kind of trill'],1,'For a C chord: C G E G, C G E G.'],
+ ['Alberti bass accompaniment is part of which texture?','',['Polyphonic','Homophonic','Canon','Atonal'],1,'It accompanies a main melody: homophonic.'],
+ ['A Bach invention, where both hands have their own melody, is mostly:','',['Homophonic','Polyphonic','a pedal point','a sequence'],1,'Two equal melodic lines: polyphonic.'],
+ ['Quarter notes C–D–E come back later as half notes C–D–E. This is:','',['Diminution','Augmentation','Sequence','Repetition'],1,'Doubled values = augmentation.'],
+ ['C–D–E is followed right away by D–E–F, then E–F–G. This is:','',['Repetition','Sequence','Canon','Pedal point'],1,'The same pattern starting on higher notes: sequence.'],
+ ['"Row, Row, Row Your Boat" sung as a round is an example of:','',['a canon','a pedal point','diminution','homophonic texture'],0,'Each voice sings a strict copy of the whole tune, starting later: a canon.'],
+ ['The left hand plays G again and again while the right-hand chords change. This is:','',['Imitation','a pedal point','Augmentation','a theme'],1,'A repeated bass note under changing harmonies is a pedal point.']]);
+courseMap(10);
+}
+</script>
+<script>(function(){var F={"1": "week-01-key-signatures.html", "2": "week-02-scales.html", "3": "week-03-intervals.html", "4": "week-04-triads-and-inversions.html", "5": "week-05-primary-and-secondary-triads.html", "6": "week-06-dominant-and-diminished-7ths.html", "7": "week-07-cadences-and-progressions.html", "8": "week-08-time-signatures.html", "9": "week-09-signs-and-terms.html", "10": "week-10-compositional-techniques.html", "11": "week-11-transposition.html", "12": "week-12-modulation.html", "13": "week-13-the-baroque-period.html", "14": "week-14-the-classical-period.html", "15": "week-15-the-romantic-period.html", "16": "week-16-the-20th-and-21st-centuries.html"},CUR=10,IDS={"JLXhMhPS7GCzTiLGXTdX5N": "week-01-key-signatures.html", "R5KVKKgf4bF1zkm8nDFhHC": "week-02-scales.html", "LMCY4KrLr4zGxnJ6f29rz9": "week-03-intervals.html", "1cjdHWSmPEfwMPJEVBhY6R": "week-04-triads-and-inversions.html", "YWFN9XRSx4J8X8sUb49iGu": "week-05-primary-and-secondary-triads.html", "NDoDGiZfqVodGc5GrRJ5in": "week-06-dominant-and-diminished-7ths.html", "RrpDxuKMZnVz4JWdFYJKoS": "week-07-cadences-and-progressions.html", "AwmNFrzadjq8fd2A3DQvA5": "week-08-time-signatures.html", "Mqc8SSktW438nU77yBg7C2": "week-09-signs-and-terms.html", "JwcUZ5LdbCizyA34QgAMPQ": "week-10-compositional-techniques.html", "Hrj3wZPu11xWUCyLQmcdmB": "week-11-transposition.html", "Ub3UT64nmutSJ9ctYv9JuH": "week-12-modulation.html", "U1SeFj7DurTsmU4G1ZSVsP": "week-13-the-baroque-period.html", "B1mYRscGjANmuswVYv7sJi": "week-14-the-classical-period.html", "9SZvDWPdUV6uV8eBeEDqEf": "week-15-the-romantic-period.html", "BDAznyj1hPxVFCZyHG3Vum": "week-16-the-20th-and-21st-centuries.html"};var W=document.getElementById("weeks")||document.querySelector(".weeks");if(W){W.querySelectorAll("span,a").forEach(function(e){var mm=(e.textContent||"").match(/^(\d+)\.\s/);if(!mm)return;var k=+mm[1];if(k===CUR||!F[k])return;var a=document.createElement("a");a.href=F[k];a.textContent=e.textContent;e.replaceWith(a)})}document.querySelectorAll('a[href^="https://claude.ai/artifact/"]').forEach(function(a){var id=a.getAttribute("href").split("/").pop();if(IDS[id])a.setAttribute("href",IDS[id])})})();</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-7-8", "courseTitle": "CM Level 7 & 8", "week": 10, "title": "Compositional Techniques"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

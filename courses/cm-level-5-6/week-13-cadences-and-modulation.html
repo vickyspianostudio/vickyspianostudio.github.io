@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM 5–6 Week 13: Cadences & Modulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a theory workbook that makes sound
+   IDEA: a cadence is punctuation; a modulation is a change of scenery that a new accidental announces
+   PICTURE: a cadence player with four cadences in major and minor, and a short phrase that walks from C major into G major, with the new F♯ in red
+   COLOUR and TYPE: paper white, ink black, one red accent (blue for a second voice); Noto Serif + Inter, Noto Music clefs
+   LAYOUT: video, interactive explainers, practice, 18-question quiz, course map */
+
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:56px;padding:0 10px}
+.exp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:18px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px}
+.staffbox svg{width:100%;display:block}
+.big{font-family:"Noto Serif",serif;font-size:clamp(28px,4.6vw,42px);color:var(--red);line-height:1}
+.rel{font-family:"Noto Serif",serif;font-size:clamp(20px,3vw,26px);margin-top:8px}
+.kb{position:relative;height:130px;margin-top:10px;user-select:none}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s}
+.kb .w{height:130px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:80px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .play,.kb .step{outline:4px solid #f2b33d;outline-offset:-4px}
+.kb .step{font-size:16px}
+.kb .rm{outline:5px solid #2f6fd6;outline-offset:-5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border-radius:12px;padding:6px 10px;background:var(--bg);border:1.5px solid var(--blk);text-align:center;min-width:62px;transition:all .15s}
+.chip b{display:block;font-family:"Noto Serif",serif;font-size:24px;line-height:1.1}
+.chip span{font-size:12px;color:var(--mute)}
+.chip.on{border-color:var(--red);background:var(--hi)}.chip.on b{color:var(--red)}
+.chip.new{transform:translateY(-4px)}
+.cap{font-weight:600;min-height:3.2em}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin:12px 0}
+.rule .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Noto Serif",serif;font-size:20px}
+.rule .n.bl{background:#2f6fd6}
+.fb{min-height:1.6em;font-weight:600}.ok{color:#1e8a4c}.no{color:var(--red)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+.weeks .lv{border:none;font-weight:700;color:var(--mute);padding-left:0}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:190px;background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:#1e8a4c;background:#e3f3ea;color:#145c33}.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+.prac{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+@media(max-width:700px){.exp,.prac{grid-template-columns:1fr}.staffbox{max-width:320px}}
+@media(prefers-reduced-motion:reduce){.chip,.kb .w,.kb .k{transition:none}.chip.new{transform:none}}
+
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.qz .qimg.wide{width:min(100%,330px)}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.fc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;min-height:88px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--blk);background:var(--bg);color:var(--ink)}
+.fc b{font-family:"Noto Serif",serif;font-size:19px;line-height:1.15}.fc span{font-size:14px;color:var(--mute);line-height:1.35}
+.fc span{visibility:hidden}.fc[aria-pressed=true]{background:var(--hi);border-color:var(--red);color:var(--ink)}.fc[aria-pressed=true] span{visibility:visible;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pills span{min-width:40px;text-align:center;padding:4px 10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--blk);font-weight:700;font-size:14px}.pills .h{border-color:var(--red);color:var(--red);background:var(--hi)}.pills .x{border-color:#2f6fd6;color:#2f6fd6}
+.beats{display:flex;gap:6px;margin:12px 0}.beat{flex:1;min-height:58px;border-radius:12px;background:var(--bg);border:1.5px solid var(--blk);display:grid;place-items:center;font-weight:700;font-size:18px;transition:background .08s}.beat.s{border-color:var(--red);border-width:3px}.beat.m{border-color:var(--red);border-style:dashed}.beat.on{background:var(--red);color:#fff}
+table.t{border-collapse:collapse;width:100%;font-size:15px}table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--blk);vertical-align:top}table.t th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.scroll{overflow-x:auto}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.tl button{min-height:72px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:8px 12px;line-height:1.25}.tl button small{opacity:.75;font-size:13px}
+.out{font-family:"Noto Serif",serif;font-size:clamp(22px,3.4vw,30px);line-height:1.15;margin:4px 0 8px}
+.blu{color:#2f6fd6}.redt{color:var(--red)}
+.mt{margin-top:18px}
+@media(max-width:600px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}table.t{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.chip,.kb .w,.kb .k,.beat{transition:none}}
+.dstage{max-width:520px}
+body{font-family:Inter,"Noto Music",system-ui,sans-serif}
+h1,h2,h3,.big,.out,.rel,.fc b,.chip b{font-family:"Noto Serif","Noto Music",serif}
+
+</style></head>
+<body>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← CM Level 5 &amp; 6 · all weeks</a>
+
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 13 of 16</span><span class="tag b">CM Level 6 · Lessons 7 & 12</span>
+  <h1>Advanced cadences and modulation</h1>
+  <p class="sub">Level 6 adds a fourth cadence: the <b>deceptive cadence</b>, V to <b>vi</b>, a surprise ending. And music can travel: <b>modulation</b> means changing from the original key to another key for a reasonable amount of time, very often to the <b>dominant</b> key.</p>
+  <div class="card" style="margin-bottom:24px">
+    <h2>Watch</h2>
+    <ul><li><a href="https://youtu.be/kjxyj7bpeU8">Week 13: Advanced cadences and modulation</a></li></ul>
+  </div>
+  <div class="card">
+    <h2>Cadence player</h2>
+    <div class="lbl">Key</div><div class="row keys" id="cKey" role="group" aria-label="Key"></div>
+    <div class="lbl">Cadence</div><div class="row" id="cType" role="group" aria-label="Cadence"></div>
+    <div class="exp" style="grid-template-columns:minmax(0,340px) minmax(0,1fr)">
+      <div class="staffbox" id="cStaff"></div>
+      <div>
+        <div class="big" id="cName" aria-live="polite"></div>
+        <p id="cText" style="margin-top:10px"></p>
+        <div class="row"><button id="cPlay" class="pri">▶ Play the phrase ending</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Watch a modulation: C major → G major</h2>
+    <p>The phrase starts in <b>C major</b>. Then an <b class="redt">F♯</b> appears: that is the sign we have moved to <b>G major</b>, the <b>dominant key</b> (C is I, G is V). The new key stays for a while and ends with its own authentic cadence.</p>
+    <div class="staffbox" id="modStaff" style="max-width:820px"></div>
+    <div class="row mt"><button id="modPlay" class="pri">▶ Play the phrase</button><span class="note-s" id="modCap" aria-live="polite"></span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Where does music modulate?</h2>
+    <p class="note-s" style="margin-top:0">Choose a key to see its closest neighbours.</p>
+    <div class="row keys" id="nKey" role="group" aria-label="Key"></div>
+    <div class="scroll mt"><table class="t"><tbody id="nTab"></tbody></table></div>
+    <h3 class="mt">Four cadences</h3>
+    <table class="t"><tr><th>Cadence</th><th>Chords</th></tr><tr><td>Authentic</td><td>V (or V7) → I</td></tr><tr><td>Half</td><td>ends on V (or V7)</td></tr><tr><td>Plagal</td><td>IV → I</td></tr><tr><td><b>Deceptive</b></td><td><b>V → vi</b> (minor key: V → VI)</td></tr></table>
+    <p class="note-s">To label a cadence in music, write Roman numerals under the <b>last two chords</b> of the phrase. In a minor key, use the <b>harmonic minor</b> (raised 7th).</p>
+  </div>
+  <div class="card"><h2>Practice</h2><p class="note-s" style="margin-top:0">Listen, look, name the cadence. These don't count.</p><div class="staffbox dstage" id="pStage"></div><p id="pAsk" style="font-weight:700;margin:12px 0 8px"></p><div class="row" id="pOpts" role="group" aria-label="Choose an answer"></div><p class="fb" id="pFb" aria-live="polite" style="margin-top:10px"></p><div class="row"><button id="pNext">Next one ▸</button><span class="note-s" id="pScore"></span></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Week 13 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week CM theory course (Levels 5 &amp; 6)</h2>
+  <div class="weeks"><span class="lv">Level 5</span><a href="https://claude.ai/artifact/QHmmUJBJAv1zKpHiAfKVUh">1. Key signatures</a><a href="https://claude.ai/artifact/A9wCKjv6LFbfviqFsGJ3vj">2. Scales: major, minor & chromatic</a><a href="https://claude.ai/artifact/KAt9UBsmYk94dEBXUSc5RH">3. Intervals & basic triads</a><a href="https://claude.ai/artifact/GMH8zKw18QM7GHbX7HX4Dp">4. Triad functions & inversions</a><a href="https://claude.ai/artifact/1CrFb7vnT6VtBh8FD5M4j9">5. Dominant 7th & cadences</a><a href="https://claude.ai/artifact/287gLvVCitkVU3uRpKgHdb">6. Rhythm & terms</a><a href="https://claude.ai/artifact/FWuMZLwijYLpwsrTKtbzEN">7. Composition & transposition</a><a href="https://claude.ai/artifact/5yEnJXZnBCdMhvpD2PMswp">8. Music history I & review</a><span class="lv" style="flex-basis:100%;height:0;padding:0;margin:0"></span><span class="lv">Level 6</span><a href="https://claude.ai/artifact/SKDJrAkZuZN4rREwvbdTwm">9. Review keys & scales</a><a href="https://claude.ai/artifact/G42eSevGchBMoKfthebvDH">10. Advanced intervals</a><a href="https://claude.ai/artifact/7GrzDVd1xWeMDWEiqi3pCK">11. All triads & analysis</a><a href="https://claude.ai/artifact/JBJf6RFVwoADLdfGSmBpGZ">12. Roman numerals in minor & V7</a><span class="cur">13. Advanced cadences & modulation</span><a href="https://claude.ai/artifact/BkT48rJux3fDyV9Bz3xDLr">14. Time signatures & advanced terms</a><a href="https://claude.ai/artifact/UoZBYd8RhWUkSCLgRmjpL1">15. History II & analysis</a><a href="https://claude.ai/artifact/5a6rTxuGtKbaScwe7L5oEx">16. Comprehensive review & test</a></div>
+  <p class="note-s" style="margin-top:14px">Next week: time signatures with 2 or 8 on the bottom, syncopation, and Level 6 terms.</p>
+  <div class="row" style="margin-top:10px;gap:18px"><a href="https://claude.ai/artifact/JBJf6RFVwoADLdfGSmBpGZ">← Week 12</a><a href="https://claude.ai/artifact/BkT48rJux3fDyV9Bz3xDLr">Week 14 →</a></div>
+</div></section>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap"><a href="week-12-roman-numerals-and-v7.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">← Week 12</a><a href="week-14-time-signatures-and-terms.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">Week 14 →</a></div>
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{
+/* ===== shared library: notes, staff, keyboard, audio, widgets, quiz ===== */
+const $=id=>document.getElementById(id);
+const LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11},ACC={'':0,n:0,'#':1,b:-1,x:2,bb:-2},AS={'-2':'bb','-1':'b','0':'','1':'#','2':'x'};
+const SYM={'0':'','1':'♯','-1':'♭','2':'𝄪','-2':'𝄫'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function N(s){let c='',hide=false;while(/^[!*~]/.test(s)){if(s[0]==='!')hide=true;else c=s[0]==='*'?'var(--red)':'#2f6fd6';s=s.slice(1)}
+  const m=s.match(/^([A-G])(bb|x|n|#|b)?(-?\d)$/);if(!m)throw new Error('bad note '+s);const L=m[1],a=m[2]||'',o=+m[3],alt=ACC[a];
+  return {L,alt,o,a,hide,c,midi:12*(o+1)+BASE[L]+alt,d:LET.indexOf(L)+7*o,name:L+SYM[alt]}}
+const nm=s=>N(s).name, mid=s=>N(s).midi;
+function mk(L,o,midi){const alt=midi-(12*(o+1)+BASE[L]);return L+(AS[alt]??'?')+o}
+function up(s,num,semi){const n=N(s),d=n.d+num-1;return mk(LET[d%7],Math.floor(d/7),n.midi+semi)}
+function down(s,num,semi){const n=N(s),d=n.d-(num-1);return mk(LET[((d%7)+7)%7],Math.floor(d/7),n.midi-semi)}
+const STEPS={major:[2,2,1,2,2,2,1],natural:[2,1,2,2,1,2,2],harmonic:[2,1,2,2,1,3,1],melodic:[2,1,2,2,2,2,1]};
+function scaleFrom(t,steps){const r=[t];let c=t;steps.forEach(x=>{c=up(c,2,x);r.push(c)});return r}
+const strip=s=>s.replace(/^[!*~]+/,'');
+/* key signatures */
+const SH='FCGDAEB',FL='BEADGCF';
+const MAJK={C:['#',0],G:['#',1],D:['#',2],A:['#',3],E:['#',4],B:['#',5],'F#':['#',6],'C#':['#',7],F:['b',1],Bb:['b',2],Eb:['b',3],Ab:['b',4],Db:['b',5],Gb:['b',6],Cb:['b',7]};
+const RELM={C:'A',G:'E',D:'B',A:'F#',E:'C#',B:'G#','F#':'D#','C#':'A#',F:'D',Bb:'G',Eb:'C',Ab:'F',Db:'Bb',Gb:'Eb',Cb:'Ab'};
+const kname=k=>k.replace('#','♯').replace(/([A-G])b/,'$1♭');
+const KPOS={treble:{'#':[8,5,9,6,3,7,4],b:[4,7,3,6,2,5,1]},bass:{'#':[6,3,7,4,1,5,2],b:[2,5,1,4,0,3,-1]}};
+const BOTD={treble:N('E4').d,bass:N('G2').d};
+
+/* accidental glyphs (vector) */
+function gSharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/><polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/><polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function gFlat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/><path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+function gNat(x,y,S,c){const t=.11*S,w=.2*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-w-t/2}" y="${y-1.3*S}" width="${t}" height="${1.75*S}"/><rect x="${x+w-t/2}" y="${y-.45*S}" width="${t}" height="${1.75*S}"/><polygon points="${x-w},${y-.32*S+bt/2+.1*S} ${x+w},${y-.32*S+bt/2-.1*S} ${x+w},${y-.32*S-bt/2-.1*S} ${x-w},${y-.32*S-bt/2+.1*S}"/><polygon points="${x-w},${y+.36*S+bt/2+.1*S} ${x+w},${y+.36*S+bt/2-.1*S} ${x+w},${y+.36*S-bt/2-.1*S} ${x-w},${y+.36*S-bt/2+.1*S}"/></g>`}
+function gDSharp(x,y,S,c){const r=.36*S,q=.17*S;
+  return `<g stroke="${c}" stroke-width="${.13*S}" fill="${c}"><line x1="${x-r}" y1="${y-r}" x2="${x+r}" y2="${y+r}"/><line x1="${x-r}" y1="${y+r}" x2="${x+r}" y2="${y-r}"/>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<rect x="${x+a*r-q}" y="${y+b*r-q}" width="${2*q}" height="${2*q}" stroke="none"/>`).join('')}</g>`}
+function accG(alt,a,x,y,S,c){if(alt===1)return gSharp(x,y,S,c);if(alt===-1)return gFlat(x,y,S,c);if(alt===2)return gDSharp(x,y,S,c);if(alt===-2)return gFlat(x-.32*S,y,S,c)+gFlat(x+.38*S,y,S,c);if(a==='n')return gNat(x,y,S,c);return ''}
+
+/* staff: o={clef:'treble'|'bass'|'grand', ks:['#',2], ts:'3/4', ev:[{n:[...],lab,top,q,h,bar,lc}], S, dx, w, end} */
+function staff(o){
+  const S=o.S||12,clefs=o.clef==='grand'?['treble','bass']:[o.clef||'treble'],ks=o.ks||['#',0],ev=o.ev||[],dx=o.dx||3*S;
+  const pad=o.pad??(3.4*S),gap=o.gap??(5.2*S);
+  const ksx=4.5*S,ksw=ks[1]?ks[1]*1.08*S+.5*S:0,tsx=ksx+ksw,x0=tsx+(o.ts?2.6*S:.4*S)+.8*S;
+  const W=o.w||x0+Math.max(1,ev.length)*dx+.4*S+(o.end?1.1*S:0);
+  const anyLab=ev.some(e=>e.lab!=null&&e.lab!==''),anyBot=o.below??0;
+  const H=pad+clefs.length*4*S+(clefs.length-1)*gap+(o.padB??3.2*S)+(anyLab?2.4*S:0)+anyBot;
+  const top=ci=>pad+ci*(4*S+gap),bot=ci=>top(ci)+4*S;let s='';
+  clefs.forEach((c,ci)=>{const y=p=>bot(ci)-p*S/2;
+    for(let l=0;l<5;l++)s+=`<line x1="${S*.3}" x2="${W-S*.2}" y1="${top(ci)+l*S}" y2="${top(ci)+l*S}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+    s+=c==='treble'?`<text class="m" x="${S*.75}" y="${y(2)+S*1.2}" font-size="${3.7*S}" fill="var(--ink)">𝄞</text>`:`<text class="m" x="${S*.75}" y="${y(6)+S*2.45}" font-size="${3.7*S}" fill="var(--ink)">𝄢</text>`;
+    for(let i=0;i<ks[1];i++)s+=(ks[0]==='#'?gSharp:gFlat)(ksx+i*1.08*S,y(KPOS[c][ks[0]][i]),S,'var(--ink)');
+    if(o.ts){const [a,b]=o.ts.split('/');s+=`<g font-family="Noto Serif,serif" font-weight="700" font-size="${2.75*S}" fill="var(--ink)" text-anchor="middle"><text x="${tsx+1.1*S}" y="${top(ci)+1.95*S}">${a}</text><text x="${tsx+1.1*S}" y="${top(ci)+3.95*S}">${b}</text></g>`}
+  });
+  if(clefs.length>1)s+=`<line x1="${S*.3}" x2="${S*.3}" y1="${top(0)}" y2="${bot(1)}" stroke="var(--line)" stroke-width="${S*.14}"/>`;
+  const labY=bot(clefs.length-1)+(o.labOff??3.6*S),BM={};
+  ev.forEach((e,i)=>{const x=x0+i*dx+dx*.45,notes=(e.n||[]).map(N);
+    const groups=clefs.map(()=>[]);notes.forEach(n=>{let st=0;if(clefs.length>1)st=(e.st!=null?e.st:n.midi>=60?0:1);groups[st].push(n)});
+    groups.forEach((g,st)=>{const c=clefs[st];g.sort((a,b)=>a.d-b.d);let prevOff=false;let accI=0;
+      const accs=g.filter(n=>!n.hide&&(n.alt||n.a==='n')).length;
+      g.slice().reverse().forEach(n=>{});
+      g.forEach((n,k)=>{const p=n.d-BOTD[c],y=bot(st)-p*S/2;let off=false;
+        if(k>0&&n.d-g[k-1].d===1&&!prevOff)off=true;prevOff=off;const nx=x+(off?1.2*S:0),col=n.c||e.c||'var(--ink)';
+        for(let q=-2;q>=p;q-=2)s+=`<line x1="${x-1.05*S}" x2="${x+1.05*S+(off?1.2*S:0)}" y1="${bot(st)-q*S/2}" y2="${bot(st)-q*S/2}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+        for(let q=10;q<=p;q+=2)s+=`<line x1="${x-1.05*S}" x2="${x+1.05*S+(off?1.2*S:0)}" y1="${bot(st)-q*S/2}" y2="${bot(st)-q*S/2}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+        if(!n.hide&&(n.alt||n.a==='n')){const ax=x-1.38*S-(accs>1?(accI%2)*1.0*S:0)-(n.alt===-2?.4*S:0);accI++;s+=accG(n.alt,n.a,ax,y,S,col)}
+        const filled=e.q;s+=`<ellipse cx="${nx}" cy="${y}" rx="${.6*S}" ry="${.43*S}" transform="rotate(-20 ${nx} ${y})" fill="${filled?col:'none'}" stroke="${col}" stroke-width="${filled?.05*S:.17*S}"/>`;
+        if(e.dot)s+=`<circle cx="${nx+1.05*S}" cy="${p%2===0?y-.5*S:y}" r="${.17*S}" fill="${col}"/>`;
+        if(e.bm!=null||e.fl){const sx=nx+.56*S,ty=y-3.4*S;s+=`<line x1="${sx}" x2="${sx}" y1="${y-.1*S}" y2="${ty}" stroke="${col}" stroke-width="${.11*S}"/>`;if(e.bm!=null){(BM[e.bm]=BM[e.bm]||[]).push([sx,ty])}else s+=`<path d="M${sx},${ty} q${.2*S},${1.1*S} ${1.0*S},${1.7*S} q${-.3*S},${-.9*S} ${-1.0*S},${-1.2*S}z" fill="${col}"/>`}
+        else if((e.q||e.h)&&g.length===1){if(p<4)s+=`<line x1="${nx+.56*S}" x2="${nx+.56*S}" y1="${y-.1*S}" y2="${y-3.4*S}" stroke="${col}" stroke-width="${.11*S}"/>`;else s+=`<line x1="${nx-.56*S}" x2="${nx-.56*S}" y1="${y+.1*S}" y2="${y+3.4*S}" stroke="${col}" stroke-width="${.11*S}"/>`}
+      })});
+    if(e.lab!=null&&e.lab!==''){const L=String(e.lab).split('|');s+=`<text x="${x}" y="${labY-(L.length-1)*.6*S}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${(L.length>1?1.25:1.45)*S}" fill="${e.lc||'var(--ink)'}">${L.map((t,k)=>`<tspan x="${x}" dy="${k?1.2*S:0}">${t}</tspan>`).join('')}</text>`}
+    if(e.top)s+=`<text x="${x}" y="${top(0)-(o.topOff??1.2*S)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="${1.15*S}" fill="${e.tc||'var(--mute)'}">${e.top}</text>`;
+    if(e.bar)s+=`<line x1="${x0+(i+1)*dx-dx*.05}" x2="${x0+(i+1)*dx-dx*.05}" y1="${top(0)}" y2="${bot(clefs.length-1)}" stroke="var(--line)" stroke-width="${S*.11}"/>`;
+  });
+  Object.values(BM).forEach(pts=>{if(pts.length<2)return;const a=pts[0],b=pts[pts.length-1],ty=Math.min(a[1],b[1]);s+=`<polygon points="${a[0]-.05*S},${ty} ${b[0]+.05*S},${ty} ${b[0]+.05*S},${ty+.5*S} ${a[0]-.05*S},${ty+.5*S}" fill="var(--ink)"/>`;pts.forEach(([x,y])=>{if(y>ty)s+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${ty}" stroke="var(--ink)" stroke-width="${.11*S}"/>`})});
+  if(o.end){const xe=W-.5*S;s+=`<line x1="${xe-.6*S}" x2="${xe-.6*S}" y1="${top(0)}" y2="${bot(clefs.length-1)}" stroke="var(--line)" stroke-width="${S*.11}"/><line x1="${xe}" x2="${xe}" y1="${top(0)}" y2="${bot(clefs.length-1)}" stroke="var(--line)" stroke-width="${S*.4}"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-width:${o.maxw||Math.round(W*1.6)}px" role="img" aria-label="${esc(o.aria||'music staff')}">${s}</svg>`}
+const qs=o=>`<div class="qimg">${staff(Object.assign({S:10},o))}</div>`;
+const qsw=o=>`<div class="qimg wide">${staff(Object.assign({S:10},o))}</div>`;
+
+/* keyboard */
+function KB(el,lo=60,oct=2){const WH=[0,2,4,5,7,9,11],BL={1:0,3:1,6:3,8:4,10:5},nW=7*oct+1;let h='';
+  for(let i=0;i<nW;i++){const m=lo+12*Math.floor(i/7)+WH[i%7];h+=`<div class="w" data-m="${m}" style="left:${i/nW*100}%;width:${100/nW}%"></div>`}
+  for(let o=0;o<oct;o++)for(const [pc,wi] of Object.entries(BL)){const m=lo+12*o+ +pc,left=(o*7+wi+1)/nW*100-100/nW*.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*.62}%"></div>`}
+  el.classList.add('kb');el.innerHTML=h;
+  const key=m=>{while(m<lo)m+=12;while(m>lo+12*oct)m-=12;return el.querySelector(`[data-m="${m}"]`)};
+  return {clear(){el.querySelectorAll('[data-m]').forEach(e=>{e.className=e.classList[0];e.textContent=''})},
+    set(m,cls,lab){const e=key(m);if(!e)return;if(cls)cls.split(' ').forEach(c=>e.classList.add(c));if(lab!=null)e.textContent=lab},
+    show(list,cls='in'){this.clear();list.forEach(s=>{const n=typeof s==='string'?N(s):s;this.set(n.midi,cls+(n.alt?' alt':''),n.name)})},
+    flash(m){const e=key(m);if(!e)return;e.classList.add('play');setTimeout(()=>e.classList.remove('play'),320)}}}
+
+/* audio */
+let AC,TM=[];
+const ctx=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const now=()=>{try{return ctx().currentTime}catch(e){return 0}};
+function tone(t,m,dur,vol=.2){try{const a=ctx(),g=a.createGain(),f=hz(m);g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+function click(t,acc){try{const a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1500:950;g.gain.setValueAtTime(acc?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.07)}catch(e){}}
+const stopAll=()=>{TM.forEach(clearTimeout);TM=[]};
+const later=(ms,fn)=>TM.push(setTimeout(fn,ms));
+const toM=x=>typeof x==='number'?x:mid(strip(x));
+function playSeq(seq,{sp=.5,dur,vol=.2,on}={}){stopAll();const t0=now()+.06;
+  seq.forEach((ch,i)=>{const arr=(Array.isArray(ch)?ch:[ch]).filter(v=>v!=null).map(toM),v=vol*1.25/Math.sqrt(Math.max(1,arr.length));arr.forEach(m=>tone(t0+i*sp,m,dur||sp*.95,v));if(on)later((i*sp+.06)*1000,()=>on(i))});
+  if(on)later((seq.length*sp+.15)*1000,()=>on(-1))}
+/* timed events: [{t (beats), m (midi|note|array), d (beats)}] */
+function playTimed(evs,{bpm=96,vol=.2,on}={}){stopAll();const b=60/bpm,t0=now()+.06;
+  evs.forEach((e,i)=>{const arr=(Array.isArray(e.m)?e.m:[e.m]).filter(v=>v!=null).map(toM);arr.forEach(m=>tone(t0+e.t*b,m,(e.d||1)*b*.92,(e.v||vol)/Math.sqrt(Math.max(1,arr.length))*1.2));if(on)later((e.t*b+.06)*1000,()=>on(i,e))})}
+
+/* segmented buttons */
+function seg(id,items,val,fn){const el=$(id);let v=String(val);
+  const draw=()=>{el.innerHTML=items.map(([k,l])=>`<button data-v="${esc(k)}" aria-pressed="${String(k)===v}">${l}</button>`).join('')};draw();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;v=b.dataset.v;draw();fn(v)};return {get:()=>v,set(x){v=String(x);draw()}}}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* practice drill: gen() -> {ask, html, opts:[], ans, why} */
+function drill(p,gen){let cur,done,right=0,tries=0;
+  function next(){cur=gen();done=false;$(p+'Ask').innerHTML=cur.ask||'';$(p+'Stage').innerHTML=cur.html||'';$(p+'Stage').style.display=cur.html?'':'none';
+    $(p+'Opts').innerHTML=cur.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');$(p+'Fb').textContent='';if(cur.onShow)cur.onShow()}
+  $(p+'Opts').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;tries++;const ok=+b.dataset.i===cur.ans;if(ok)right++;
+    $(p+'Opts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i===cur.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    const fb=$(p+'Fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ Yes! ':`✗ It's ${cur.opts[cur.ans]}. `)+(cur.why||'');$(p+'Score').textContent=`${right} / ${tries} correct`;if(cur.onAnswer)cur.onAnswer()};
+  $(p+'Next').onclick=next;next()}
+
+/* flip cards: [[term, meaning], ...] */
+function cards(id,list){const el=$(id);el.innerHTML=list.map(([t,m],i)=>`<button class="fc" data-i="${i}" aria-pressed="false"><b>${t}</b><span>${m}</span></button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.fc');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}}
+
+/* quiz */
+function runQuiz(QZ){const qz=$('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+  const drawQZ=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');$('qwarn').textContent=''};
+  $('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=$('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    submitted=true;w.textContent='';let score=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.innerHTML=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+    const nmv=$('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=$('qres');
+    r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nmv?`<b>${esc(nmv)}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('qreset').onclick=()=>{submitted=false;ans.fill(-1);drawQZ();$('qres').hidden=true;$('qwarn').textContent=''};
+  drawQZ()}
+
+/* ===== week 13 ===== */
+
+function ksAlt(L,ks){return (ks[0]==='#'?SH:FL).slice(0,ks[1]).includes(L)?(ks[0]==='#'?1:-1):0}
+function disp(s,ks,pre=''){const n=N(s);if(n.alt===ksAlt(n.L,ks))return pre+'!'+s;if(n.alt===0)return pre+n.L+'n'+n.o;return pre+s}
+const VC={I:['C3','E4','G4','C5'],IV:['F3','F4','A4','C5'],V:['G2','D4','G4','B4'],V7:['G2','F4','G4','B4'],vi:['A2','E4','A4','C5']};
+const VCm={i:['A2','E4','A4','C5'],iv:['D3','D4','F4','A4'],V:['E3','E4','G#4','B4'],V7:['E3','D4','G#4','B4'],VI:['F3','F4','A4','C5']};
+const CAD={authentic:['V7','I'],half:['I','V'],plagal:['IV','I'],deceptive:['V','vi']},CADm={authentic:['V7','i'],half:['i','V'],plagal:['iv','i'],deceptive:['V','VI']};
+const PRE={authentic:'IV',half:'IV',plagal:'I',deceptive:'I'},PREm={authentic:'iv',half:'iv',plagal:'i',deceptive:'i'};
+const TR={C:s=>s,G:s=>down(s,4,5),F:s=>up(s,4,5),a:s=>s};
+const CN={authentic:'Authentic cadence',half:'Half cadence',plagal:'Plagal cadence',deceptive:'Deceptive cadence'};
+const CT={authentic:'V7 → I: the strongest, most final ending.',half:'Stops on V: sounds unfinished, like a comma.',plagal:'IV → I: the gentle "Amen" ending.',deceptive:'V leads us to expect I, but the music moves to <b>vi</b> instead: a surprise. The bass rises a step instead of falling a 5th.'};
+let CK='C',CTY='deceptive';
+function cad(k,ty){const m=k==='a',L=m?CADm[ty]:CAD[ty],V=m?VCm:VC;return {labs:L,ch:L.map(c=>V[c].map(TR[k])),pre:V[m?PREm[ty]:PRE[ty]].map(TR[k]),ks:m?['#',0]:MAJK[k]}}
+function drawC(){const C=cad(CK,CTY);
+  $('cStaff').innerHTML=staff({clef:'grand',ks:C.ks,ev:C.ch.map((c,i)=>({n:c.map(x=>disp(x,C.ks)),lab:C.labs[i]})),S:11,dx:5.5*11,end:true});
+  $('cName').textContent=CN[CTY];$('cText').innerHTML=`In ${CK==='a'?'A minor':kname(CK)+' major'}: <b>${C.labs.join(' → ')}</b>. `+CT[CTY].replace('vi',CK==='a'?'VI':'vi')+(CK==='a'?' In minor, V uses the raised 7th (G♯).':'')}
+seg('cKey',[['C','C major'],['G','G major'],['F','F major'],['a','A minor']],CK,v=>{CK=v;drawC()});
+seg('cType',[['authentic','Authentic'],['half','Half'],['plagal','Plagal'],['deceptive','Deceptive']],CTY,v=>{CTY=v;drawC()});
+$('cPlay').onclick=()=>{const C=cad(CK,CTY);playSeq([C.pre,...C.ch],{sp:1,dur:.95})};
+drawC();
+
+const MOD=[{n:['C3','E4','G4','C5'],lab:'C: I'},{n:['A2','E4','A4','C5'],lab:'vi'},{n:['D3','*F#4','A4','C5'],lab:'G: V7',bar:1},{n:['G2','D4','G4','B4'],lab:'I'},{n:['D3','*F#4','A4','D5'],lab:'V'},{n:['G2','D4','G4','B4'],lab:'I'}];
+$('modStaff').innerHTML=staff({clef:'grand',ev:MOD,S:11,dx:4.6*11,end:true});
+const CAPS=['Home: C major, I','Still C major: vi','F♯ appears! V7 of G major','We have arrived: G major, I','G major: V','Authentic cadence in G major (V → I)'];
+$('modPlay').onclick=()=>playSeq(MOD.map(e=>e.n.map(strip)),{sp:1.05,on:i=>{$('modCap').textContent=i>=0?CAPS[i]:''}});
+
+const NK=['C','G','D','F','Bb','A'];
+const DOM={C:'G',G:'D',D:'A',F:'C',Bb:'F',A:'E'};
+function drawN(k){const dom=DOM[k];
+  $('nTab').innerHTML=`<tr><th>Home key</th><td><b>${kname(k)} major</b> (I)</td></tr><tr><th>Dominant key</th><td><b>${kname(dom)} major</b> (V) · one more sharp / one less flat</td></tr><tr><th>Relative minor</th><td><b>${kname(RELM[k])} minor</b> (vi) · same key signature</td></tr>`}
+seg('nKey',NK.map(k=>[k,kname(k)]),'C',drawN);drawN('C');
+
+drill('p',()=>{const k=pick(['C','G','F','a']),ty=pick(['authentic','half','plagal','deceptive']),C=cad(k,ty),opts=['Authentic','Half','Plagal','Deceptive'];
+  return {ask:`Press play. Which cadence is it? (${k==='a'?'A minor':kname(k)+' major'})`,html:staff({clef:'grand',ks:C.ks,ev:C.ch.map(c=>({n:c.map(x=>disp(x,C.ks))})),S:10,dx:5*10,end:true})+'<div class="row" style="padding:6px"><button class="pri" id="pPC">▶ Play</button></div>',
+    opts,ans:['authentic','half','plagal','deceptive'].indexOf(ty),why:`${C.labs.join(' → ')}.`,onShow(){$('pPC').onclick=()=>playSeq([C.pre,...C.ch],{sp:.95})}}});
+
+const gq=(a,b)=>qs({clef:'grand',ev:[{n:a},{n:b}],dx:5*10,end:true});
+const QZ=window.__QZ=[
+ ['What is a cadence?','',['A chord progression that ends a phrase','A change of key','A fast scale','A type of interval'],0,'A cadence closes a phrase.'],
+ ['Which progression is an authentic cadence?','',['IV → I','V (or V7) → I','V → vi','I → V'],1,'Authentic: V or V7 → I.'],
+ ['Which progression is a plagal cadence?','',['IV → I','V → I','V → vi','ii → V'],0,'Plagal: IV → I.'],
+ ['Which cadence ends on V or V7?','',['Authentic','Plagal','Half','Deceptive'],2,'Half cadence.'],
+ ['A deceptive cadence is V followed by which chord?','',['I','IV','vi','ii'],2,'V → vi (in minor, V → VI).'],
+ ['When writing cadences in a minor key, which form of the minor scale do you use?','',['Natural minor','Harmonic minor','Melodic minor descending','Chromatic'],1,'Harmonic minor, so V has the raised leading tone.'],
+ ['When music changes from the original key to another key for a reasonable amount of time, it is called:','',['Transposition','Modulation','Imitation','Syncopation'],1,'Modulation.'],
+ ['Besides the relative major or minor, music very often modulates to:','',['The dominant key','The chromatic key','A key with no relation','The subdominant minor only'],0,'The dominant key (V).'],
+ ['A modulation from C major to G major is a move from:','',['I to IV','I to V','I to vi','V to I'],1,'G is the 5th (dominant) of C.'],
+ ['When labeling a cadence in music, which chords do you label?','',['The first two chords','The last two chords of the phrase','Every chord','Only the first chord'],1,'Label the last two chords.'],
+ ['Name this cadence (C major).',gq(VC.V,VC.vi),['Authentic','Half','Plagal','Deceptive'],3,'G B D → A C E: V → vi.'],
+ ['Name this cadence (C major).',gq(VC.I,VC.V),['Authentic','Half','Plagal','Deceptive'],1,'Ends on G B D (V).'],
+ ['What is the dominant key of D major?','',['G major','A major','E major','B minor'],1,'The 5th note of D major is A.'],
+ ['What is the dominant key of F major?','',['B♭ major','C major','D minor','G major'],1,'The 5th note of F major is C.'],
+ ['In a modulation from C major to G major, which new accidental appears?','',['B♭','F♯','C♯','G♯'],1,'G major has F♯.'],
+ ['In A minor, a deceptive cadence is:','',['V → i','V → VI','iv → i','i → V'],1,'In minor: V → VI (F A C).'],
+ ['Which cadence is the "surprise" ending?','',['Authentic','Half','Plagal','Deceptive'],3,'We expect I, but hear vi.'],
+ ['What is the relative minor of G major?','',['E minor','B minor','D minor','A minor'],0,'G down 3 half steps = E.']];
+runQuiz(QZ);
+
+}
+</script>
+<script>(function(){var F={"1": "week-01-key-signatures.html", "2": "week-02-scales.html", "3": "week-03-intervals-and-triads.html", "4": "week-04-inversions-and-functions.html", "5": "week-05-dominant-7th-and-cadences.html", "6": "week-06-rhythm-and-terms.html", "7": "week-07-composition-and-transposition.html", "8": "week-08-history-i-and-review.html", "9": "week-09-keys-and-scales-review.html", "10": "week-10-advanced-intervals.html", "11": "week-11-triads-and-analysis.html", "12": "week-12-roman-numerals-and-v7.html", "13": "week-13-cadences-and-modulation.html", "14": "week-14-time-signatures-and-terms.html", "15": "week-15-history-ii-and-analysis.html", "16": "week-16-review-and-test.html"},CUR=13,IDS={"QHmmUJBJAv1zKpHiAfKVUh": "week-01-key-signatures.html", "A9wCKjv6LFbfviqFsGJ3vj": "week-02-scales.html", "KAt9UBsmYk94dEBXUSc5RH": "week-03-intervals-and-triads.html", "GMH8zKw18QM7GHbX7HX4Dp": "week-04-inversions-and-functions.html", "1CrFb7vnT6VtBh8FD5M4j9": "week-05-dominant-7th-and-cadences.html", "287gLvVCitkVU3uRpKgHdb": "week-06-rhythm-and-terms.html", "FWuMZLwijYLpwsrTKtbzEN": "week-07-composition-and-transposition.html", "5yEnJXZnBCdMhvpD2PMswp": "week-08-history-i-and-review.html", "SKDJrAkZuZN4rREwvbdTwm": "week-09-keys-and-scales-review.html", "G42eSevGchBMoKfthebvDH": "week-10-advanced-intervals.html", "7GrzDVd1xWeMDWEiqi3pCK": "week-11-triads-and-analysis.html", "JBJf6RFVwoADLdfGSmBpGZ": "week-12-roman-numerals-and-v7.html", "PYBzsSs1W9bJQaRJcHUjod": "week-13-cadences-and-modulation.html", "BkT48rJux3fDyV9Bz3xDLr": "week-14-time-signatures-and-terms.html", "UoZBYd8RhWUkSCLgRmjpL1": "week-15-history-ii-and-analysis.html", "5a6rTxuGtKbaScwe7L5oEx": "week-16-review-and-test.html"};var W=document.getElementById("weeks")||document.querySelector(".weeks");if(W){W.querySelectorAll("span,a").forEach(function(e){var mm=(e.textContent||"").match(/^(\d+)\.\s/);if(!mm)return;var k=+mm[1];if(k===CUR||!F[k])return;var a=document.createElement("a");a.href=F[k];a.textContent=e.textContent;e.replaceWith(a)})}document.querySelectorAll('a[href^="https://claude.ai/artifact/"]').forEach(function(a){var id=a.getAttribute("href").split("/").pop();if(IDS[id])a.setAttribute("href",IDS[id])})})();</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-5-6", "courseTitle": "CM Level 5 & 6", "week": 13, "title": "Cadences & Modulation"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

@@ -41,10 +41,10 @@ The Courses page lets students pick a course; each course has its own page at `c
 | --- | --- | --- |
 | ABRSM Music Theory Levels 1 to 5 | `courses/abrsm-theory/` | 16 weeks |
 | CM Level 1 & 2 | `courses/cm-level-1-2/` | placeholder |
-| CM Level 3 & 4 | `courses/cm-level-3-4/` | placeholder |
-| CM Level 5 & 6 | `courses/cm-level-5-6/` | placeholder |
-| CM Level 7 & 8 | `courses/cm-level-7-8/` | placeholder |
-| CM Level 9 + Advanced | `courses/cm-level-9-advanced/` | placeholder |
+| CM Level 3 & 4 | `courses/cm-level-3-4/` | 16 weeks |
+| CM Level 5 & 6 | `courses/cm-level-5-6/` | 16 weeks |
+| CM Level 7 & 8 | `courses/cm-level-7-8/` | 16 weeks |
+| CM Level 9 + Advanced | `courses/cm-level-9-advanced/` | 18 weeks |
 
 **Filling in a CM course:** upload its lesson pages into its folder, then in `assets/courses.js` find that course and fill in `weeks` (the full outline, one title per week) and `lessons` (one entry per page that is ready, same format as the ABRSM lessons). Its page switches from "Coming soon" to the week list automatically.
 

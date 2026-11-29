@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM 9 + Adv Week 2: Scales &amp; Modes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a theory workbook that makes sound
+   IDEA: every scale is a pattern of whole and half steps; change one step and you get a new scale or mode
+   PICTURE: a scale lab: choose a tonic and a scale, see it on the staff, the step pattern and the keyboard; notes that differ from major turn red
+   COLOUR and TYPE: paper white, ink black, one red for altered notes, blue for minor; Noto Serif + Inter, Noto Music clefs
+   LAYOUT: video, scale lab, minor forms + modes table, chromatic & whole tone, practice, 18-question quiz, course map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a);--blue:light-dark(#2f6fd6,#7aa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:52px;padding:0 10px}
+.types button{font-size:15px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px;overflow-x:auto}
+.staffbox svg{height:clamp(150px,22vw,210px);width:auto;max-width:none;display:block}
+.big{font-family:"Noto Serif",serif;font-size:clamp(26px,4.2vw,40px);color:var(--red);line-height:1.05}
+.form{font-family:"Noto Serif",serif;font-size:20px;margin:6px 0 2px;letter-spacing:.02em}
+.form .x{color:var(--red)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.st{border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;background:var(--bg);border:1.5px solid var(--blk)}
+.st.h{border-color:var(--red);color:var(--red);background:var(--hi)}
+.st.a{border-color:var(--blue);color:var(--blue)}
+.kb{position:relative;height:130px;margin-top:16px;user-select:none}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s}
+.kb .w{height:130px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:80px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .play{outline:4px solid #f2b33d;outline-offset:-4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--blk);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td button{min-height:38px;font-size:14px;padding:0 10px}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin:12px 0}
+.rule .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Noto Serif",serif;font-size:18px}
+.rule .n.bl{background:#2f6fd6}
+.fb{min-height:1.6em;font-weight:600}.ok{color:#1e8a4c}.no{color:var(--red)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+.weeks .lv{border:none;font-weight:700;color:var(--mute);padding-left:0}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:min(100%,340px);background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:#1e8a4c;background:#e3f3ea;color:#145c33}.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+@media(max-width:600px){table{font-size:13px}th:nth-child(4),td:nth-child(4){display:none}}
+@media(prefers-reduced-motion:reduce){.kb .w,.kb .k{transition:none}}
+.navb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}.navb:hover{border-color:var(--red);color:var(--red)}
+</style></head>
+<body>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← CM Level 9 + Advanced · all weeks</a>
+
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 2 of 18</span><span class="tag b">CM Level 9 + Advanced · Phase 1: Foundations</span>
+  <h1>Scales, modes and advanced scales</h1>
+  <p class="sub">A scale is a series of notes in alphabetical order, built from a fixed pattern of <b>whole steps (W)</b> and <b>half steps (H)</b>. The major scale is also the <b>Ionian mode</b> and the natural minor is the <b>Aeolian mode</b>. Move the pattern to a different starting point and you get the other modes. Outside the major/minor system are the <b>chromatic</b> scale (all half steps) and the <b>whole tone</b> scale (all whole steps).</p>
+
+  <div class="card" style="margin-bottom:24px">
+    <h2>Watch</h2>
+    <ul><li><a href="https://youtu.be/ROEPK-k3pE8">Week 2: Scales, modes and advanced scales</a></li></ul>
+  </div>
+
+  <div class="card">
+    <h2>Scale lab</h2>
+    <p>Choose a starting note and a scale. Notes that are <b style="color:var(--red)">different from the major scale</b> on the same tonic turn red, on the staff and on the keyboard.</p>
+    <div class="lbl">Tonic</div>
+    <div class="row keys" id="tonics" role="group" aria-label="Tonic"></div>
+    <div class="lbl">Scale</div>
+    <div class="row types" id="types" role="group" aria-label="Scale type"></div>
+    <div style="margin-top:18px">
+      <div class="big" id="sName" aria-live="polite"></div>
+      <div class="form" id="sForm"></div>
+      <div class="steps" id="sSteps"></div>
+      <p id="sText" style="margin:8px 0 10px"></p>
+      <div class="staffbox" id="sStaff"></div>
+      <div class="row" style="margin-top:12px"><button id="sPlay" class="pri">▶ Play</button><span id="chromDir" class="row"></span></div>
+    </div>
+    <div class="kb" id="kb" aria-label="Keyboard showing the notes of the scale"></div>
+    <p class="note-s" style="margin:10px 0 0">Grey = notes of the scale. Red = notes changed from the major scale. In the step boxes, <span style="color:var(--red);font-weight:700">H</span> = half step, W = whole step, <span style="color:var(--blue);font-weight:700">W+H</span> = augmented 2nd.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Major and the three minor forms</h2>
+    <div class="rule"><div class="n">M</div><div><b>Major (Ionian):</b> W W H W W W H. Half steps between 3–4 and 7–8.</div></div>
+    <div class="rule"><div class="n bl">n</div><div><b>Natural minor (Aeolian):</b> W H W W H W W. Uses the key signature exactly. Half steps between 2–3 and 5–6.</div></div>
+    <div class="rule"><div class="n bl">h</div><div><b>Harmonic minor:</b> natural minor with a <b>raised 7th</b>, up and down. The 6th to 7th becomes an <b>augmented 2nd</b> (W+H).<br><span class="note-s">A harmonic minor: A B C D E F <b>G♯</b> A.</span></div></div>
+    <div class="rule"><div class="n bl">m</div><div><b>Melodic minor:</b> <b>raised 6th and 7th going up</b>; coming <b>down it is the natural minor</b>.<br><span class="note-s">A melodic minor: up A B C D E <b>F♯ G♯</b> A, down A G F E D C B A.</span></div></div>
+    <p class="note-s">The raised notes are written as accidentals; they are never part of the key signature.</p>
+  </div>
+  <div class="card">
+    <h2>The seven modes on the white keys</h2>
+    <p class="note-s" style="margin-top:0">Each mode starts on a different degree of the C major scale and uses only white keys. Press <b>Try</b> to load it into the scale lab.</p>
+    <table><thead><tr><th>Mode</th><th>White keys</th><th>Sounds like</th><th>Pattern</th><th></th></tr></thead><tbody id="modeRows"></tbody></table>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Chromatic scale</h2>
+    <p>Made up <b>entirely of half steps</b>: all 12 different notes inside one octave. It is usually written with <b>sharps going up</b> and <b>flats coming down</b>.</p>
+    <div class="row"><button data-try="C,chromatic,up">Try: C ascending</button><button data-try="C,chromatic,down">Try: C descending</button></div>
+  </div>
+  <div class="card">
+    <h2>Whole tone scale</h2>
+    <p>Made up <b>entirely of whole steps</b>: only 6 different notes, then the octave. Because every step is the same there is no "home" note; it sounds dreamy and floating (Debussy loved it). There are only <b>two</b> different whole tone scales: one on C and one on C♯/D♭.</p>
+    <div class="row"><button data-try="C,whole,up">Try: on C</button><button data-try="D♭,whole,up">Try: on D♭</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Practice: name the scale</h2>
+    <p class="note-s" style="margin-top:0">Look at the notes (no key signature, only accidentals) and name the scale. These don't count.</p>
+    <div class="staffbox" id="pStaff"></div>
+    <p id="pAsk" style="font-weight:700;margin:12px 0 8px"></p>
+    <div class="row" id="pOpts" role="group" aria-label="Choose the scale"></div>
+    <p class="fb" id="pFb" aria-live="polite" style="margin-top:10px"></p>
+    <div class="row"><button id="pHear">▶ Hear it</button><button id="pNext">Next one ▸</button><span class="note-s" id="pScore"></span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Week 2 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 18-week CM theory course (Level 9 &amp; Advanced)</h2>
+  <div class="weeks" id="weeks"></div>
+  <p class="note-s" style="margin-top:14px">Next week: intervals by quality and number, augmented and diminished intervals, diatonic and chromatic half steps.</p>
+<div class="row" style="margin-top:14px"><a class="navb" href="cm9-week01.html">← Week 1</a><a class="navb" href="cm9-week03.html">Week 3 →</a></div>
+</div></section>
+
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{
+/* ---------- note maths ---------- */
+const LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const AS=a=>a>0?'♯':a<0?'♭':'';
+const nm=n=>n.l+AS(n.alt);
+const parse=t=>({l:t[0],alt:t.includes('♯')?1:t.includes('♭')?-1:0});
+const MAJ=[0,2,4,5,7,9,11,12];
+const T={
+ major:{name:'Major (Ionian)',s:MAJ},
+ natural:{name:'Natural minor (Aeolian)',s:[0,2,3,5,7,8,10,12]},
+ harmonic:{name:'Harmonic minor',s:[0,2,3,5,7,8,11,12]},
+ melodic:{name:'Melodic minor',s:[0,2,3,5,7,9,11,12],down:[0,2,3,5,7,8,10,12]},
+ dorian:{name:'Dorian',s:[0,2,3,5,7,9,10,12]},
+ phrygian:{name:'Phrygian',s:[0,1,3,5,7,8,10,12]},
+ lydian:{name:'Lydian',s:[0,2,4,6,7,9,11,12]},
+ mixolydian:{name:'Mixolydian',s:[0,2,4,5,7,9,10,12]},
+ locrian:{name:'Locrian',s:[0,1,3,5,6,8,10,12]},
+ chromatic:{name:'Chromatic'},
+ whole:{name:'Whole tone'}};
+const DIA=['major','natural','harmonic','melodic','dorian','phrygian','lydian','mixolydian','locrian'];
+const TONICS=['C','D','E','F','G','A','B','B♭','F♯'];
+const SHN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FLN=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+function mk(l,alt,midi){return {l,alt,m:midi,o:Math.floor((midi-alt)/12)-1}}
+function tonicMidi(t){const p=parse(t);return 60+BASE[p.l]+p.alt}
+// diatonic spelling
+function diaNotes(t,semis,dir=1){const p=parse(t),li=LET.indexOf(p.l),m0=tonicMidi(t);
+  return semis.map((s,j)=>{const l=LET[(li+j)%7],m=m0+s;let alt=((m-BASE[l])%12+12)%12;if(alt>6)alt-=12;return mk(l,alt,m)})}
+function pcNotes(t,semis,table){const p=parse(t),m0=tonicMidi(t);
+  return semis.map((s,j)=>{const m=m0+s;let name=table[((m%12)+12)%12];if(s%12===0)name=t;const q=parse(name);return mk(q.l,q.alt,m)})}
+let chromDir='up';
+function build(t,type){
+  if(type==='chromatic'){const up=[...Array(13).keys()];
+    return chromDir==='up'?{up:pcNotes(t,up,SHN)}:{up:pcNotes(t,up.slice().reverse(),FLN)}}
+  if(type==='whole'){const tb=t.includes('♭')?FLN:SHN;return {up:pcNotes(t,[0,2,4,6,8,10,12],tb)}}
+  const d=T[type],up=diaNotes(t,d.s);
+  return d.down?{up,down:diaNotes(t,d.down).reverse().slice(1)}:{up}}
+
+/* ---------- staff drawing ---------- */
+function sharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/>
+  <polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/>
+  <polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function flat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/>
+  <path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+function noteStaff(notes,{S=11,red=[],bar=-1,play=-1}={}){
+  const pad=3.6*S,x0=4.6*S,dx=2.9*S,W=x0+notes.length*dx+(bar>=0?dx*.5:0)+S*.6,top=pad,bot=top+4*S,H=bot+3.2*S;
+  const y=p=>bot-p*S/2;let s='';
+  for(let l=0;l<5;l++)s+=`<line x1="${S*.3}" x2="${W-S*.2}" y1="${top+l*S}" y2="${top+l*S}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+  s+=`<text class="m" x="${S*.75}" y="${y(2)+S*1.2}" font-size="${3.7*S}" fill="var(--ink)">𝄞</text>`;
+  notes.forEach((n,i)=>{const x=x0+i*dx+1.3*S+(bar>=0&&i>=bar?dx*.5:0),p=n.o*7+LET.indexOf(n.l)-30,yy=y(p),c=i===play?'#e0a020':red.includes(i)?'var(--red)':'var(--ink)';
+    for(let q=-2;q>=p;q-=2)s+=`<line x1="${x-S*1.05}" x2="${x+S*1.05}" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;
+    for(let q=10;q<=p;q+=2)s+=`<line x1="${x-S*1.05}" x2="${x+S*1.05}" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;
+    s+=`<ellipse cx="${x}" cy="${yy}" rx="${S*.64}" ry="${S*.46}" transform="rotate(-20 ${x} ${yy})" fill="${c}"/>`;
+    if(n.alt>0)s+=sharp(x-1.3*S,yy,S*.85,c);else if(n.alt<0)s+=flat(x-1.2*S,yy,S*.85,c)});
+  if(bar>=0){const bx=x0+bar*dx+dx*.35+S*.3;s+=`<line x1="${bx}" x2="${bx}" y1="${top}" y2="${bot}" stroke="var(--line)" stroke-width="${S*.12}"/>`}
+  s+=`<line x1="${W-S*.25}" x2="${W-S*.25}" y1="${top}" y2="${bot}" stroke="var(--line)" stroke-width="${S*.12}"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${notes.map(nm).join(' ')}">${s}</svg>`}
+
+/* ---------- audio ---------- */
+let ac,timers=[];
+const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,dur,vol){try{const a=ctx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+const now=()=>{try{return ctx().currentTime}catch(e){return 0}};
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.play').forEach(e=>e.classList.remove('play'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+
+/* ---------- keyboard ---------- */
+const kb=document.getElementById('kb'),WH=[0,2,4,5,7,9,11],BL={1:0,3:1,6:3,8:4,10:5};
+(function(){let h='';const nW=15;
+  for(let i=0;i<nW;i++){const m=60+12*Math.floor(i/7)+WH[i%7];h+=`<div class="w" data-m="${m}" style="left:${i/nW*100}%;width:${100/nW}%"></div>`}
+  for(let o=0;o<2;o++)for(const [pc,wi] of Object.entries(BL)){const m=60+12*o+ +pc,left=(o*7+wi+1)/nW*100-100/nW*0.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*0.62}%"></div>`}
+  kb.innerHTML=h})();
+function markKB(notes,red){kb.querySelectorAll('[data-m]').forEach(e=>{e.classList.remove('in','alt','play');e.textContent=''});
+  notes.forEach((n,i)=>{const e=kb.querySelector(`[data-m="${n.m}"]`);if(!e)return;e.classList.add('in');if(red.includes(i))e.classList.add('alt');e.textContent=nm(n)})}
+
+/* ---------- scale lab ---------- */
+let tn='A',ty='harmonic';
+function info(t,type){const b=build(t,type),up=b.up,red=[];let form='',steps=[];
+  if(DIA.includes(type)){const s=T[type].s;s.forEach((v,j)=>{if(j<7&&v!==MAJ[j])red.push(j)});
+    form=s.slice(0,7).map((v,j)=>{const d=v-MAJ[j];return d?`<span class="x">${d<0?'♭':'♯'}${j+1}</span>`:`${j+1}`}).join(' ')}
+  for(let i=1;i<up.length;i++)steps.push(Math.abs(up[i].m-up[i-1].m));
+  return {b,up,red,form,steps}}
+const STX={major:'The pattern every other scale is compared with.',natural:'Lowered 3rd, 6th and 7th compared with major. It follows the key signature of the relative major.',harmonic:'Natural minor with a raised 7th, so it has a leading tone. Notice the augmented 2nd between 6 and 7.',melodic:'Going up, the 6th and 7th are raised (it is major except for the ♭3). Coming down it returns to the natural minor.',
+ dorian:'A minor-sounding mode with a raised 6th (natural minor with ♮6). White keys: D to D.',phrygian:'A minor-sounding mode with a lowered 2nd: a half step right above the tonic. White keys: E to E.',lydian:'A major-sounding mode with a raised 4th. White keys: F to F.',mixolydian:'A major-sounding mode with a lowered 7th (no leading tone). White keys: G to G.',locrian:'Lowered 2nd and 5th: the tonic chord is diminished, so it is rarely used. White keys: B to B.',
+ chromatic:'Twelve half steps. Sharps going up, flats coming down.',whole:'Six whole steps, six different notes. No half steps, so no leading tone and no clear tonic.'};
+function drawLab(){document.querySelectorAll('#tonics button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tn));
+  document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===ty));
+  const I=info(tn,ty),all=I.b.down?[...I.up,...I.b.down]:I.up;
+  document.getElementById('sName').textContent=`${tn} ${['dorian','phrygian','lydian','mixolydian','locrian'].includes(ty)?T[ty].name:T[ty].name[0].toLowerCase()+T[ty].name.slice(1)}`;
+  document.getElementById('sForm').innerHTML=I.form?`Degrees: ${I.form} 8`:'';
+  document.getElementById('sSteps').innerHTML=I.steps.map(d=>`<span class="st ${d===1?'h':d===3?'a':''}">${d===1?'H':d===2?'W':'W+H'}</span>`).join('');
+  document.getElementById('sText').innerHTML=`<b>${I.up.map(nm).join(' ')}</b>${I.b.down?` &nbsp;·&nbsp; down: <b>${I.b.down.map(nm).join(' ')}</b>`:''}<br>${STX[ty]}`;
+  document.getElementById('sStaff').innerHTML=noteStaff(all,{S:11,red:I.red.concat(I.b.down?I.b.down.map((n,i)=>i+I.up.length).filter(i=>{const n=all[i];const dg=7-(i-I.up.length+1);return n.m-tonicMidi(tn)!==MAJ[dg]}):[]),bar:I.b.down?I.up.length:-1});
+  document.getElementById('chromDir').innerHTML=ty==='chromatic'?`<button data-d="up" aria-pressed="${chromDir==='up'}">↑ Up (sharps)</button><button data-d="down" aria-pressed="${chromDir==='down'}">↓ Down (flats)</button>`:'';
+  markKB(I.up,I.red)}
+document.getElementById('tonics').innerHTML=TONICS.map(t=>`<button data-t="${t}">${t}</button>`).join('');
+document.getElementById('types').innerHTML=Object.entries(T).map(([k,v])=>`<button data-y="${k}">${v.name}</button>`).join('');
+document.getElementById('tonics').onclick=e=>{const b=e.target.closest('button');if(b){stopAll();tn=b.dataset.t;drawLab()}};
+document.getElementById('types').onclick=e=>{const b=e.target.closest('button');if(b){stopAll();ty=b.dataset.y;drawLab()}};
+document.getElementById('chromDir').onclick=e=>{const b=e.target.closest('button');if(b){stopAll();chromDir=b.dataset.d;drawLab()}};
+function playNotes(notes,onStep){stopAll();const t0=now()+.06,sp=.34;
+  notes.forEach((n,i)=>{tone(t0+i*sp,hz(n.m),sp*.95,.22);at((i*sp+.06)*1000,()=>onStep&&onStep(i,n))});
+  at((notes.length*sp+.2)*1000,()=>onStep&&onStep(-1))}
+document.getElementById('sPlay').onclick=()=>{const I=info(tn,ty),all=I.b.down?[...I.up,...I.b.down]:I.up;
+  playNotes(all,(i,n)=>{kb.querySelectorAll('.play').forEach(e=>e.classList.remove('play'));if(i>=0)kb.querySelector(`[data-m="${n.m}"]`)?.classList.add('play')})};
+function load(t,y,d){stopAll();tn=t;ty=y;if(d)chromDir=d;drawLab();document.getElementById('sName').scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const [t,y,d]=b.dataset.try.split(',');load(t,y,d)});
+drawLab();
+
+/* ---------- modes table ---------- */
+const MODES=[['Ionian','C–C','Major','major','C'],['Dorian','D–D','Minor, raised 6th','dorian','D'],['Phrygian','E–E','Minor, lowered 2nd','phrygian','E'],['Lydian','F–F','Major, raised 4th','lydian','F'],['Mixolydian','G–G','Major, lowered 7th','mixolydian','G'],['Aeolian','A–A','Natural minor','natural','A'],['Locrian','B–B','Lowered 2nd &amp; 5th (diminished)','locrian','B']];
+document.getElementById('modeRows').innerHTML=MODES.map(([n,w,s,y,t])=>{const st=[];const v=T[y].s;for(let i=1;i<8;i++)st.push(v[i]-v[i-1]===1?'H':'W');return `<tr><td><b>${n}</b></td><td>${w}</td><td>${s}</td><td style="white-space:nowrap">${st.join(' ')}</td><td><button data-m="${t},${y}">Try</button></td></tr>`}).join('');
+document.getElementById('modeRows').onclick=e=>{const b=e.target.closest('button');if(b){const [t,y]=b.dataset.m.split(',');load(t,y)}};
+
+/* ---------- practice ---------- */
+const PTY=['major','natural','harmonic','melodic','dorian','phrygian','lydian','mixolydian','locrian','whole','chromatic'];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let pq=null,pdone=false,right=0,tries=0;
+function pNotes(){const sv=chromDir;chromDir='up';const b=build(pq.t,pq.y);chromDir=sv;return b.down?[...b.up,...b.down]:b.up}
+function newP(){let nq;do nq={t:TONICS[Math.floor(Math.random()*TONICS.length)],y:PTY[Math.floor(Math.random()*PTY.length)]};while(pq&&nq.y===pq.y);pq=nq;pdone=false;
+  const b=build(pq.t,pq.y);document.getElementById('pStaff').innerHTML=noteStaff(pNotes(),{S:11,bar:b.down?b.up.length:-1});
+  document.getElementById('pAsk').textContent=`This scale starts on ${pq.t}. What kind of scale is it?`;
+  const opts=shuffle([pq.y,...shuffle(PTY.filter(x=>x!==pq.y)).slice(0,3)]);
+  document.getElementById('pOpts').innerHTML=opts.map(y=>`<button data-y="${y}">${T[y].name}</button>`).join('');
+  document.getElementById('pFb').textContent=''}
+document.getElementById('pOpts').onclick=e=>{const b=e.target.closest('button');if(!b||pdone)return;pdone=true;tries++;const ok=b.dataset.y===pq.y;if(ok)right++;
+  document.querySelectorAll('#pOpts button').forEach(x=>{x.disabled=true;if(x.dataset.y===pq.y)x.classList.add('right');else if(x===b){x.style.borderColor='var(--red)';x.style.color='var(--red)'}});
+  const fb=document.getElementById('pFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Yes! ':`✗ It's ${pq.t} ${T[pq.y].name}. `)+STX[pq.y];
+  document.getElementById('pScore').textContent=`${right} / ${tries} correct`};
+document.getElementById('pHear').onclick=()=>playNotes(pNotes());
+document.getElementById('pNext').onclick=()=>{stopAll();newP()};
+newP();
+
+/* ---------- 18-question quiz ---------- */
+const qimg=(t,y)=>{const b=build(t,y);return `<div class="qimg">${noteStaff(b.up,{S:9})}</div>`};
+const QZ=window.__QZ=[
+ ['What is the pattern of whole (W) and half (H) steps in a major scale?','',['W H W W H W W','W W H W W W H','W W W H W W H','H W W W H W W'],1,'Major: W W H W W W H, half steps between 3–4 and 7–8.'],
+ ['The major scale is the same as which mode?','',['Dorian','Lydian','Ionian','Aeolian'],2,'Major = Ionian mode (C to C on the white keys).'],
+ ['The natural minor scale is the same as which mode?','',['Aeolian','Phrygian','Locrian','Mixolydian'],0,'Natural minor = Aeolian mode (A to A on the white keys).'],
+ ['In the harmonic minor scale, which degree is raised?','',['The 3rd','The 6th','The 7th','The 6th and 7th'],2,'Harmonic minor raises only the 7th, going up and coming down.'],
+ ['In the melodic minor scale, what happens?','',['The 7th is raised up and down','The 6th and 7th are raised going up; it is natural minor coming down','The 3rd is raised going up','The 6th is lowered going up'],1,'Raised 6th and 7th ascending; natural minor descending.'],
+ ['The interval between the 6th and 7th degrees of the harmonic minor scale is:','',['a half step','a whole step','an augmented 2nd (whole + half step)','a minor 3rd'],2,'E.g. F to G♯ in A harmonic minor: three half steps, spelled as an augmented 2nd.'],
+ ['A chromatic scale is made up entirely of:','',['whole steps','half steps','perfect 5ths','major and minor 3rds'],1,'All half steps: 12 different notes in an octave.'],
+ ['A whole tone scale has how many different notes?','',['5','6','7','12'],1,'Six whole steps fill the octave, so six different notes.'],
+ ['Using only white keys, which mode starts on D?','',['Phrygian','Lydian','Dorian','Mixolydian'],2,'C Ionian, D Dorian, E Phrygian, F Lydian, G Mixolydian, A Aeolian, B Locrian.'],
+ ['Using only white keys, which mode starts on G?','',['Mixolydian','Locrian','Lydian','Aeolian'],0,'G to G on the white keys is Mixolydian.'],
+ ['Which mode is a major scale with a raised 4th?','',['Mixolydian','Lydian','Dorian','Ionian'],1,'Lydian: F G A B C D E F (B♮ instead of B♭).'],
+ ['Which mode is a major scale with a lowered 7th?','',['Lydian','Aeolian','Mixolydian','Phrygian'],2,'Mixolydian: G A B C D E F♮ G.'],
+ ['Which mode is a natural minor scale with a raised 6th?','',['Dorian','Phrygian','Locrian','Aeolian'],0,'Dorian: D E F G A B♮ C D.'],
+ ['Which mode has a half step between the 1st and 2nd degrees and sounds minor?','',['Lydian','Phrygian','Dorian','Mixolydian'],1,'Phrygian has a lowered 2nd: E F G A B C D E.'],
+ ['Which mode has a diminished 5th above the tonic, so its tonic triad is diminished?','',['Locrian','Lydian','Aeolian','Dorian'],0,'Locrian: B C D E F G A B. B to F is a diminished 5th.'],
+ ['Name this scale.',qimg('E','harmonic'),['E natural minor','E harmonic minor','E melodic minor','E Dorian'],1,'E F♯ G A B C D♯ E: natural minor with a raised 7th (D♯).'],
+ ['Name this scale.',qimg('F','lydian'),['F major','F Mixolydian','F Lydian','F Dorian'],2,'F G A B C D E F: B♮ is a raised 4th, so F Lydian.'],
+ ['G melodic minor, going up: which notes are raised compared with G natural minor?','',['E♮ and F♯','F♯ only','B♮ and E♮','E♭ and F'],0,'G natural minor has E♭ and F; ascending melodic raises them to E♮ and F♯.']];
+const qz=document.getElementById('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+function drawQZ(){qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')}
+qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');document.getElementById('qwarn').textContent=''};
+document.getElementById('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=document.getElementById('qwarn');
+  if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+  submitted=true;w.textContent='';let score=0;
+  QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+  const nmv=document.getElementById('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=document.getElementById('qres');
+  r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nmv?`<b>${nmv.replace(/[<>&"']/g,'')}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('qreset').onclick=()=>{submitted=false;ans.fill(-1);drawQZ();document.getElementById('qres').hidden=true;document.getElementById('qwarn').textContent=''};
+drawQZ();
+
+/* ---------- course map ---------- */
+const W=[[1,'Key signatures & tonality'],[2,'Scales, modes & advanced scales'],[3,'Intervals & half steps'],[4,'Triads & inversions'],[5,'Primary & secondary triads'],[6,'Seventh chords'],[7,'Secondary dominants'],[8,'Cadences & progressions'],[9,'Modulation'],[10,'Review: weeks 1–9'],
+ [11,'Rhythm, meter & terms'],[12,'Texture & techniques I'],[13,'Techniques II & advanced devices'],[14,'Baroque, dance suite & fugue'],[15,'Classical period & forms'],[16,'Romantic & Impressionist'],[17,'20th century & beyond'],[18,'Comprehensive review']];
+const LINKS={"1": "cm9-week01.html", "2": "cm9-week02.html", "3": "cm9-week03.html", "4": "cm9-week04.html", "5": "cm9-week05.html", "6": "cm9-week06.html", "7": "cm9-week07.html", "8": "cm9-week08.html", "9": "cm9-week09.html", "10": "cm9-week10.html", "11": "cm9-week11.html", "12": "cm9-week12.html", "13": "cm9-week13.html", "14": "cm9-week14.html", "15": "cm9-week15.html", "16": "cm9-week16.html", "17": "cm9-week17.html", "18": "cm9-week18.html"};
+document.getElementById('weeks').innerHTML='<span class="lv">Phase 1 · Foundations</span>'+W.map(([n,w])=>{const t=`${n}. ${w}`;return (n===11?'<span class="lv" style="flex-basis:100%;height:0;padding:0;margin:0"></span><span class="lv">Phase 2 · Form &amp; history</span>':'')+(n===2?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`)}).join('');
+}
+</script>
+<script>(function(){var F={"1": "week-01-key-signatures-and-tonality.html", "2": "week-02-scales-and-modes.html", "3": "week-03-intervals.html", "4": "week-04-triads-and-inversions.html", "5": "week-05-primary-and-secondary-triads.html", "6": "week-06-seventh-chords.html", "7": "week-07-secondary-dominants.html", "8": "week-08-cadences-and-progressions.html", "9": "week-09-modulation.html", "10": "week-10-review-weeks-1-9.html", "11": "week-11-rhythm-meter-and-terms.html", "12": "week-12-texture-and-techniques-i.html", "13": "week-13-techniques-ii-and-advanced-devices.html", "14": "week-14-baroque-dance-suite-and-fugue.html", "15": "week-15-classical-period-and-forms.html", "16": "week-16-romantic-and-impressionist.html", "17": "week-17-the-20th-century-and-beyond.html", "18": "week-18-comprehensive-review.html"},CUR=2,IDS={"QUGtR2g3Y4UVhJciySmdWY": "week-01-key-signatures-and-tonality.html", "2Lr5gQjk54Ucq1Dew2sPpL": "week-02-scales-and-modes.html", "HTRExKj2CLPv5hn6qXmKE1": "week-03-intervals.html", "PyFm7KNzsSubEncysHfMby": "week-04-triads-and-inversions.html", "YFgGNxJ3wCQsfFRzbGEFwd": "week-05-primary-and-secondary-triads.html", "2ycAeTYTw6Qe9o2yz2N5Pe": "week-06-seventh-chords.html", "4X7YD5GnUWZzw3qZUsTKxe": "week-07-secondary-dominants.html", "BzvXGnfuYx6jSay3WL4ULK": "week-08-cadences-and-progressions.html", "5Xp18Ja3VtctZdE5pm976m": "week-09-modulation.html", "6jX1GRHfZBQypYf9K9RNo7": "week-10-review-weeks-1-9.html", "KCLmqfYF9HCNK1tPVXszJU": "week-11-rhythm-meter-and-terms.html", "GiVgkMCzFYa5r1UMK6Q8rr": "week-12-texture-and-techniques-i.html", "HsBwDJwFm5D5WX1n9Wc3Ny": "week-13-techniques-ii-and-advanced-devices.html", "PY37qkkQD6BEpi7BRxp1bq": "week-14-baroque-dance-suite-and-fugue.html", "6CqLfswiZonhQY1GFekupz": "week-15-classical-period-and-forms.html", "QqZ3dma2L3cpV64EX5w5q6": "week-16-romantic-and-impressionist.html", "VoUZyn7bWCxcat2UKMFM12": "week-17-the-20th-century-and-beyond.html", "Q1b9Dn1jRfZvSP22sTH9wX": "week-18-comprehensive-review.html"};var W=document.getElementById("weeks")||document.querySelector(".weeks");if(W){W.querySelectorAll("span,a").forEach(function(e){var mm=(e.textContent||"").match(/^(\d+)\.\s/);if(!mm)return;var k=+mm[1];if(k===CUR||!F[k])return;var a=document.createElement("a");a.href=F[k];a.textContent=e.textContent;e.replaceWith(a)})}document.querySelectorAll('a[href^="https://claude.ai/artifact/"]').forEach(function(a){var id=a.getAttribute("href").split("/").pop();if(IDS[id])a.setAttribute("href",IDS[id])})})();</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-9-advanced", "courseTitle": "CM Level 9 + Advanced", "week": 2, "title": "Scales & Modes"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

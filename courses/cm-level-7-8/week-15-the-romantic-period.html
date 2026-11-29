@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM 7–8 Week 15: The Romantic Period</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a history lesson you can listen to
+   IDEA: Romantic music says how it feels: singing melodies, colourful chromatic harmony, rhythms that push and pull
+   PICTURE: a timeline of the composers across 1830–1900, a two-against-three rhythm you can watch, and a nocturne texture
+   COLOUR and TYPE: paper white, ink black, one red accent for the period band; Noto Serif + Inter
+   LAYOUT: video, timeline, characteristic demos, programme music, composers, quiz, course map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a);--blue:light-dark(#2f6fd6,#7aa7ff);--bhi:light-dark(#dfe9fb,#1f2d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:52px;padding:0 10px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px}
+.staffbox svg{width:100%;max-height:300px;display:block}
+.big{font-family:"Noto Serif",serif;font-size:clamp(28px,4.6vw,42px);color:var(--red);line-height:1}
+.big.bl{color:var(--blue)}
+.kb{position:relative;height:130px;margin-top:10px;user-select:none}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s}
+.kb .w{height:130px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:80px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .play{outline:4px solid #f2b33d;outline-offset:-4px}
+.fb{min-height:1.6em;font-weight:600}.ok{color:#1e8a4c}.no{color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--blk);vertical-align:top}.tbl th{font-size:13px;color:var(--mute)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:min(100%,380px);background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:#1e8a4c;background:#e3f3ea;color:#145c33;opacity:1}.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red);opacity:1}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.kb .w,.kb .k{transition:none}}
+.kb .rm{outline:5px solid #2f6fd6;outline-offset:-5px}
+.fig{position:relative;width:100%;overflow:hidden}.fig svg{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.cc{background:var(--paper);border-radius:14px;padding:14px 16px}.cc h3{margin:0 0 4px;font-size:19px}.cc .d{font-size:13px;color:var(--mute);font-weight:600}
+.cc p{margin:.4em 0 0;font-size:15px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ladder .ar{color:var(--mute);font-weight:700}
+.beatrow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.beat{flex:1 1 40px;min-width:40px;height:64px;border-radius:10px;background:var(--bg);border:2px solid var(--blk);display:grid;place-items:center;font-family:"Noto Serif",serif;font-weight:700;font-size:20px;transition:background .08s}
+.beat.strong{border-color:var(--red)}.beat.on{background:var(--hi)}.beat.grp{margin-left:14px}
+.term{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--blk)}.term b{font-family:"Noto Serif",serif;font-size:18px}
+@media(max-width:600px){.term{grid-template-columns:1fr}}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin:12px 0}
+.rule .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Noto Serif",serif;font-size:20px}
+.rule .n.bl{background:#2f6fd6}
+.card .cc{background:var(--bg)}
+</style></head>
+<body>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← CM Level 7 &amp; 8 · all weeks</a>
+
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 15 of 16</span><span class="tag b">CM Levels 7 &amp; 8</span>
+  <h1>The Romantic period (1830–1900)</h1>
+  <p class="sub">Romantic music is <b>highly emotional</b>. Composers wrote <b>programme music</b> about things, people or feelings. Harmonies became more <b>complicated and chromatic</b>, melodies <b>lyrical and singing</b>, and rhythms full of <b>syncopation and cross-rhythms</b> such as two against three.</p>
+  <div class="card">
+    <h2>Watch</h2>
+    <ul><li><a href="https://youtu.be/kd-e2WSM7I4">Week 15: The Romantic period</a></li></ul>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Timeline</h2>
+    <p>The composers you study this week. The shaded band is the Romantic period.</p>
+    <div class="fig" id="tl"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Cross-rhythm: two against three</h2>
+    <p>One hand plays <b>two</b> even notes while the other plays <b>three</b> in the same time. Both start together; they never meet again until the next beat.</p>
+    <div class="fig" id="xr"></div>
+    <div class="row" style="margin-top:10px"><button id="xrPlay" class="pri">▶ Play</button><button id="xrStop">Stop</button></div>
+    <p class="note-s" style="margin-top:10px">Tip: say "<b>nice cup of tea</b>". "Nice" = both hands, "cup" = three, "of" = two, "tea" = three.</p>
+  </div>
+  <div class="card">
+    <h2>Chromatic harmony</h2>
+    <p>Romantic harmony uses notes from <b>outside the key</b> to add colour. Compare a plain progression with a chromatic one: listen to the top line slide by half steps.</p>
+    <div class="row" id="hB" role="group" aria-label="Harmony"></div>
+    <div class="staffbox" id="hStaff" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:10px"><button id="hPlay" class="pri">▶ Play</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>A singing melody: the nocturne</h2>
+    <p>The <b>nocturne</b> ("night piece"), invented by <b>John Field</b>, puts a lyrical, singing melody over wide, flowing broken chords in the left hand, held together with the pedal.</p>
+    <div class="fig" id="noc"></div>
+    <div class="row" style="margin-top:10px"><button id="nocPlay" class="pri">▶ Play</button></div>
+  </div>
+  <div class="card">
+    <h2>Programme music</h2>
+    <p><b>Programme music</b> is written <b>about something</b>: a story, a place, a person or a feeling. The title tells the listener what to imagine.</p>
+    <div class="cc" style="margin-top:8px"><h3>Grieg: In the Hall of the Mountain King</h3><p>From the music to <i>Peer Gynt</i>: trolls creep, then chase faster and louder.</p></div>
+    <div class="cc" style="margin-top:8px"><h3>Mendelssohn: Songs Without Words</h3><p>Piano pieces that "sing" a song with no words, some with titles like <i>Venetian Boat Song</i>.</p></div>
+    <div class="cc" style="margin-top:8px"><h3>Grieg: Lyric Pieces</h3><p>Short piano pictures such as <i>Wedding Day at Troldhaugen</i> and <i>Butterfly</i>.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Composers</h2>
+  <div class="cards" id="comp"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Week 15 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week CM theory course (Levels 7 &amp; 8)</h2>
+  <div class="weeks" id="weeks"></div>
+  <p class="note-s" style="margin-top:14px">Next week: the 20th and 21st centuries. Atonality, bitonality, quartal harmony and changing meters.</p>
+</div></section>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap"><a href="week-14-the-classical-period.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">← Week 14</a><a href="week-16-the-20th-and-21st-centuries.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">Week 16 →</a></div>
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{
+/* ---------- note maths ---------- */
+const LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const accStr=a=>a===1?'♯':a===-1?'♭':a===2?'𝄪':a===-2?'𝄫':'';
+const parse=t=>({l:t[0],alt:t.includes('𝄪')?2:t.includes('𝄫')?-2:t.includes('♯')?1:t.includes('♭')?-1:0});
+const mk=(abs,m,extra)=>{const l=LET[((abs%7)+7)%7],oct=Math.floor(abs/7),nat=12*(oct+1)+BASE[l];return Object.assign({l,oct,alt:m-nat,m,abs,name:l+accStr(m-nat)},extra||{})};
+const N=(name,oct=4)=>{const t=parse(name),abs=oct*7+LET.indexOf(t.l);return mk(abs,12*(oct+1)+BASE[t.l]+t.alt)};
+const up=(n,num,semi)=>mk(n.abs+num-1,n.m+semi);
+const dn=(n,num,semi)=>mk(n.abs-num+1,n.m-semi);
+const oc=(n,o)=>mk(n.abs+7*o,n.m+12*o,n.c?{c:n.c}:null);
+const tint=(n,c)=>Object.assign({},n,{c});
+const PAT={maj:[2,2,1,2,2,2,1],nat:[2,1,2,2,1,2,2],har:[2,1,2,2,1,3,1],mel:[2,1,2,2,2,2,1]};
+function spellDia(ton,steps,oct=4){const t=parse(ton);let abs=oct*7+LET.indexOf(t.l),m=12*(oct+1)+BASE[t.l]+t.alt;const out=[mk(abs,m)];
+  steps.forEach(s=>{abs++;m+=s;out.push(mk(abs,m))});return out}
+/* scale degree k (0 = tonic, may be negative or >6) of a key */
+function deg(ton,type,k,oct=4){const sc=spellDia(ton,PAT[type],oct).slice(0,7),o=Math.floor(k/7),i=((k%7)+7)%7;return oc(sc[i],o)}
+const triad=(ton,type,d,oct=4)=>[0,2,4].map(j=>deg(ton,type,d+j,oct));
+const qualOf=ns=>{const a=(ns[1].m-ns[0].m+12)%12,b=(ns[2].m-ns[0].m+12)%12;return a===4&&b===7?'M':a===3&&b===7?'m':a===4&&b===8?'A':a===3&&b===6?'d':'?'};
+const QN={M:'major',m:'minor',A:'augmented',d:'diminished'};
+const ROM=['I','II','III','IV','V','VI','VII'];
+const roman=(d,q)=>q==='M'?ROM[d]:q==='m'?ROM[d].toLowerCase():q==='A'?ROM[d]+'+':ROM[d].toLowerCase()+'°';
+const KSIG={C:['#',0],G:['#',1],D:['#',2],A:['#',3],E:['#',4],B:['#',5],'F♯':['#',6],'C♯':['#',7],F:['b',1],'B♭':['b',2],'E♭':['b',3],'A♭':['b',4],'D♭':['b',5],'G♭':['b',6],'C♭':['b',7]};
+const MINSIG={A:['#',0],E:['#',1],B:['#',2],'F♯':['#',3],'C♯':['#',4],'G♯':['#',5],D:['b',1],G:['b',2],C:['b',3],F:['b',4],'B♭':['b',5],'E♭':['b',6]};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- glyphs ---------- */
+function sharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/>
+  <polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/>
+  <polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function flat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/>
+  <path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+function natural(x,y,S,c){const t=.11*S,l=x-.22*S,r=x+.22*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${l-t/2}" y="${y-1.25*S}" width="${t}" height="${1.75*S}"/><rect x="${r-t/2}" y="${y-.5*S}" width="${t}" height="${1.75*S}"/>
+  <polygon points="${l},${y-.3*S+.1*S} ${r},${y-.3*S-.1*S} ${r},${y-.3*S-.1*S-bt} ${l},${y-.3*S+.1*S-bt}"/>
+  <polygon points="${l},${y+.42*S+.1*S} ${r},${y+.42*S-.1*S} ${r},${y+.42*S-.1*S-bt} ${l},${y+.42*S+.1*S-bt}"/></g>`}
+function dsharp(x,y,S,c){const r=.36*S;return `<g stroke="${c}" stroke-width="${.2*S}" stroke-linecap="round"><line x1="${x-r}" y1="${y-r}" x2="${x+r}" y2="${y+r}"/><line x1="${x-r}" y1="${y+r}" x2="${x+r}" y2="${y-r}"/></g>`}
+const dflat=(x,y,S,c)=>flat(x-.42*S,y,S,c)+flat(x+.38*S,y,S,c);
+const GLY={1:sharp,'-1':flat,0:natural,2:dsharp,'-2':dflat};
+const KPOS={t:{'#':[8,5,9,6,3,7,4],b:[4,7,3,6,2,5,1]},b:{'#':[6,3,7,4,1,5,2],b:[2,5,1,4,0,3,-1]}};
+const SH='FCGDAEB',FL='BEADGCF';
+
+/* ---------- general staff ----------
+   cols: [{n:[notes], lab:'text' or ['6','4'], top:'text', bar:true, labc:'colour'}]
+   notes may carry .c (colour) and .st ('t'|'b') */
+function staff({clef='t',cols=[],S=10,ks=null,dx=3.2,track=true,time=null,end=false}){
+  const hasTop=cols.some(c=>c.top),staves=clef==='g'?['t','b']:[clef],gap=5.2*S,ksn=ks?ks[1]:0,x0=4.6*S+ksn*1.08*S+(time?2.4*S:0)+.6*S,colW=dx*S;
+  const W=x0+Math.max(cols.length,1)*colW+.8*S,top0=(hasTop?6:3.6)*S,labRows=Math.max(1,...cols.map(c=>Array.isArray(c.lab)?c.lab.length:c.lab?1:0));
+  const tops=staves.map((s,i)=>top0+i*(4*S+gap)),botL=tops[tops.length-1]+4*S,H=botL+2.6*S+labRows*1.5*S;let s='';
+  const posOf=(n,st)=>st==='t'?n.abs-30:n.abs-18;
+  staves.forEach((st,si)=>{const top=tops[si],bot=top+4*S,y=p=>bot-p*S/2;
+    for(let l=0;l<5;l++)s+=`<line x1="${S*.3}" x2="${W-S*.2}" y1="${top+l*S}" y2="${top+l*S}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+    s+=st==='t'?`<text class="m" x="${S*.75}" y="${y(2)+S*1.2}" font-size="${3.7*S}" fill="var(--ink)">𝄞</text>`:`<text class="m" x="${S*.75}" y="${y(6)+S*2.45}" font-size="${3.7*S}" fill="var(--ink)">𝄢</text>`;
+    if(ks)for(let i=0;i<ks[1];i++)s+=(ks[0]==='#'?sharp:flat)(4.6*S+i*1.08*S,y(KPOS[st][ks[0]][i]),S,'var(--ink)');
+    if(time){const tx=4.6*S+ksn*1.08*S+1.1*S;
+      if(time==='C'||time==='¢')s+=`<text x="${tx}" y="${y(4)+S*.75}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.6*S}" fill="var(--ink)">C</text>`+(time==='¢'?`<line x1="${tx}" x2="${tx}" y1="${top-.6*S}" y2="${bot+.6*S}" stroke="var(--ink)" stroke-width="${.16*S}"/>`:'');
+      else{const [a,b]=time.split('/');s+=`<text x="${tx}" y="${y(6)+S*.75}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.3*S}" fill="var(--ink)">${a}</text><text x="${tx}" y="${y(2)+S*.75}" text-anchor="middle" font-family="Noto Serif,serif" font-weight="700" font-size="${2.3*S}" fill="var(--ink)">${b}</text>`}}
+  });
+  if(staves.length>1)s+=`<line x1="${S*.3}" x2="${S*.3}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.14}"/>`;
+  const seen={},ksAlt=l=>{if(!ks)return 0;const set=(ks[0]==='#'?SH:FL).slice(0,ks[1]);return set.includes(l)?(ks[0]==='#'?1:-1):0};
+  cols.forEach((col,ci)=>{const cx=x0+ci*colW+colW/2;
+    if(col.bar){const bx=cx-colW/2;s+=`<line x1="${bx}" x2="${bx}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.12}"/>`;for(const k in seen)delete seen[k]}
+    staves.forEach((st,si)=>{const top=tops[si],bot=top+4*S,y=p=>bot-p*S/2;
+      const ns=(col.n||[]).filter(n=>(n.st||(clef==='g'?(n.m<60?'b':'t'):clef))===st).map(n=>({n,p:posOf(n,st)})).sort((a,b)=>a.p-b.p);
+      let prevP=null,prevShift=false,accK=0;
+      ns.forEach(({p})=>{for(let lp=-2;lp>=p;lp-=2)s+=`<line x1="${cx-1.15*S}" x2="${cx+1.15*S+(ns.length>1?.9*S:0)}" y1="${y(lp)}" y2="${y(lp)}" stroke="var(--line)" stroke-width="${S*.1}"/>`;
+        for(let lp=10;lp<=p;lp+=2)s+=`<line x1="${cx-1.15*S}" x2="${cx+1.15*S+(ns.length>1?.9*S:0)}" y1="${y(lp)}" y2="${y(lp)}" stroke="var(--line)" stroke-width="${S*.1}"/>`});
+      const accs=[];
+      ns.forEach(({n,p})=>{const shift=prevP!==null&&p-prevP===1&&!prevShift;prevShift=shift;prevP=p;const x=cx+(shift?1.3*S:0),cy=y(p),col_=n.c||'var(--ink)';
+        const key=n.l+n.oct+st,base=key in seen?seen[key]:ksAlt(n.l),show=track?base!==n.alt:n.alt!==ksAlt(n.l);if(track)seen[key]=n.alt;
+        if(show&&GLY[n.alt]!==undefined)accs.push({n,cy,col:n.c||(n.alt?'var(--red)':'var(--ink)')});
+        s+=`<ellipse cx="${x}" cy="${cy}" rx="${.72*S}" ry="${.5*S}" fill="${col_}"/><ellipse cx="${x}" cy="${cy}" rx="${.36*S}" ry="${.24*S}" transform="rotate(-35 ${x} ${cy})" fill="var(--bg)"/>`});
+      accs.reverse().forEach((a,k)=>{s+=GLY[a.n.alt](cx-1.5*S-(k%2)*1.05*S,a.cy,S*.9,a.col)})});
+    const labs=Array.isArray(col.lab)?col.lab:col.lab?[col.lab]:[];
+    const lx=cx+((col.span||1)-1)*colW/2;labs.forEach((t,li)=>s+=`<text x="${lx}" y="${botL+2.7*S+li*1.45*S}" text-anchor="middle" font-size="${1.35*S}" font-family="Noto Serif,serif" font-weight="700" fill="${col.labc||'var(--ink)'}">${t}</text>`);
+    if(col.top)s+=`<text x="${cx}" y="${1.5*S}" text-anchor="middle" font-size="${1.2*S}" font-family="Inter,sans-serif" font-weight="700" fill="${col.topc||'var(--mute)'}">${col.top}</text>`});
+  if(end){const ex=W-.9*S;s+=`<line x1="${ex-.5*S}" x2="${ex-.5*S}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.1}"/><line x1="${ex}" x2="${ex}" y1="${tops[0]}" y2="${botL}" stroke="var(--line)" stroke-width="${S*.3}"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Music staff">${s}</svg>`}
+
+/* ---------- audio ---------- */
+let ac,timers=[];
+const actx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,dur,vol){try{const a=actx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=actx().createOscillator(),og=actx().createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+function click(t,acc){try{const a=actx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1500:900;g.gain.setValueAtTime(acc?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.07)}catch(e){}}
+const now=()=>{try{return actx().currentTime}catch(e){return 0}};
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.play').forEach(e=>e.classList.remove('play'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+const chordAt=(t,ms,d=.6,v=.13)=>ms.forEach(m=>tone(t,hz(m),d,v));
+/* seq: array of arrays of midi numbers; plays one after another */
+function playSeq(seq,sp=.6,onStep,vol=.12){stopAll();const t0=now()+.06;seq.forEach((ms,i)=>{chordAt(t0+i*sp,ms,sp*.95,ms.length>1?vol:.22);if(onStep)at(i*sp*1000+60,()=>onStep(i))});if(onStep)at(seq.length*sp*1000+100,()=>onStep(-1))}
+
+/* ---------- keyboard ---------- */
+function makeKB(el,lo=60,nW=15){const WH=[0,2,4,5,7,9,11],BL={1:0,3:1,6:3,8:4,10:5};let h='';const oct0=lo;
+  for(let i=0;i<nW;i++){const m=oct0+12*Math.floor(i/7)+WH[i%7];h+=`<div class="w" data-m="${m}" style="left:${i/nW*100}%;width:${100/nW}%"></div>`}
+  for(let o=0;o<Math.ceil(nW/7);o++)for(const [pc,wi] of Object.entries(BL)){if(o*7+wi+1>=nW)continue;const m=oct0+12*o+ +pc,left=(o*7+wi+1)/nW*100-100/nW*.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*.62}%"></div>`}
+  el.innerHTML=h;
+  return {mark(notes){el.querySelectorAll('[data-m]').forEach(e=>{e.classList.remove('in','alt','play','rm');e.textContent=''});
+      notes.forEach(n=>{const e=el.querySelector(`[data-m="${n.m}"]`);if(!e)return;e.classList.add('in');if(n.alt)e.classList.add('alt');if(n.c)e.classList.add('rm');e.textContent=n.name})},
+    hit(m){el.querySelectorAll('.play').forEach(e=>e.classList.remove('play'));if(m!=null)el.querySelector(`[data-m="${m}"]`)?.classList.add('play')}}}
+
+/* ---------- button groups ---------- */
+function group(id,items,cur,fn){const el=document.getElementById(id);
+  el.innerHTML=items.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${v===cur}">${t}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)}}
+
+/* ---------- practice helper ---------- */
+function practice({gen,render,label,why}){let q,done,right=0,tries=0;
+  const P=id=>document.getElementById(id);
+  function next(){q=gen(q);done=false;render(q,false);P('pOpts').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');P('pFb').textContent=''}
+  P('pOpts').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;tries++;const ok=+b.dataset.i===q.ans;if(ok)right++;
+    P('pOpts').querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===q.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    render(q,true);const fb=P('pFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Yes! ':`✗ It's ${q.opts[q.ans].replace(/<[^>]+>/g,'')}. `)+(why?why(q):'');P('pScore').textContent=`${right} / ${tries} correct`};
+  P('pNext').onclick=()=>{stopAll();next()};next();return ()=>q}
+
+/* ---------- 18-question quiz ---------- */
+function quiz(QZ){if(QZ.length!==18)console.error('quiz length '+QZ.length);QZ.forEach((q,i)=>{if(q.length!==5||!(q[3]>=0&&q[3]<q[2].length)||new Set(q[2]).size!==q[2].length)console.error('bad quiz q'+(i+1))});QZ=QZ.map(q=>{const idx=shuffle(q[2].map((_,j)=>j));return [q[0],q[1],idx.map(j=>q[2][j]),idx.indexOf(q[3]),q[4]]});window.__QZ=QZ;
+  const qz=document.getElementById('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+  const draw=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]?`<div class="qimg">${q[1]}</div>`:''}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');document.getElementById('qwarn').textContent=''};
+  document.getElementById('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=document.getElementById('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    submitted=true;w.textContent='';let score=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]].replace(/<[^>]+>/g,'')+'. ')+q[4]});
+    const nm=document.getElementById('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=document.getElementById('qres');
+    r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${esc(nm)}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  document.getElementById('qreset').onclick=()=>{submitted=false;ans.fill(-1);draw();document.getElementById('qres').hidden=true;document.getElementById('qwarn').textContent=''};
+  draw()}
+
+/* ---------- course map ---------- */
+function courseMap(cur){const W=['Key signatures','Scales & modes','Intervals','Triads & inversions','Primary & secondary triads','Dominant & diminished 7ths','Cadences & progressions','Time signatures',
+ 'Signs & terms','Compositional techniques','Transposition','Modulation','Baroque period','Classical period','Romantic period','20th & 21st centuries'];const LINKS={};
+ document.getElementById('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===cur?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('')}
+
+/* ---------- composer timeline ---------- */
+function timeline(el,{period:[p0,p1],people,from=1560,to=2020}){const draw=()=>{const W=el.clientWidth||800,rowH=30,H=56+people.length*rowH,X=y=>16+(y-from)/(to-from)*(W-32),narrow=W<560;let s='';
+  s+=`<rect x="${X(p0)}" y="0" width="${X(p1)-X(p0)}" height="${H}" fill="var(--hi)"/>`;
+  for(let y=Math.ceil(from/50)*50;y<=to;y+=narrow?100:50)s+=`<line x1="${X(y)}" x2="${X(y)}" y1="22" y2="${H}" stroke="var(--blk)"/><text x="${X(y)}" y="15" text-anchor="middle" font-size="12" fill="var(--mute)">${y}</text>`;
+  s+=`<text x="${(X(p0)+X(p1))/2}" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">${p0}–${p1>2000?'today':p1}</text>`;
+  people.forEach(([n,a,b],i)=>{const y=52+i*rowH,x1=X(a),x2=X(b||2026),lab=`${n} (${a}–${b||''})`,right=x2+8+lab.length*6.6<W;
+    s+=`<rect x="${x1}" y="${y}" width="${Math.max(4,x2-x1)}" height="16" rx="8" fill="var(--ink)"/>`;
+    s+=right?`<text x="${x2+8}" y="${y+13}" font-size="13" fill="var(--ink)">${lab}</text>`:`<text x="${x1-8}" y="${y+13}" font-size="13" text-anchor="end" fill="var(--ink)">${lab}</text>`});
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of composers">${s}</svg>`};
+  const ro=new ResizeObserver(draw);ro.observe(el);draw()}
+
+/* ---------- piano roll ----------
+   lanes: [{name, notes:[[midi,start,dur,colour?]]}]  times in beats */
+function roll(el,{lanes,beats,lo,hi,hlBeat=null}){const W=el.clientWidth||700,lab=W<520?40:60,X=b=>lab+b/beats*(W-lab-8);
+  const L=lanes.map(ln=>{const l=ln.lo??lo,h=ln.hi??hi,rows=h-l+1,rh=rows===1?14:Math.max(6,Math.min(12,150/rows));return {ln,l,h,rh,H:rows*rh+12}});
+  const H=L.reduce((a,x)=>a+x.H,0)+22;let s='',y0=4;
+  for(let b=0;b<=beats;b++)s+=`<line x1="${X(b)}" x2="${X(b)}" y1="0" y2="${H-20}" stroke="var(--blk)" stroke-width="${b%4===0?1.6:.8}"/>`;
+  L.forEach(({ln,l,h,rh,H:lh})=>{const Y=m=>y0+4+(h-m)*rh;
+    s+=`<text x="4" y="${y0+lh/2+4}" font-size="12" font-weight="700" fill="var(--mute)">${ln.name}</text><rect x="${lab}" y="${y0}" width="${W-lab-8}" height="${lh-4}" fill="none" stroke="var(--blk)"/>`;
+    ln.notes.forEach(([m,st,d,c])=>s+=`<rect x="${X(st)+1}" y="${Y(m)}" width="${Math.max(3,X(st+d)-X(st)-2)}" height="${rh-1}" rx="3" fill="${c||'var(--ink)'}"/>`);y0+=lh});
+  for(let b=0;b<beats;b++)if(beats<=16||b%2===0)s+=`<text x="${(X(b)+X(b+1))/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${b+1}</text>`;
+  if(hlBeat!=null)s+=`<line x1="${X(hlBeat)}" x2="${X(hlBeat)}" y1="0" y2="${H-20}" stroke="#f2b33d" stroke-width="3"/>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piano roll">${s}</svg>`}
+function playRoll(lanes,bpm,onBeat){stopAll();const spb=60/bpm,t0=now()+.06;let end=0;
+  lanes.forEach(ln=>ln.notes.forEach(([m,st,d])=>{tone(t0+st*spb,hz(m),d*spb*.95,.16);end=Math.max(end,st+d)}));
+  if(onBeat){for(let b=0;b<=end;b+=.25)at(b*spb*1000+60,()=>onBeat(b));at(end*spb*1000+200,()=>onBeat(null))}}
+
+/* ---------- history helpers ---------- */
+function composerCards(el,list){el.innerHTML=list.map(([n,a,b,c,t])=>`<div class="cc"><h3>${n}</h3><div class="d">${a}–${b||''} · ${c}</div><p>${t}</p></div>`).join('')}
+function meterClicks(groups,bpm=180,bars=2,accentBeat=null){stopAll();const sp=60/bpm,t0=now()+.06;let i=0;
+  for(let b=0;b<bars;b++){let k=0;groups.forEach((g,gi)=>{for(let j=0;j<g;j++){click(t0+i*sp,j===0&&(gi===0||accentBeat===null));if(accentBeat!==null&&k===accentBeat)tone(t0+i*sp,hz(48),.2,.25);i++;k++}})}}
+
+/* ================= this week ================= */
+const PEOPLE=[['John Field',1782,1837,'Ireland / Russia','Irish pianist who spent most of his life in Russia. He <b>invented the piano nocturne</b>, a style Chopin later made famous.'],
+ ['Felix Mendelssohn Bartholdy',1809,1847,'Germany','Wrote the piano <b>Songs Without Words</b> and the famous <b>Wedding March</b>. In 1829 he revived Bach\'s <i>St. Matthew Passion</i>, bringing Bach\'s music back to life.'],
+ ['Stephen Heller',1813,1888,'Hungary / France','Born in Pest, lived in Paris. Wrote many melodious piano <b>études</b> for students (such as Op. 45, 46 and 47).'],
+ ['Antonín Dvořák',1841,1904,'Czech','Used Czech folk music in his works (<b>Slavonic Dances</b>). Wrote the <b>"New World" Symphony</b> while living in America; also the piano <b>Humoresques</b>.'],
+ ['Edvard Grieg',1843,1907,'Norway','Norway\'s best-known composer. Used Norwegian folk music. <b>Lyric Pieces</b> for piano, the Piano Concerto in A minor, and the music to <i>Peer Gynt</i>.']];
+timeline(document.getElementById('tl'),{period:[1830,1900],people:PEOPLE.map(p=>p.slice(0,3)),from:1770,to:1920});
+composerCards(document.getElementById('comp'),PEOPLE);
+/* 2 against 3 */
+const xEl=document.getElementById('xr');
+function drawX(hi=null){const W=xEl.clientWidth||400,H=150,L=60,R=W-20,X=f=>L+f*(R-L);let s=`<line x1="${L}" x2="${L}" y1="10" y2="${H-20}" stroke="var(--line)" stroke-width="2"/><line x1="${R}" x2="${R}" y1="10" y2="${H-20}" stroke="var(--line)" stroke-width="2"/>`;
+  [0,1,2].forEach(i=>{const x=X(i/3),on=hi&&hi.r===3&&hi.i===i;s+=`<circle cx="${x}" cy="40" r="${on?16:12}" fill="${on?'var(--red)':'none'}" stroke="var(--red)" stroke-width="3"/>`});
+  [0,1].forEach(i=>{const x=X(i/2),on=hi&&hi.r===2&&hi.i===i;s+=`<circle cx="${x}" cy="100" r="${on?16:12}" fill="${on?'var(--blue)':'none'}" stroke="var(--blue)" stroke-width="3"/>`});
+  [0,1/3,1/2,2/3].forEach((f,i)=>s+=`<text x="${X(f)}" y="${H-2}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mute)">${['nice','cup','of','tea'][i]}</text>`);
+  s+=`<text x="4" y="45" font-size="13" font-weight="700" fill="var(--red)">RH 3</text><text x="4" y="105" font-size="13" font-weight="700" fill="var(--blue)">LH 2</text>`;
+  xEl.innerHTML=`<svg width="${W}" height="${H}">${s}</svg>`}
+new ResizeObserver(()=>drawX()).observe(xEl);
+document.getElementById('xrPlay').onclick=()=>{stopAll();const beat=.9,t0=now()+.06,reps=4;for(let r=0;r<reps;r++){[0,1,2].forEach(i=>{const t=r*beat+i*beat/3;tone(t0+t,hz([76,79,84][i]),.2,.16);at(t*1000+60,()=>drawX({r:3,i}))});[0,1].forEach(i=>{const t=r*beat+i*beat/2;tone(t0+t,hz([48,55][i]),.3,.22);if(i)at(t*1000+60,()=>drawX({r:2,i}))})}at(reps*beat*1000+100,()=>drawX())};
+document.getElementById('xrStop').onclick=()=>{stopAll();drawX()};
+/* chromatic harmony */
+const C4=N('C',4),E4=N('E',4),G4=N('G',4),red=n=>tint(n,'var(--red)');
+const HAR={plain:['Plain (diatonic)',[[C4,E4,G4],[C4,N('F',4),N('A',4)],[N('B',3),N('D',4),G4],[C4,E4,G4]],['I','IV','V','I']],
+ chrom:['Chromatic',[[C4,E4,G4],[C4,E4,red(N('G♯',4))],[C4,E4,N('A',4)],[C4,N('F',4),red(N('A♭',4))],[C4,E4,G4]],['I','I+','vi','iv','I']]};
+let hk='chrom';
+function drawH(){const [,cs,ls]=HAR[hk];document.getElementById('hStaff').innerHTML=staff({cols:cs.map((c,i)=>({n:c,lab:ls[i]})),dx:4,end:true})}
+group('hB',Object.keys(HAR).map(k=>[k,HAR[k][0]]),hk,v=>{hk=v;drawH();playSeq(HAR[hk][1].map(c=>c.map(n=>n.m)),.9)});
+document.getElementById('hPlay').onclick=()=>playSeq(HAR[hk][1].map(c=>c.map(n=>n.m)),.9);drawH();
+/* nocturne */
+const P=(k,o)=>deg('C','maj',k,o).m;
+const MEL=[[4,0,3],[5,3,.5],[4,3.5,.5],[7,4,2.5],[6,6.5,.5],[5,7,1],[4,8,2],[3,10,1],[2,11,1]];
+const brk=(r,st)=>[0,4,7,9,11,9].map((d,i)=>[P(r,3)+[0,7,12,16,19,16][i],st+i*.5,.5,'var(--blue)']);
+const nl=()=>[{name:'RH',notes:MEL.map(([d,s,du])=>[P(d,5),s,du,'var(--red)']),lo:74,hi:86},{name:'LH',notes:[...brk(0,0),...brk(-4,3),...brk(-3,6),...brk(0,9)].filter(n=>n[1]<12),lo:40,hi:69}];
+const nEl=document.getElementById('noc'),drawN=b=>roll(nEl,{lanes:nl(),beats:12,hlBeat:b});new ResizeObserver(()=>drawN()).observe(nEl);
+document.getElementById('nocPlay').onclick=()=>playRoll(nl(),76,b=>drawN(b));
+quiz([
+ ['What are the dates of the Romantic period?','',['1600–1750','1750–1830','1830–1900','1900–present'],2,'1830–1900.'],
+ ['Romantic music is best described as:','',['strict and unemotional','highly emotional','always polyphonic','without melody'],1,'Emotion is at the center of Romantic music.'],
+ ['Programme music is:','',['music for a concert program','music written about things, people or feelings','music with no title','music for computers'],1,'It tells a story or paints a picture.'],
+ ['Romantic harmonies became:','',['simpler, with only I and V','more complicated and chromatic','atonal','built only on 4ths'],1,'More chromatic and complex.'],
+ ['Romantic melodies are usually:','',['short and choppy','lyrical and singing','built from twelve-tone rows','only in the bass'],1,'Lyric, singing melodies.'],
+ ['"Two against three" is an example of a:','',['cross-rhythm','pedal point','canon','modulation'],0,'Two even notes in one hand against three in the other.'],
+ ['In two against three, how many times do both hands play together in each beat?','',['once, at the start','twice','three times','never'],0,'Only on the first note of each beat.'],
+ ['Romantic rhythms often feature:','',['only whole notes','syncopation and cross-rhythms','no meter at all','terraced dynamics'],1,'Syncopation and cross-rhythms.'],
+ ['Who invented the piano nocturne?','',['Edvard Grieg','John Field','Stephen Heller','Antonín Dvořák'],1,'The Irish composer John Field.'],
+ ['A nocturne usually has:','',['a fast, loud march','a singing melody over flowing broken chords','a strict canon','only chords'],1,'A lyrical melody over a wide, flowing accompaniment.'],
+ ['Which composer wrote Lyric Pieces and the music to Peer Gynt?','',['Edvard Grieg','Felix Mendelssohn','John Field','Antonín Dvořák'],0,'Edvard Grieg of Norway.'],
+ ['Which composer wrote the "New World" Symphony while living in America?','',['Antonín Dvořák','Stephen Heller','Edvard Grieg','Felix Mendelssohn'],0,'Antonín Dvořák, from what is now the Czech Republic.'],
+ ['Which composer wrote Songs Without Words?','',['Felix Mendelssohn','John Field','Antonín Dvořák','Stephen Heller'],0,'Felix Mendelssohn.'],
+ ['Which composer revived interest in Bach\'s music by performing the St. Matthew Passion in 1829?','',['Mendelssohn','Grieg','Field','Heller'],0,'Felix Mendelssohn.'],
+ ['Which composer, born in Hungary and living in Paris, wrote many études for piano students?','',['Stephen Heller','Antonín Dvořák','John Field','Edvard Grieg'],0,'Stephen Heller.'],
+ ['Which composer used Norwegian folk music?','',['Dvořák','Grieg','Field','Mendelssohn'],1,'Edvard Grieg.'],
+ ['Which composer used Czech folk music in his Slavonic Dances?','',['Antonín Dvořák','Felix Mendelssohn','John Field','Stephen Heller'],0,'Antonín Dvořák.'],
+ ['"In the Hall of the Mountain King" describes trolls. This makes it an example of:','',['programme music','a canon','a sonatina','atonality'],0,'It tells a story: programme music.']]);
+courseMap(15);
+}
+</script>
+<script>(function(){var F={"1": "week-01-key-signatures.html", "2": "week-02-scales.html", "3": "week-03-intervals.html", "4": "week-04-triads-and-inversions.html", "5": "week-05-primary-and-secondary-triads.html", "6": "week-06-dominant-and-diminished-7ths.html", "7": "week-07-cadences-and-progressions.html", "8": "week-08-time-signatures.html", "9": "week-09-signs-and-terms.html", "10": "week-10-compositional-techniques.html", "11": "week-11-transposition.html", "12": "week-12-modulation.html", "13": "week-13-the-baroque-period.html", "14": "week-14-the-classical-period.html", "15": "week-15-the-romantic-period.html", "16": "week-16-the-20th-and-21st-centuries.html"},CUR=15,IDS={"JLXhMhPS7GCzTiLGXTdX5N": "week-01-key-signatures.html", "R5KVKKgf4bF1zkm8nDFhHC": "week-02-scales.html", "LMCY4KrLr4zGxnJ6f29rz9": "week-03-intervals.html", "1cjdHWSmPEfwMPJEVBhY6R": "week-04-triads-and-inversions.html", "YWFN9XRSx4J8X8sUb49iGu": "week-05-primary-and-secondary-triads.html", "NDoDGiZfqVodGc5GrRJ5in": "week-06-dominant-and-diminished-7ths.html", "RrpDxuKMZnVz4JWdFYJKoS": "week-07-cadences-and-progressions.html", "AwmNFrzadjq8fd2A3DQvA5": "week-08-time-signatures.html", "Mqc8SSktW438nU77yBg7C2": "week-09-signs-and-terms.html", "JwcUZ5LdbCizyA34QgAMPQ": "week-10-compositional-techniques.html", "Hrj3wZPu11xWUCyLQmcdmB": "week-11-transposition.html", "Ub3UT64nmutSJ9ctYv9JuH": "week-12-modulation.html", "U1SeFj7DurTsmU4G1ZSVsP": "week-13-the-baroque-period.html", "B1mYRscGjANmuswVYv7sJi": "week-14-the-classical-period.html", "9SZvDWPdUV6uV8eBeEDqEf": "week-15-the-romantic-period.html", "BDAznyj1hPxVFCZyHG3Vum": "week-16-the-20th-and-21st-centuries.html"};var W=document.getElementById("weeks")||document.querySelector(".weeks");if(W){W.querySelectorAll("span,a").forEach(function(e){var mm=(e.textContent||"").match(/^(\d+)\.\s/);if(!mm)return;var k=+mm[1];if(k===CUR||!F[k])return;var a=document.createElement("a");a.href=F[k];a.textContent=e.textContent;e.replaceWith(a)})}document.querySelectorAll('a[href^="https://claude.ai/artifact/"]').forEach(function(a){var id=a.getAttribute("href").split("/").pop();if(IDS[id])a.setAttribute("href",IDS[id])})})();</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-7-8", "courseTitle": "CM Level 7 & 8", "week": 15, "title": "The Romantic Period"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM Week 1: Key Signatures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; a theory workbook that makes sound
+   IDEA: a key signature is a short list of notes that stay sharp or flat all piece long
+   PICTURE: the grand staff and a keyboard side by side; choose a key and the signature and the black keys light up together
+   COLOUR and TYPE: paper white, ink black, one red for the sharps/flats; Noto Serif + Inter, Noto Music clefs
+   LAYOUT: video, key explorer, order of sharps & flats builders, name-the-key tricks + practice, 18-question quiz, course map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:56px;padding:0 10px}
+.exp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:18px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px}
+.staffbox svg{width:100%;display:block}
+.big{font-family:"Noto Serif",serif;font-size:clamp(28px,4.6vw,42px);color:var(--red);line-height:1}
+.kb{position:relative;height:130px;margin-top:10px;user-select:none}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s}
+.kb .w{height:130px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:80px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .play{outline:4px solid #f2b33d;outline-offset:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border-radius:12px;padding:6px 10px;background:var(--bg);border:1.5px solid var(--blk);text-align:center;min-width:62px;transition:all .15s}
+.chip b{display:block;font-family:"Noto Serif",serif;font-size:24px;line-height:1.1}
+.chip span{font-size:12px;color:var(--mute)}
+.chip.on{border-color:var(--red);background:var(--hi)}.chip.on b{color:var(--red)}
+.chip.new{transform:translateY(-4px)}
+.cap{font-weight:600;min-height:3.2em}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin:12px 0}
+.rule .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Noto Serif",serif;font-size:20px}
+.fb{min-height:1.6em;font-weight:600}.ok{color:#1e8a4c}.no{color:var(--red)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+.weeks .lv{border:none;font-weight:700;color:var(--mute);padding-left:0}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:190px;background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:#1e8a4c;background:#e3f3ea;color:#145c33}.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+.prac{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+@media(max-width:700px){.exp,.prac{grid-template-columns:1fr}.staffbox{max-width:320px}}
+</style></head>
+<body>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← CM Level 3 &amp; 4 · all weeks</a>
+
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 1 of 16</span><span class="tag b">CM Level 3 · Lesson 1</span>
+  <h1>Key signatures</h1>
+  <p class="sub">A key signature sits right after the clef at the start of every line. It tells you the <b>key</b> (tonality) of the music and which notes are played <b>sharp or flat</b> all the way through.</p>
+
+  <div class="card" style="margin-bottom:24px">
+    <h2>Watch</h2>
+    <ul>
+      <li><a href="https://youtu.be/kjSPPwdY3oY">Week 1: Key signatures</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Key explorer</h2>
+    <p>Choose a major key. The key signature appears on the grand staff, and the notes it changes light up <span style="color:var(--red);font-weight:700">red</span> on the keyboard.</p>
+    <div class="lbl">Sharp keys</div>
+    <div class="row keys" id="kSharp" role="group" aria-label="Sharp keys"></div>
+    <div class="lbl">Flat keys</div>
+    <div class="row keys" id="kFlat" role="group" aria-label="Flat keys"></div>
+    <div class="exp">
+      <div class="staffbox" id="expStaff"></div>
+      <div>
+        <div class="big" id="expName" aria-live="polite"></div>
+        <p id="expText" style="margin-top:10px"></p>
+        <div class="row"><button id="expPlay">▶ Play the scale</button></div>
+      </div>
+    </div>
+    <div class="kb" id="kb" aria-label="Keyboard showing the notes of the scale"></div>
+    <p class="note-s" style="margin:10px 0 0">Grey keys are the notes of the scale. Red keys are the notes the key signature changes.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Order of sharps</h2>
+    <p>Sharps are always written in the same order: <b>F C G D A E B</b>.</p>
+    <div class="chips" id="sChips"></div>
+    <div class="staffbox" id="sStaff"></div>
+    <p class="cap" id="sCap" aria-live="polite"></p>
+    <div class="row"><button id="sNext" class="pri">Add the next sharp</button><button id="sAll">Show all 7</button><button id="sReset">Start again</button></div>
+  </div>
+  <div class="card">
+    <h2>Order of flats</h2>
+    <p>Flats are the order of sharps <b>backwards</b>: <b>B E A D G C F</b>.</p>
+    <div class="chips" id="fChips"></div>
+    <div class="staffbox" id="fStaff"></div>
+    <p class="cap" id="fCap" aria-live="polite"></p>
+    <div class="row"><button id="fNext" class="pri">Add the next flat</button><button id="fAll">Show all 7</button><button id="fReset">Start again</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>Name that key: three rules</h2>
+    <div class="rule"><div class="n">1</div><div><b>No sharps or flats</b> = <b>C major</b>.<br><b>One flat</b> (B♭) = <b>F major</b>. Just memorize these two.</div></div>
+    <div class="rule"><div class="n">♯</div><div><b>Sharp keys:</b> find the <b>last sharp</b> and go <b>up a half step</b>. That is the key.<br><span class="note-s">Last sharp C♯ → up a half step → D major.</span></div></div>
+    <div class="rule"><div class="n">♭</div><div><b>Flat keys:</b> the <b>second-to-last flat</b> is the name of the key.<br><span class="note-s">Flats B♭ E♭ A♭ → second-to-last is E♭ → E♭ major.</span></div></div>
+  </div>
+  <div class="card">
+    <h2>Practice</h2>
+    <p class="note-s" style="margin-top:0">Name the major key. These don't count. Keep going until it feels easy.</p>
+    <div class="prac">
+      <div class="staffbox" id="pStaff"></div>
+      <div>
+        <div class="row" id="pOpts" role="group" aria-label="Choose the key"></div>
+        <p class="fb" id="pFb" aria-live="polite" style="margin-top:10px"></p>
+        <div class="row"><button id="pNext">Next one ▸</button><span class="note-s" id="pScore"></span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Week 1 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week CM theory course (Levels 3 &amp; 4)</h2>
+  <div class="weeks" id="weeks"></div>
+  <p class="note-s" style="margin-top:14px">Next week: major scales, relative minor keys, natural and harmonic minor scales.</p>
+  <div class="row" style="margin-top:10px"><a href="https://claude.ai/artifact/JiLXqJJui6hSKizH1A4tST">Week 2 →</a></div>
+</div></section>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap"><a href="week-02-scales.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">Week 2 →</a></div>
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{
+/* ---------- music data ---------- */
+const SH='FCGDAEB',FL='BEADGCF';
+const SHARPKEYS=['C','G','D','A','E','B','F♯','C♯'],FLATKEYS=['F','B♭','E♭','A♭','D♭','G♭','C♭'];
+const KEYS=[...SHARPKEYS.map((k,n)=>({k,type:'#',n})),...FLATKEYS.map((k,i)=>({k,type:'b',n:i+1}))];
+const byName=k=>KEYS.find(x=>x.k===k);
+// staff positions (steps above the bottom line)
+const POS={treble:{'#':[8,5,9,6,3,7,4],b:[4,7,3,6,2,5,1]},bass:{'#':[6,3,7,4,1,5,2],b:[2,5,1,4,0,3,-1]}};
+const accName=(t,i)=>(t==='#'?SH:FL)[i]+(t==='#'?'♯':'♭');
+
+/* ---------- staff drawing ---------- */
+function staffSVG({clefs=['treble','bass'],type='#',n=0,S=12,hl=[],w=0}){
+  const pad=3*S,gap=4*S,x0=4.6*S,dx=1.08*S,W=w||Math.max(x0+7*dx+1.2*S,x0+2*S);
+  const H=pad+clefs.length*4*S+(clefs.length-1)*gap+2.6*S;let s='';
+  clefs.forEach((c,ci)=>{const top=pad+ci*(4*S+gap),bot=top+4*S,y=p=>bot-p*S/2;
+    for(let l=0;l<5;l++)s+=`<line x1="${S*.3}" x2="${W-S*.2}" y1="${top+l*S}" y2="${top+l*S}" stroke="var(--line)" stroke-width="${S*.09}"/>`;
+    s+=c==='treble'?`<text class="m" x="${S*.75}" y="${y(2)+S*1.2}" font-size="${3.7*S}" fill="var(--ink)">𝄞</text>`
+                   :`<text class="m" x="${S*.75}" y="${y(6)+S*2.45}" font-size="${3.7*S}" fill="var(--ink)">𝄢</text>`;
+    for(let i=0;i<n;i++){const col=hl.includes(i)?'var(--red)':'var(--ink)';s+=(type==='#'?sharp:flat)(x0+i*dx,y(POS[c][type][i]),S,col)}
+  });
+  if(clefs.length>1)s+=`<line x1="${S*.3}" x2="${S*.3}" y1="${pad}" y2="${pad+8*S+gap}" stroke="var(--line)" stroke-width="${S*.14}"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n? n+' '+(type==='#'?'sharp':'flat')+(n>1?'s':''):'no sharps or flats'}">${s}</svg>`}
+function sharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/>
+  <polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/>
+  <polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function flat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/>
+  <path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+
+/* ---------- audio ---------- */
+let ac,timers=[];
+const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,dur,vol){const a=ctx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.play').forEach(e=>e.classList.remove('play'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+
+/* ---------- scale maths ---------- */
+const LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function scale(key){const L=key.k[0],li=LET.indexOf(L),set=(key.type==='#'?SH:FL).slice(0,key.n),d=key.type==='#'?1:-1;
+  const notes=[];let prev=-1;
+  for(let j=0;j<8;j++){const l=LET[(li+j)%7],alt=set.includes(l)?d:0;let m=60+BASE[l]+alt;if(j===0&&m<60)m+=12;while(m<=prev)m+=12;if(j===0)while(m<60)m+=12;prev=m;
+    notes.push({l,alt,m,name:l+(alt>0?'♯':alt<0?'♭':'')})}
+  return notes}
+
+/* ---------- keyboard ---------- */
+const kb=document.getElementById('kb'),WH=[0,2,4,5,7,9,11],BL={1:0,3:1,6:3,8:4,10:5};
+(function drawKB(){let h='';const nW=15;
+  for(let i=0;i<nW;i++){const m=60+12*Math.floor(i/7)+WH[i%7];h+=`<div class="w" data-m="${m}" style="left:${i/nW*100}%;width:${100/nW}%"></div>`}
+  for(let o=0;o<2;o++)for(const [pc,wi] of Object.entries(BL)){const m=60+12*o+ +pc,left=(o*7+wi+1)/nW*100-100/nW*0.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*0.62}%"></div>`}
+  kb.innerHTML=h})();
+function markKB(notes){kb.querySelectorAll('[data-m]').forEach(e=>{e.classList.remove('in','alt');e.textContent=''});
+  notes.forEach(n=>{const e=kb.querySelector(`[data-m="${n.m}"]`);if(!e)return;e.classList.add('in');if(n.alt)e.classList.add('alt');e.textContent=n.name})}
+
+/* ---------- key explorer ---------- */
+let cur=byName('G');
+const keyBtns=(id,list)=>{const el=document.getElementById(id);el.innerHTML=list.map(k=>`<button data-k="${k}" aria-pressed="${k===cur.k}">${k}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();cur=byName(b.dataset.k);document.querySelectorAll('.keys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===cur.k));drawExp()}};
+keyBtns('kSharp',SHARPKEYS);keyBtns('kFlat',FLATKEYS);
+function drawExp(){const {k,type,n}=cur,list=Array.from({length:n},(_,i)=>accName(type,i));
+  document.getElementById('expStaff').innerHTML=staffSVG({type,n,S:12,hl:[...Array(n).keys()]});
+  document.getElementById('expName').textContent=`${k} major`;
+  const word=type==='#'?'sharp':'flat';
+  document.getElementById('expText').innerHTML=n===0?'<b>No sharps or flats.</b> Every note is played on the white keys.'
+   :`<b>${n} ${word}${n>1?'s':''}:</b> ${list.join(' ')}.<br>Every ${list.map(x=>x[0]).join(', ')} in the piece is played as ${list.join(', ')}, in every octave, unless an accidental says otherwise.`;
+  markKB(scale(cur))}
+document.getElementById('expPlay').onclick=()=>{stopAll();const t0=ctx().currentTime+.06,sp=.38;
+  scale(cur).forEach((n,i)=>{tone(t0+i*sp,hz(n.m),sp*.95,.22);at((i*sp+.06)*1000,()=>{kb.querySelectorAll('.play').forEach(e=>e.classList.remove('play'));kb.querySelector(`[data-m="${n.m}"]`)?.classList.add('play')})});
+  at((8*sp+.2)*1000,()=>kb.querySelectorAll('.play').forEach(e=>e.classList.remove('play')))};
+drawExp();
+
+/* ---------- order builders ---------- */
+function builder(p,type,words){let k=0;const chips=document.getElementById(p+'Chips'),letters=type==='#'?SH:FL;
+  chips.innerHTML=[...letters].map((l,i)=>`<div class="chip"><b>${l}${type==='#'?'♯':'♭'}</b><span>${words[i]}</span></div>`).join('');
+  function draw(newOne){chips.querySelectorAll('.chip').forEach((c,i)=>{c.classList.toggle('on',i<k);c.classList.toggle('new',newOne&&i===k-1)});
+    document.getElementById(p+'Staff').innerHTML=staffSVG({type,n:k,S:11,hl:k?[k-1]:[]});
+    const keys=type==='#'?SHARPKEYS:FLATKEYS,cap=document.getElementById(p+'Cap'),w=type==='#'?'sharp':'flat';
+    if(!k)cap.innerHTML=`Press <b>Add the next ${w}</b> to build the key signature one ${w} at a time.`;
+    else{const key=type==='#'?keys[k]:keys[k-1];
+      cap.innerHTML=`${w[0].toUpperCase()+w.slice(1)} ${k}: <span style="color:var(--red)">${accName(type,k-1)}</span>. ${k} ${w}${k>1?'s':''} = <b>${key} major</b>.`+
+       (type==='#'?` <span class="note-s">(last sharp ${accName(type,k-1)} → up a half step → ${key})</span>`:k>1?` <span class="note-s">(second-to-last flat is ${accName(type,k-2)})</span>`:` <span class="note-s">(memorize: one flat = F major)</span>`)}
+    document.getElementById(p+'Next').disabled=k>=7}
+  document.getElementById(p+'Next').onclick=()=>{if(k<7){k++;draw(true);const kk=type==='#'?SHARPKEYS[k]:FLATKEYS[k-1];const m=scale(byName(kk))[0].m;const t=ctx().currentTime+.05;tone(t,hz(m),.35,.2);tone(t,hz(m+4),.35,.14);tone(t,hz(m+7),.35,.14)}};
+  document.getElementById(p+'All').onclick=()=>{k=7;draw(false)};
+  document.getElementById(p+'Reset').onclick=()=>{k=0;draw(false)};
+  draw(false)}
+builder('s','#','Fat Cats Go Down Alleys Eating Bologna'.split(' '));
+builder('f','b',['<u>B</u>EAD','B<u>E</u>AD','BE<u>A</u>D','BEA<u>D</u>','Gum','Candy','Fruit']);
+
+/* ---------- practice ---------- */
+const PK=KEYS.filter(k=>k.n>0),shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let pk,pc,pdone,right=0,tries=0;
+function newP(){let nk;do nk=PK[Math.floor(Math.random()*PK.length)];while(pk&&nk===pk);pk=nk;pc=Math.random()<.5?'treble':'bass';pdone=false;
+  const opts=shuffle([pk,...shuffle(PK.filter(k=>k!==pk)).slice(0,3)]);
+  document.getElementById('pStaff').innerHTML=staffSVG({clefs:[pc],type:pk.type,n:pk.n,S:14});
+  document.getElementById('pOpts').innerHTML=opts.map(k=>`<button data-k="${k.k}">${k.k} major</button>`).join('');
+  document.getElementById('pFb').textContent=''}
+document.getElementById('pOpts').onclick=e=>{const b=e.target.closest('button');if(!b||pdone)return;pdone=true;tries++;const ok=b.dataset.k===pk.k;if(ok)right++;
+  document.querySelectorAll('#pOpts button').forEach(x=>{x.disabled=true;if(x.dataset.k===pk.k)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  const n=pk.n,hl=pk.type==='#'?[n-1]:n>1?[n-2]:[0];
+  document.getElementById('pStaff').innerHTML=staffSVG({clefs:[pc],type:pk.type,n,S:14,hl});
+  const why=pk.type==='#'?`Last sharp is ${accName('#',n-1)}; a half step up is ${pk.k}.`:n===1?'One flat is always F major.':`Second-to-last flat is ${accName('b',n-2)}.`;
+  const fb=document.getElementById('pFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Yes! ':`✗ It's ${pk.k} major. `)+why;
+  document.getElementById('pScore').textContent=`${right} / ${tries} correct`};
+document.getElementById('pNext').onclick=newP;
+newP();
+
+/* ---------- 18-question quiz ---------- */
+const img=(type,n,clef='treble')=>`<div class="qimg">${staffSVG({clefs:[clef],type,n,S:10})}</div>`;
+const QZ=window.__QZ=[ // question, image html, options, correct index, explanation
+ ['What does a key signature tell you?','',['How many beats are in each measure','The key of the music and which notes are sharp or flat','How fast to play','Which hand plays the melody'],1,'It shows the key (tonality) and which notes get sharps or flats.'],
+ ['What is the order of sharps?','',['B E A D G C F','F C G D A E B','C G D A E B F','F B E A D G C'],1,'Fat Cats Go Down Alleys Eating Bologna: F C G D A E B.'],
+ ['What is the order of flats?','',['B E A D G C F','F C G D A E B','B E A G D C F','E B A D G C F'],0,'BEAD Gum Candy Fruit: B E A D G C F.'],
+ ['The first sharp in every sharp key signature is:','',['C♯','G♯','F♯','B♯'],2,'Sharps always start with F♯.'],
+ ['The first flat in every flat key signature is:','',['E♭','B♭','F♭','A♭'],1,'Flats always start with B♭.'],
+ ['Which major key has no sharps or flats?','',['G major','F major','A major','C major'],3,'C major has no sharps or flats.'],
+ ['Which major key has one flat?','',['F major','B♭ major','D major','G major'],0,'One flat (B♭) = F major.'],
+ ['How many sharps are in D major?','',['1','2','3','4'],1,'D major has F♯ and C♯.'],
+ ['How many flats are in E♭ major?','',['1','2','3','4'],2,'E♭ major has B♭, E♭ and A♭.'],
+ ['Which sharps are in E major?','',['F♯ C♯ G♯','F♯ C♯ G♯ D♯','F♯ G♯ C♯ D♯','C♯ D♯ F♯ G♯'],1,'E major has 4 sharps, in order: F♯ C♯ G♯ D♯.'],
+ ['Which flats are in B♭ major?','',['B♭ only','B♭ and E♭','B♭ and A♭','E♭ and A♭'],1,'B♭ major has 2 flats: B♭ and E♭.'],
+ ['For a sharp key, the key name is a half step above:','',['the first sharp','the last sharp','the clef','the second sharp'],1,'Last sharp + a half step up = the key.'],
+ ['For a flat key (2 flats or more), the key name is:','',['the first flat','the last flat','the second-to-last flat','a half step above the last flat'],2,'The second-to-last flat names the key.'],
+ ['Name this major key.',img('#',3),['E major','A major','D major','G major'],1,'Last sharp G♯ → up a half step → A major.'],
+ ['Name this major key.',img('b',1),['B♭ major','F major','C major','E♭ major'],1,'One flat = F major.'],
+ ['Name this major key.',img('b',4),['E♭ major','D♭ major','A♭ major','G♭ major'],2,'Flats B♭ E♭ A♭ D♭ → second-to-last is A♭.'],
+ ['Name this major key.',img('#',1,'bass'),['G major','D major','F major','C major'],0,'Last sharp F♯ → up a half step → G major.'],
+ ['Name this major key.',img('b',3,'bass'),['B♭ major','A♭ major','E♭ major','F major'],2,'Flats B♭ E♭ A♭ → second-to-last is E♭.']];
+const qz=document.getElementById('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+function drawQZ(){qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')}
+qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');document.getElementById('qwarn').textContent=''};
+document.getElementById('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=document.getElementById('qwarn');
+  if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+  submitted=true;w.textContent='';let score=0;
+  QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+  const nm=document.getElementById('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=document.getElementById('qres');
+  r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${nm.replace(/[<>&]/g,'')}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('qreset').onclick=()=>{submitted=false;ans.fill(-1);drawQZ();document.getElementById('qres').hidden=true;document.getElementById('qwarn').textContent=''};
+drawQZ();
+
+/* ---------- course map ---------- */
+const W=['Key signatures','Scales: major & minor','Intervals & triads','Triad inversions','Primary triads & cadences','Review: Lessons 1–8','Time signatures & terms','Motive & Level 3 test',
+ 'Scales & key signatures','Minor intervals & diminished triads','Inversions in music','Primary & secondary triads','Dominant 7th & cadences','Time signatures & review','Terms & transposition','Motive, history & final test'];
+const A='https://claude.ai/artifact/',LINKS={2:A+'JiLXqJJui6hSKizH1A4tST',3:A+'FXtDVZJaFFpQw5g9LgjfkF',4:A+'6VYMgoNpPjdsGCuhKq94bt',5:A+'SPTGBdaT3A2w7S7n6WvQsD',6:A+'GsDwAWFspoMQi8UoGbmZYn',7:A+'A3BQjrMssF4sL4DgNAu2A8',8:A+'McMig7b4ukCVaxMMhgy2uu',9:A+'APZWGcACk6DFd9JdCaiiRV',10:A+'XAoJN7qokUG6Lm9gJGoRRB',11:A+'Hgyin1iFE1QR23znJ24BYY',12:A+'4JPoPbbAvQVbT2WJioz6Pa',13:A+'29cY3VwMHZsDwWqroBLSsz',14:A+'8kjnB8vMEYCfXCtQjNKSwX',15:A+'2RA7NCFSp5SEUpJuFHXenp',16:A+'6YkHVnAwcutTCuXFCp74cY'};
+document.getElementById('weeks').innerHTML='<span class="lv">Level 3</span>'+W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return (n===9?'<span class="lv" style="flex-basis:100%;height:0;padding:0;margin:0"></span><span class="lv">Level 4</span>':'')+(n===1?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`)}).join('');
+}
+</script>
+<script>(function(){var F={"1": "week-01-key-signatures.html", "2": "week-02-scales.html", "3": "week-03-intervals-and-triads.html", "4": "week-04-triad-inversions.html", "5": "week-05-primary-triads-and-cadences.html", "6": "week-06-review-lessons-1-8.html", "7": "week-07-time-signatures-and-terms.html", "8": "week-08-motive-and-level-3-test.html", "9": "week-09-scales-and-key-signatures.html", "10": "week-10-minor-intervals-and-diminished-triads.html", "11": "week-11-inversions-in-music.html", "12": "week-12-primary-and-secondary-triads.html", "13": "week-13-dominant-7th-and-cadences.html", "14": "week-14-time-signatures-and-review.html", "15": "week-15-terms-and-transposition.html", "16": "week-16-motive-history-and-final-test.html"},CUR=1,IDS={"MbSCeE2az7Gi9n4XmtDJgd": "week-01-key-signatures.html", "JiLXqJJui6hSKizH1A4tST": "week-02-scales.html", "FXtDVZJaFFpQw5g9LgjfkF": "week-03-intervals-and-triads.html", "6VYMgoNpPjdsGCuhKq94bt": "week-04-triad-inversions.html", "SPTGBdaT3A2w7S7n6WvQsD": "week-05-primary-triads-and-cadences.html", "GsDwAWFspoMQi8UoGbmZYn": "week-06-review-lessons-1-8.html", "A3BQjrMssF4sL4DgNAu2A8": "week-07-time-signatures-and-terms.html", "McMig7b4ukCVaxMMhgy2uu": "week-08-motive-and-level-3-test.html", "APZWGcACk6DFd9JdCaiiRV": "week-09-scales-and-key-signatures.html", "XAoJN7qokUG6Lm9gJGoRRB": "week-10-minor-intervals-and-diminished-triads.html", "Hgyin1iFE1QR23znJ24BYY": "week-11-inversions-in-music.html", "4JPoPbbAvQVbT2WJioz6Pa": "week-12-primary-and-secondary-triads.html", "29cY3VwMHZsDwWqroBLSsz": "week-13-dominant-7th-and-cadences.html", "8kjnB8vMEYCfXCtQjNKSwX": "week-14-time-signatures-and-review.html", "2RA7NCFSp5SEUpJuFHXenp": "week-15-terms-and-transposition.html", "6YkHVnAwcutTCuXFCp74cY": "week-16-motive-history-and-final-test.html"};var W=document.getElementById("weeks")||document.querySelector(".weeks");if(W){W.querySelectorAll("span,a").forEach(function(e){var mm=(e.textContent||"").match(/^(\d+)\.\s/);if(!mm)return;var k=+mm[1];if(k===CUR||!F[k])return;var a=document.createElement("a");a.href=F[k];a.textContent=e.textContent;e.replaceWith(a)})}document.querySelectorAll('a[href^="https://claude.ai/artifact/"]').forEach(function(a){var id=a.getAttribute("href").split("/").pop();if(IDS[id])a.setAttribute("href",IDS[id])})})();</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-3-4", "courseTitle": "CM Level 3 & 4", "week": 1, "title": "Key Signatures"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>
