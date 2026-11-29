@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2: Compound time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e9e7e1);--bk:light-dark(#1b1b1b,#0b0b0b);--grn:light-dark(#1e8a4c,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band+.band{padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute);white-space:normal}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.stack{display:grid;gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.big{font-family:"Noto Serif",serif;font-size:clamp(30px,5vw,44px);color:var(--red);line-height:1.05}
+.fb{min-height:1.6em;font-weight:600}.ok{color:var(--grn)}.no{color:var(--red)}
+svg{display:block}svg text{font-family:Inter,sans-serif}
+svg .gl{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+.kb{width:100%;margin-top:10px;touch-action:manipulation;cursor:pointer}
+.stv{width:100%;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--blk)}
+.chips span.r{border-color:var(--red);color:var(--red)}
+table.t{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+table.t th,table.t td{text-align:left;padding:8px 8px;border-bottom:1px solid color-mix(in srgb,var(--mute) 35%,transparent);vertical-align:top}
+table.t th{font-size:13px;color:var(--mute);font-weight:600}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.watch li{margin:.4em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}
+.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qt .m{font-size:34px;line-height:1}
+.qz .fig{width:100%;max-width:300px}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:var(--grn);background:light-dark(#e3f3ea,#163a26);color:var(--grn)}
+.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}
+.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+.pulse{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pulse div{min-width:46px;height:58px;padding:0 6px;border-radius:10px;background:var(--bg);display:grid;place-items:center;border:2px solid var(--blk);font-weight:700;transition:background .08s}
+.pulse div.acc{border-color:var(--red)}.pulse div.lit{background:var(--hi);border-color:var(--red)}
+.pulse div.gap{margin-left:14px}
+@media(max-width:600px){table.t{font-size:13px}}
+
+.beatgrid{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.beat{border:2px solid var(--blk);border-radius:14px;padding:8px 8px 6px;background:var(--bg);text-align:center}
+.beat.on{border-color:var(--red)}
+.beat .cells{display:flex;gap:4px}
+.beat i{display:block;width:30px;height:42px;border-radius:6px;background:var(--blk)}
+.beat i.lit{background:var(--red)}
+.beat small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-top:4px}
+.sum{display:flex;gap:2px;height:34px;margin:14px 0 6px}
+.sum div{border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.tl{position:relative;height:34px;background:var(--bg);border-radius:8px;margin:6px 0 2px;border:1.5px solid var(--blk)}
+.tl b{position:absolute;top:3px;bottom:3px;border-radius:5px;background:var(--ink);opacity:.85}
+.tl b.lit{background:var(--red);opacity:1}
+.tl .bl{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin-top:10px}
+.bars{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.bar{border:2px solid var(--line);border-radius:10px;padding:6px;display:flex;gap:4px;background:var(--bg)}
+.bar.part{border-style:dashed;border-color:var(--red)}
+.bar i{width:34px;height:34px;border-radius:6px;background:var(--blk);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.bar i.f{background:var(--ink);color:var(--bg)}
+.bar i.u{background:var(--red);color:#fff}
+</style></head>
+<body>
+<a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← All weeks · Vicky's Piano Studio</a>
+<section class="band"><div class="wrap">
+  <span class="tag">Week 2 of 16</span><span class="tag b">Notation rules, triplets and compound time</span>
+  <h1>Grouping notes, double dots, triplets and compound time</h1>
+  <p class="sub">Last week you learned each note value on its own. This week you will join them together correctly, learn how a second dot works, and meet compound time, where every beat divides into three.</p>
+  <div class="card">
+    <h2>Watch</h2>
+    <ul class="watch"><li><a href="https://youtu.be/InA0UjTQZKw">Double-dotted notes and rests</a></li><li><a href="https://youtu.be/4i5uhgGOtfg">Grouping notes and rests</a></li><li><a href="https://youtu.be/dc2nki7f6a8">Compound time signatures</a></li><li><a href="https://youtu.be/IcTolYLoqF0">Triplets and duplets</a></li><li><a href="https://youtu.be/Xeh7lXl3WHA">Starting on an upbeat (anacrusis)</a></li></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack">
+  <div class="card">
+    <h2>Simple time or compound time?</h2>
+    <p>In <b>simple time</b> each beat divides into <b>two</b>. In <b>compound time</b> each beat is a <b>dotted note</b> that divides into <b>three</b>. Pick a time signature and press play to hear the beats and their divisions.</p>
+    <div class="row" role="group" aria-label="Time signature" id="tsB"></div>
+    <div class="beatgrid" id="beats"></div>
+    <p id="tsTxt" style="font-weight:600"></p>
+    <div class="row"><button id="tsPlay">▶ Play two bars</button><span class="note-s">Loud click = beat · soft note = division</span></div>
+    <p class="note-s" style="margin-top:12px">Tip: 3/4 and 6/8 both hold six quavers, but 3/4 is grouped 2+2+2 (three beats) and 6/8 is grouped 3+3 (two beats).</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="card">
+    <h2>Double dots</h2>
+    <p>The first dot adds <b>half</b> the note's value. The second dot adds <b>half of what the first dot added</b>.</p>
+    <div class="row" role="group" aria-label="Note" id="ddN"></div>
+    <div class="row" role="group" aria-label="Dots" id="ddD" style="margin-top:10px"></div>
+    <div class="sum" id="ddSum"></div>
+    <div class="row"><div class="big" id="ddTot"></div><button id="ddPlay">▶ Play</button></div>
+    <p class="note-s" id="ddTxt"></p>
+  </div>
+  <div class="card">
+    <h2>Triplets and duplets</h2>
+    <p>A <b>triplet</b> squeezes 3 notes into the time of 2. A <b>duplet</b> (used in compound time) stretches 2 notes into the time of 3.</p>
+    <div class="row" role="group" aria-label="Tuplet" id="tpB"></div>
+    <div class="lbl" id="tpA"></div><div class="tl" id="tlA"></div>
+    <div class="lbl" id="tpBl"></div><div class="tl" id="tlB"></div>
+    <div class="row" style="margin-top:12px"><button id="tpPlayA">▶ Normal</button><button id="tpPlayB">▶ Tuplet</button><button id="tpPlayAB">▶ Both together</button></div>
+    <p class="note-s" id="tpTxt" style="margin-top:10px"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="card">
+    <h2>Grouping rules</h2>
+    <table class="t">
+      <tr><th>Rule</th><th>Example</th></tr>
+      <tr><td>Beam quavers and semiquavers so each <b>beat</b> is easy to see.</td><td>2/4: <span class="m">♫ ♫</span> (two beats of two quavers)</td></tr>
+      <tr><td>In 4/4 you may beam beats 1–2 or 3–4 together, but <b>never across the middle</b> of the bar (beats 2–3).</td><td>Four quavers on beats 1–2 ✓<br>Four quavers on beats 2–3 ✗</td></tr>
+      <tr><td>Use the <b>fewest rests</b> possible, and give each beat its own rest.</td><td>Silent beats 3–4 in 4/4 → one minim rest</td></tr>
+      <tr><td>A whole bar of silence is a <b>semibreve rest</b> in almost every time signature (a breve rest in 4/2).</td><td>3/4 silent bar → semibreve rest</td></tr>
+      <tr><td>In compound time, group in <b>dotted-crotchet beats</b> (three quavers).</td><td>6/8: 3 + 3 quavers, not 2 + 2 + 2</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Starting on an upbeat</h2>
+    <p>An <b>anacrusis</b> is an incomplete first bar. The upbeat and the last bar add up to <b>one whole bar</b>.</p>
+    <div class="row" role="group" aria-label="Time" id="anT"></div>
+    <div class="row" role="group" aria-label="Upbeat" id="anU" style="margin-top:10px"></div>
+    <div class="bars" id="anBars"></div>
+    <p id="anTxt" style="font-weight:600"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>Week 2 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>This week's homework</h2>
+    <p class="note-s" style="margin-top:12px">Next week: irregular time signatures (5/4, 7/8), quintuplets and sextuplets, and rewriting rhythms by doubling and halving.</p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week course</h2>
+  <div class="weeks" id="weeks"></div>
+  <div class="row" style="margin-top:14px;gap:18px"><a href="week-01-rhythm.html">← Week 1</a><a href="week-03-irregular-metres.html">Week 3 →</a></div>
+</div></section>
+<script>
+
+const L='CDEFGAB',SEMI=[0,2,4,5,7,9,11];
+function P(s){const m=/^([A-G])(bb|b|#|x|)(-?\d)$/.exec(s);const acc={bb:-2,b:-1,'':0,'#':1,x:2}[m[2]],o=+m[3],i=L.indexOf(m[1]);return{l:m[1],acc,o,d:o*7+i,m:12*(o+1)+SEMI[i]+acc,s}}
+const ACC={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'};
+const nn=s=>{const p=typeof s==='string'?P(s):s;return p.l+ACC[p.acc]};
+const frac=b=>({.5:'½',.25:'¼',.125:'⅛',1.5:'1½',.75:'¾',.375:'⅜',2.5:'2½',3.5:'3½',1.75:'1¾',.875:'⅞',3.75:'3¾',.1875:'³⁄₁₆',.0625:'¹⁄₁₆'}[b]??String(b));
+let AC;const ctx=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(t,m,dur,vol=.24){try{const a=ctx(),f=440*2**((m-69)/12),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.012,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur+.02);[[1,1],[2,.38],[3,.14],[4,.06]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.05)})}catch(e){}}
+const click=(t,acc)=>{try{const a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(acc?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.06)}catch(e){}};
+let TM=[];const later=(ms,fn)=>TM.push(setTimeout(fn,ms));
+function stopAll(){TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
+function playSeq(ev,bpm=90){const a=ctx(),t0=a.currentTime+.06,spb=60/bpm;ev.forEach(([m,s,d,v])=>[].concat(m).forEach(x=>{if(x!=null)tone(t0+s*spb,typeof x==='string'?P(x).m:x,Math.max(.05,d*spb*.95),v??.22)}));return spb}
+const $=id=>document.getElementById(id);
+function seg(el,items,sel,cb){el.innerHTML=items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.i)}}
+
+const SH='FCGDAEB',FL='BEADGCF';
+const ksAcc=(ks,l)=>ks>0?(SH.slice(0,ks).includes(l)?1:0):ks<0?(FL.slice(0,-ks).includes(l)?-1:0):0;
+const nameOf=(l,acc,o)=>l+({'-2':'bb','-1':'b','0':'','1':'#','2':'x'}[acc])+o;
+function trans(s,steps,semis){const p=P(s),d=p.d+steps,l=L[((d%7)+7)%7],o=Math.floor(d/7),nat=12*(o+1)+SEMI[L.indexOf(l)];return nameOf(l,p.m+semis-nat,o)}
+function inKey(notes,ks){return notes.map(n=>{const p=P(n.p),def=ksAcc(ks,p.l);return Object.assign({},n,{hide:p.acc===def,nat:p.acc===0&&def!==0})})}
+const scaleOf=(t,pat)=>pat.map((s,k)=>trans(t,k,s));
+const MAJ=[0,2,4,5,7,9,11,12],HMIN=[0,2,3,5,7,8,11,12];
+
+const degN=(t,pat,k)=>trans(t,k,Math.floor(k/7)*12+pat[k%7]);
+function triad(t,pat,deg,inv=0){let ns=[0,2,4].map(i=>degN(t,pat,deg-1+i));for(let i=0;i<inv;i++){const f=ns.shift();ns.push(trans(f,7,12))}return ns}
+/* keyboard: lo,hi are MIDI numbers of white keys; hl = {midi:{t:label,c:colour}} */
+const isBlack=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
+function kb(el,lo,hi,hl={},onKey){let w='',b='',x=0;const KW=30,pos={};
+  for(let m=lo;m<=hi;m++)if(!isBlack(m)){pos[m]=x;x+=KW}
+  for(let m=lo;m<=hi;m++){const h=hl[m];if(!isBlack(m)){const X=pos[m];w+=`<rect data-m="${m}" x="${X}" y="0" width="${KW-1}" height="140" rx="3" fill="${h?(h.c||'var(--red)'):'var(--wk)'}" stroke="var(--line)"/>`;
+      if(h&&h.t)w+=`<text x="${X+KW/2-.5}" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${h.t}</text>`;else if(m%12===0)w+=`<text x="${X+KW/2-.5}" y="128" text-anchor="middle" font-size="11" fill="#555" pointer-events="none">C${m/12-1}</text>`}
+    else if(pos[m-1]!==undefined){const X=pos[m-1]+KW-9;b+=`<rect data-m="${m}" x="${X}" y="0" width="18" height="88" rx="2" fill="${h?(h.c||'var(--red)'):'var(--bk)'}"/>`;if(h&&h.t)b+=`<text x="${X+9}" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">${h.t}</text>`}}
+  el.setAttribute('viewBox',`0 0 ${x} 142`);el.style.maxWidth=Math.round(x*1.6)+'px';el.innerHTML=w+b;el.onclick=e=>{const r=e.target.closest('rect');if(!r)return;const m=+r.dataset.m;tone(ctx().currentTime+.02,m,.8);onKey&&onKey(m)}}
+/* stave: {clef, notes:[{p:'C4',x,c,lab}], w, h, yb, ks:+n sharps/-n flats, ts:'3/4'} */
+const CL={treble:{b:30,g:'𝄞'},bass:{b:18,g:'𝄢'},alto:{b:24,g:'𝄡'},tenor:{b:22,g:'𝄡'}};
+const KS={treble:{s:[38,35,39,36,33,37,34],f:[34,37,33,36,32,35,31]},bass:{s:[24,21,25,22,19,23,20],f:[20,23,19,22,18,21,17]},alto:{s:[31,28,32,29,26,30,27],f:[27,30,26,29,25,28,24]}};
+function staff(o){const w=o.w||420,h=o.h||130,yb=o.yb||88,c=o.clef||'treble',B=CL[c].b,y=d=>yb-(d-B)*5,x0=6;let s='';
+  for(let i=0;i<5;i++)s+=`<line x1="${x0}" x2="${w-6}" y1="${yb-i*10}" y2="${yb-i*10}" stroke="var(--line)" stroke-width="1.1"/>`;
+  if(c==='treble')s+=`<text class="gl" x="${x0+2}" y="${y(32)+12}" font-size="56" fill="var(--ink)">${CL[c].g}</text>`;
+  else if(c==='bass')s+=`<text class="gl" x="${x0+4}" y="${y(24)+15}" font-size="40" fill="var(--ink)">${CL[c].g}</text>`;
+  else s+=`<text class="gl" x="${x0+3}" y="${y(28)+20}" font-size="40" fill="var(--ink)">${CL[c].g}</text>`;
+  let xx=48;if(o.ks&&KS[c]){const arr=o.ks>0?KS[c].s:KS[c].f;for(let i=0;i<Math.abs(o.ks);i++){s+=`<text class="gl" x="${xx}" y="${y(arr[i])+(o.ks>0?6:4)}" font-size="22" fill="var(--ink)">${o.ks>0?'♯':'♭'}</text>`;xx+=11}xx+=6}
+  if(o.ts){const [a,b]=o.ts.split('/');if(b)s+=`<text x="${xx+8}" y="${yb-22}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="Noto Serif,serif">${a}</text><text x="${xx+8}" y="${yb+2}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="Noto Serif,serif">${b}</text>`;else s+=`<text class="gl" x="${xx}" y="${yb-12}" font-size="34" fill="var(--ink)">${a}</text>`}
+  (o.bars||[]).forEach(x=>s+=`<line x1="${x}" x2="${x}" y1="${yb-40}" y2="${yb}" stroke="var(--line)" stroke-width="1.4"/>`);
+  (o.notes||[]).forEach(n=>{const p=P(n.p),X=n.x,Y=y(p.d),col=n.c||'var(--ink)';
+    for(let d=B-2;d>=p.d;d-=2)s+=`<line x1="${X-13}" x2="${X+13}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)" stroke-width="1.3"/>`;
+    for(let d=B+10;d<=p.d;d+=2)s+=`<line x1="${X-13}" x2="${X+13}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)" stroke-width="1.3"/>`;
+    if((p.acc&&!n.hide)||n.nat)s+=`<text class="gl" x="${X-(p.acc===-2?30:22)}" y="${Y+6}" font-size="20" fill="${col}">${n.nat?'♮':ACC[p.acc]}</text>`;
+    s+=`<ellipse cx="${X}" cy="${Y}" rx="7" ry="5" transform="rotate(-20 ${X} ${Y})" fill="${col}"/>`;
+    if(n.st)s+=`<circle cx="${X}" cy="${Y+(p.d>=B+4?-12:12)}" r="2.4" fill="${col}"/>`;
+    if(n.top)s+=`<text x="${X}" y="${Math.min(yb-48,Y-14)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="${col}">${n.top}</text>`;
+    if(n.lab)s+=`<text x="${X}" y="${h-4}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${n.lab}</text>`});
+  return `<svg class="stv" style="max-width:${w*1.25}px" viewBox="0 0 ${w} ${h}" role="img" aria-label="${o.aria||'stave'}">${s}</svg>`}
+/* quiz */
+function quiz(QZ){window.__QZ=QZ;const qz=$('qz'),ans=Array(QZ.length).fill(-1);let sub=false;
+  const fig=f=>!f?'':typeof f==='object'?`<div class="fig">${staff(f)}</div>`:`<span class="m" aria-hidden="true">${f}</span>`;
+  const draw=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${fig(q[1])}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||sub)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');$('qwarn').textContent=''};
+  $('qsubmit').onclick=()=>{if(sub)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=$('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    sub=true;w.textContent='';let sc=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)sc++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+    const nm=$('qname').value.trim().replace(/[<>&"]/g,''),pct=Math.round(sc/QZ.length*100),r=$('qres');
+    r.innerHTML=`<div class="big">${sc} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${nm}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Look at the ones in red, then try again.':'Watch the videos again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('qreset').onclick=()=>{sub=false;ans.fill(-1);draw();$('qres').hidden=true;$('qwarn').textContent=''};draw()}
+const W=['Basic rhythm','Grouping, triplets, compound time','Irregular metres','Stave, clefs, ledger lines','C clefs, enharmonics, transposing','Major keys, tones & semitones','Minors, technical names, chromatic','Circle of fifths','Diatonic intervals','Any interval','Tonic triad','Primary chords, inversions','Cadences, harmonizing','Terms and articulation','Ornaments, instruments, voices','Music in context'];
+function courseMap(cur,LINKS){$('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===cur?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('')}
+
+{
+
+/* simple vs compound */
+const TS=[['2/4',2,2],['3/4',3,2],['4/4',4,2],['6/8',2,3],['9/8',3,3],['12/8',4,3],['6/16',2,3]];
+const MET={2:'duple',3:'triple',4:'quadruple'};
+let ts=TS[3];
+seg($('tsB'),TS.map(t=>t[0]),3,i=>{stopAll();ts=TS[i];drawTS()});
+function drawTS(){const [lab,b,d]=ts;
+  $('beats').innerHTML=Array.from({length:b},(_,i)=>`<div class="beat${i?'':' on'}"><div class="cells">${'<i></i>'.repeat(d)}</div><small>beat ${i+1}</small></div>`).join('');
+  const beat=d===2?'crotchet':lab==='6/16'?'dotted quaver':'dotted crotchet',div=d===2?'quavers':lab==='6/16'?'semiquavers':'quavers';
+  $('tsTxt').innerHTML=`${lab} is <b>${d===2?'simple':'compound'} ${MET[b]}</b>: ${b} ${beat} beats in a bar, and each beat divides into ${d} ${div}.`}
+$('tsPlay').onclick=()=>{stopAll();const [,b,d]=ts,a=ctx(),t0=a.currentTime+.08,spb=d===2?.62:.78,sub=spb/d,cells=[...document.querySelectorAll('#beats i')];
+  for(let k=0;k<b*d*2;k++){const t=t0+k*sub,beatStart=k%d===0;if(beatStart)click(t,k%(b*d)===0);tone(t,72,sub*.8,beatStart?.18:.1);
+    later((t-a.currentTime)*1000,()=>cells.forEach((c,j)=>c.classList.toggle('lit',j===k%(b*d))))}
+  later((t0-a.currentTime+b*d*2*sub)*1000,()=>cells.forEach(c=>c.classList.remove('lit')))};
+drawTS();
+
+/* double dots */
+const NV=[['𝅗𝅥','Minim',2],['𝅘𝅥','Crotchet',1],['𝅘𝅥𝅮','Quaver',.5]];let ni=0,dots=2;
+seg($('ddN'),NV.map(v=>`<span class="m" style="font-size:22px">${v[0]}</span> ${v[1]}`),0,i=>{ni=i;drawDD()});
+seg($('ddD'),['No dot','One dot','Two dots'],2,i=>{dots=i;drawDD()});
+function drawDD(){const v=NV[ni][2],p=[[NV[ni][1].toLowerCase(),v,'var(--ink)']];if(dots>0)p.push(['1st dot',v/2,'var(--red)']);if(dots>1)p.push(['2nd dot',v/4,'#e08a3c']);
+  const tot=p.reduce((s,x)=>s+x[1],0),sc=100/4;
+  $('ddSum').innerHTML=p.map(x=>`<div style="width:${x[1]*sc}%;background:${x[2]}">${x[1]*sc>8?frac(x[1]):''}</div>`).join('');
+  $('ddTot').textContent=`${frac(tot)} ${tot===1?'beat':'beats'}`;
+  $('ddTxt').textContent=p.map(x=>`${x[0]} ${frac(x[1])}`).join(' + ')+` = ${frac(tot)} crotchet beats`}
+$('ddPlay').onclick=()=>{stopAll();const v=NV[ni][2]*(1+(dots>0?.5:0)+(dots>1?.25:0)),a=ctx(),t0=a.currentTime+.08,spb=.6;for(let b=0;b<Math.ceil(v);b++)click(t0+b*spb,b===0);tone(t0,72,v*spb*.95)};
+drawDD();
+
+/* tuplets */
+const TP=[{k:'Triplet in 2/4',beats:2,a:2,b:3,an:'Normal: 2 quavers per crotchet beat',bn:'Triplet: 3 quavers in the time of 2',t:'Each triplet quaver is ⅓ of a crotchet beat. The group is marked with a small 3.'},
+          {k:'Duplet in 6/8',beats:2,a:3,b:2,an:'Normal: 3 quavers per dotted-crotchet beat',bn:'Duplet: 2 quavers in the time of 3',t:'Each duplet quaver is ½ of a dotted-crotchet beat. The group is marked with a small 2.'}];
+let tp=TP[0];seg($('tpB'),TP.map(x=>x.k),0,i=>{stopAll();tp=TP[i];drawTP()});
+function lane(el,per){let s='';const n=tp.beats*per;for(let i=0;i<n;i++)s+=`<b style="left:calc(${i/n*100}% + 2px);width:calc(${100/n}% - 4px)"></b>`;for(let i=1;i<tp.beats;i++)s+=`<span class="bl" style="left:${i/tp.beats*100}%"></span>`;el.innerHTML=s}
+function drawTP(){$('tpA').textContent=tp.an;$('tpBl').textContent=tp.bn;lane($('tlA'),tp.a);lane($('tlB'),tp.b);$('tpTxt').textContent=tp.t}
+function playTP(which){stopAll();const a=ctx(),t0=a.currentTime+.1,beat=.9;for(let b=0;b<tp.beats;b++)click(t0+b*beat,b===0);
+  [['A',tp.a,67],['B',tp.b,76]].forEach(([w,per,m])=>{if(!which.includes(w))return;const n=tp.beats*per,d=beat/per,els=[...$('tl'+w).querySelectorAll('b')];
+    for(let i=0;i<n;i++){tone(t0+i*d,m,d*.8,.2);later((t0+i*d-a.currentTime)*1000,()=>els.forEach((e,j)=>e.classList.toggle('lit',j===i)))}
+    later((t0+tp.beats*beat-a.currentTime)*1000,()=>els.forEach(e=>e.classList.remove('lit')))})}
+$('tpPlayA').onclick=()=>playTP('A');$('tpPlayB').onclick=()=>playTP('B');$('tpPlayAB').onclick=()=>playTP('AB');
+drawTP();
+
+/* anacrusis */
+const AT=[['3/4',3],['4/4',4],['2/4',2]];let at=AT[0],up=1;
+seg($('anT'),AT.map(x=>x[0]),0,i=>{at=AT[i];up=1;ups();drawAN()});
+function ups(){seg($('anU'),Array.from({length:at[1]-1},(_,i)=>`Upbeat: ${i+1} beat${i?'s':''}`),up-1,i=>{up=i+1;drawAN()})}
+function drawAN(){const n=at[1],last=n-up,bar=(k,cls)=>`<div class="bar ${cls||''}">${Array.from({length:k.length},(_,i)=>`<i class="${k[i]}">${k[i]==='u'?'up':''}</i>`).join('')}</div>`;
+  $('anBars').innerHTML=bar(Array(up).fill('u'),'part')+bar(Array(n).fill('f'))+bar(Array(n).fill('f'))+bar(Array(last).fill('u'),'part');
+  $('anTxt').textContent=`In ${at[0]}, an upbeat of ${up} beat${up>1?'s':''} means the last bar has ${last} beat${last>1?'s':''}: ${up} + ${last} = ${n}, one complete bar.`}
+ups();drawAN();
+
+quiz([
+ ['A double-dotted minim is worth how many crotchet beats?','𝅗𝅥',['3','3½','3¾','4'],1,'2 + 1 + ½ = 3½.'],
+ ['A double-dotted crotchet is worth how many crotchet beats?','𝅘𝅥',['1½','1¼','1¾','2'],2,'1 + ½ + ¼ = 1¾.'],
+ ['What does the second dot add?','',['Half the original note','Half of what the first dot added','The same as the first dot','One more beat'],1,'The second dot adds half of the first dot’s value.'],
+ ['A double-dotted quaver is worth:','𝅘𝅥𝅮',['¾ beat','⅞ beat','1 beat','1½ beats'],1,'½ + ¼ + ⅛ = ⅞ of a crotchet beat.'],
+ ['In simple time, each beat divides into:','',['2 equal parts','3 equal parts','4 equal parts','5 equal parts'],0,'Simple time beats divide into two.'],
+ ['In compound time, each beat divides into:','',['2 equal parts','3 equal parts','4 equal parts','6 equal parts'],1,'Compound beats are dotted notes, which divide into three.'],
+ ['What kind of note is one beat in 6/8?','',['Crotchet','Quaver','Dotted crotchet','Dotted minim'],2,'6/8 has two dotted-crotchet beats.'],
+ ['6/8 is:','',['Simple duple','Simple triple','Compound duple','Compound triple'],2,'Two dotted-crotchet beats = compound duple.'],
+ ['How many beats are in a bar of 9/8?','',['9','3','6','2'],1,'9 quavers grouped in threes = 3 dotted-crotchet beats.'],
+ ['12/8 is:','',['Compound quadruple','Compound triple','Simple quadruple','Simple duple'],0,'Four dotted-crotchet beats = compound quadruple.'],
+ ['What kind of note is one beat in 6/16?','',['Dotted crotchet','Dotted quaver','Semiquaver','Quaver'],1,'Sixteen at the bottom: the beat is a dotted quaver (3 semiquavers).'],
+ ['3/4 and 6/8 each hold six quavers. Which one is compound time?','',['3/4','6/8','Both','Neither'],1,'6/8 groups 3+3 (two dotted-crotchet beats); 3/4 groups 2+2+2.'],
+ ['A triplet means playing 3 notes in the time of:','',['1','2','4','6'],1,'Three notes in the time of two of the same value.'],
+ ['Duplets are mostly used in:','',['Simple time','Compound time','Irregular time','Only in 4/4'],1,'A duplet splits a compound beat into two instead of three.'],
+ ['In 6/8, a duplet of two quavers lasts:','',['One quaver','One crotchet','One dotted-crotchet beat','Half a bar of 4/4'],2,'It fills the same time as three normal quavers: one dotted crotchet.'],
+ ['In 2/4, a quaver triplet fills:','',['One crotchet beat','Half a beat','Two beats','A whole bar'],0,'Three triplet quavers = two normal quavers = one crotchet.'],
+ ['In 4/4, beats 3 and 4 are silent. What is the best rest?','',['Two crotchet rests','One minim rest','One semibreve rest','A dotted minim rest'],1,'Beats 3–4 form the second half of the bar, so one minim rest.'],
+ ['A piece in 3/4 begins with a one-beat upbeat. How many beats are in the last bar?','',['1','2','3','4'],1,'Upbeat 1 + last bar 2 = one full bar of 3.']
+]);
+courseMap(2,{"1": "week-01-rhythm.html", "2": "week-02-compound-time.html", "3": "week-03-irregular-metres.html", "4": "week-04-clefs.html", "5": "week-05-c-clefs-and-transposing.html", "6": "week-06-major-keys.html", "7": "week-07-minors-and-chromatic.html", "8": "week-08-circle-of-fifths.html", "9": "week-09-intervals.html", "10": "week-10-any-interval.html", "11": "week-11-tonic-triad.html", "12": "week-12-chords-and-inversions.html", "13": "week-13-cadences.html", "14": "week-14-terms-and-articulation.html", "15": "week-15-ornaments-and-instruments.html", "16": "week-16-music-in-context.html"});
+}
+</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory · Grades 1–5", "week": 2, "title": "Grouping notes, double dots, triplets and compound time"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

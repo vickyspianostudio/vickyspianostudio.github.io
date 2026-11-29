@@ -62,6 +62,10 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .weeks a{border-color:var(--red);color:var(--red)}
 ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qt .m{font-size:34px;line-height:1}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:#1e8a4c;background:#e3f3ea;color:#145c33}.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
 @media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr) 56px}.rung .blocks{grid-column:1/-1;order:3}.tsgrid{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -71,6 +75,16 @@ ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
   <span class="tag">Week 1 of 16</span><span class="tag b">Mastering the Basics · Rhythm</span>
   <h1>Basic rhythm and extreme time values</h1>
   <p class="sub">Every note value is exactly half of the one above it. Tap a row to hear it against a steady crotchet pulse, and watch the blocks light up in time.</p>
+
+  <div class="card" style="margin-bottom:24px">
+    <h2>Watch</h2>
+    <ul>
+      <li><a href="https://youtu.be/IZWGLLGx-2k">Week 1 overview</a></li>
+      <li><a href="https://youtu.be/6dGaEqERoUY">Note and rest names (UK and US)</a></li>
+      <li><a href="https://youtu.be/13UMg6zfRKA">Simple time signatures</a></li>
+      <li><a href="https://youtu.be/4mSVCRPB3cM">Extreme note values, ties and dots</a></li>
+    </ul>
+  </div>
 
   <div class="card">
     <div class="row" role="group" aria-label="Names">
@@ -129,34 +143,19 @@ ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="card">
-    <h2>Quick check: how many crotchet beats?</h2>
-    <div class="row" style="align-items:center;gap:24px">
-      <svg id="qsvg" viewBox="0 0 220 110" style="width:220px;max-width:100%" role="img" aria-label="Question"></svg>
-      <div><div id="qtxt" style="font-weight:600"></div><div class="note-s" id="score">Score 0 / 0 · Streak 0</div></div>
-    </div>
-    <div class="row" id="qopts" style="margin-top:12px"></div>
-    <p class="fb" id="qfb" aria-live="polite"></p>
+    <h2>Week 1 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap"><div id="test"></div></div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap grid2">
-  <div class="card">
-    <h2>Watch</h2>
-    <ul>
-      <li><a href="https://youtu.be/IZWGLLGx-2k">Week 1 overview</a></li>
-      <li><a href="https://youtu.be/6dGaEqERoUY">Note and rest names (UK and US)</a></li>
-      <li><a href="https://youtu.be/13UMg6zfRKA">Simple time signatures</a></li>
-      <li><a href="https://youtu.be/4mSVCRPB3cM">Extreme note values, ties and dots</a></li>
-    </ul>
-  </div>
+<section class="band" style="padding-top:0"><div class="wrap" style="display:grid;gap:24px">
   <div class="card">
     <h2>This week's homework</h2>
-    <ul>
-      <li><b>Theory:</b> Book 1, Exercises 2–7 (pages 2–6)</li>
-      <li><b>Aural, Book 1:</b> 1A No. 3–6 (p. 20) · 1B No. 3–7 (p. 25) · 1C No. 3–6 (p. 28) · 1D No. 3–6 (pp. 33–34)</li>
-    </ul>
     <p class="note-s" style="margin-top:12px">Next week: double-dotted notes, grouping, compound time, triplets and duplets, starting on an upbeat.</p>
   </div>
 </div></section>
@@ -164,6 +163,7 @@ ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2 style="font-size:22px">The 16-week course</h2>
   <div class="weeks" id="weeks"></div>
+  <div class="row" style="margin-top:14px"><a href="week-02-compound-time.html">Week 2 →</a></div>
 </div></section>
 
 <script>
@@ -246,187 +246,47 @@ document.getElementById('tsPlay').onclick=()=>{stopAll();const [,top,bot]=ts,spb
   at((top*2*spb+.1)*1000,()=>cells.forEach(c=>c.classList.remove('lit')))};
 drawTS();
 
-/* ---------- quiz ---------- */
-let q,right=0,total=0,streak=0,done=false;
-function newQ(){done=false;const a=1+Math.floor(Math.random()*5),kind=Math.random();let items,txt;
-  if(kind<.4){items=[[a,true]];txt=`Dotted ${V[a][2].toLowerCase()}`}
-  else if(kind<.75){let b=1+Math.floor(Math.random()*5);items=[[a,false],[b,false]];txt=`${V[a][2]} tied to a ${V[b][2].toLowerCase()}`}
-  else{items=[[0,false]];txt='Breve';if(Math.random()<.5){items=[[6,false]];txt='Demisemiquaver'}}
-  const ans=items.reduce((s,[i,d])=>s+V[i][4]*(d?1.5:1),0);q={items,ans,txt};
-  const pool=[.125,.25,.375,.5,.75,1,1.5,2,2.5,3,4,5,6,8].filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,3);
-  const opts=[ans,...pool].sort((x,y)=>x-y);
-  let s='',x=50;items.forEach(([i,d],k)=>{s+=`<text class="m" x="${x}" y="78" font-size="56" fill="var(--ink)">${V[i][0]}</text>`;if(d)s+=`<circle cx="${x+40}" cy="70" r="4" fill="var(--ink)"/>`;if(k===0&&items.length>1)s+=`<path d="M${x+14} 88 Q${x+48} 106 ${x+82} 88" fill="none" stroke="var(--red)" stroke-width="3"/>`;x+=70});
-  document.getElementById('qsvg').innerHTML=s;document.getElementById('qtxt').textContent=txt;
-  document.getElementById('qopts').innerHTML=opts.map(o=>`<button data-v="${o}">${frac(o)}</button>`).join('')+'<button data-next="1">Next →</button>';
-  const f=document.getElementById('qfb');f.className='fb';f.textContent='Choose the number of crotchet beats.'}
-document.getElementById('qopts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.next)return newQ();if(done)return;done=true;total++;
-  const ok=+b.dataset.v===q.ans;ok?(right++,streak++):streak=0;const f=document.getElementById('qfb');f.className='fb '+(ok?'ok':'no');
-  f.textContent=ok?`Yes, ${frac(q.ans)} ${q.ans===1?'beat':'beats'}.`:`Not quite. ${q.txt} = ${frac(q.ans)} ${q.ans===1?'beat':'beats'}.`;
-  document.getElementById('score').textContent=`Score ${right} / ${total} · Streak ${streak}`;if(ok)setTimeout(newQ,1300)};
-newQ();
+/* ---------- 18-question quiz ---------- */
+const QZ=window.__QZ=[ // question, glyph, options, correct index, explanation
+ ['How many crotchet beats is a semibreve worth?','𝅝',['1','2','3','4'],3,'A semibreve = 4 crotchet beats.'],
+ ['Which note is worth 8 crotchet beats?','',['Semibreve','Breve','Minim','Dotted semibreve'],1,'The breve is twice a semibreve: 8 beats.'],
+ ['What is the name of this note?','𝅗𝅥',['Crotchet','Semibreve','Minim','Quaver'],2,'This is a minim (half note), worth 2 beats.'],
+ ['What is the name of this note?','𝅘𝅥𝅰',['Semiquaver','Demisemiquaver','Quaver','Breve'],1,'Three flags = demisemiquaver (32nd note).'],
+ ['What is the US name for a quaver?','𝅘𝅥𝅮',['Quarter note','Half note','Eighth note','16th note'],2,'Quaver = eighth note.'],
+ ['What is the UK name for a 16th note?','',['Quaver','Semiquaver','Demisemiquaver','Crotchet'],1,'16th note = semiquaver.'],
+ ['How many demisemiquavers fit in one crotchet?','',['2','4','6','8'],3,'Each demisemiquaver is ⅛ of a beat, so 8 fit in a crotchet.'],
+ ['How many semiquavers fit in one minim?','',['4','6','8','16'],2,'4 semiquavers per crotchet × 2 crotchets = 8.'],
+ ['A dotted minim is worth how many crotchet beats?','',['2','2½','3','4'],2,'2 + half of 2 (1) = 3.'],
+ ['A dotted crotchet is worth how many crotchet beats?','',['1','1½','2','¾'],1,'1 + half of 1 (½) = 1½.'],
+ ['A dotted quaver is worth how many crotchet beats?','',['½','¾','1','1½'],1,'½ + half of ½ (¼) = ¾.'],
+ ['A minim tied to a crotchet lasts how many crotchet beats?','',['2','3','4','1½'],1,'2 + 1 = 3.'],
+ ['A semibreve tied to a minim lasts how many crotchet beats?','',['4','5','6','8'],2,'4 + 2 = 6.'],
+ ['Which rest hangs down from the 4th line of the stave?','',['Minim rest','Semibreve rest','Crotchet rest','Breve rest'],1,'The semibreve rest hangs from the 4th line.'],
+ ['Which rest sits on top of the 3rd line?','',['Minim rest','Semibreve rest','Quaver rest','Breve rest'],0,'The minim rest sits on the 3rd line.'],
+ ['What is the name of this rest?','𝄽',['Quaver rest','Minim rest','Crotchet rest','Semiquaver rest'],2,'This is a crotchet rest, worth 1 beat.'],
+ ['In 2/2 time, what kind of note gets one beat?','',['Crotchet','Minim','Quaver','Semibreve'],1,'Bottom number 2 = minim beats.'],
+ ['This sign (common time) means the same as:','𝄴',['2/4','3/4','4/4','2/2'],2,'Common time = 4/4.']];
+const qz=document.getElementById('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;
+function drawQZ(){qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]?`<span class="m" aria-hidden="true">${q[1]}</span>`:''}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')}
+qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');document.getElementById('qwarn').textContent=''};
+document.getElementById('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=document.getElementById('qwarn');
+  if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+  submitted=true;w.textContent='';let score=0;
+  QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+  const nm=document.getElementById('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=document.getElementById('qres');
+  r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${nm.replace(/[<>&]/g,'')}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the videos again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('qreset').onclick=()=>{submitted=false;ans.fill(-1);drawQZ();document.getElementById('qres').hidden=true;document.getElementById('qwarn').textContent=''};
+drawQZ();
 
 /* ---------- course map ---------- */
 const W=['Basic rhythm','Grouping, triplets, compound time','Irregular metres','Stave, clefs, ledger lines','C clefs, enharmonics, transposing','Major keys, tones & semitones','Minors, technical names, chromatic','Circle of fifths','Diatonic intervals','Any interval','Tonic triad','Primary chords, inversions','Cadences, harmonizing','Terms and articulation','Ornaments, instruments, voices','Music in context'];
-const LINKS={4:'week-04-clefs.html'};
+const LINKS={2:'week-02-compound-time.html',3:'week-03-irregular-metres.html',4:'week-04-clefs.html',5:'week-05-c-clefs-and-transposing.html',6:'week-06-major-keys.html',7:'week-07-minors-and-chromatic.html',8:'week-08-circle-of-fifths.html',9:'week-09-intervals.html',10:'week-10-any-interval.html',11:'week-11-tonic-triad.html',12:'week-12-chords-and-inversions.html',13:'week-13-cadences.html',14:'week-14-terms-and-articulation.html',15:'week-15-ornaments-and-instruments.html',16:'week-16-music-in-context.html'};
 document.getElementById('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===1?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('');
 }
 </script>
 <script src="../../assets/test-config.js"></script>
 <script src="../../assets/worksheet.js"></script>
-<script>
-window.TEST = {
- "course": "abrsm-theory",
- "courseTitle": "ABRSM Music Theory · Grades 1–5",
- "week": 1,
- "title": "Basic rhythm and extreme time values",
- "questions": [
-  {
-   "prompt": "How many crotchet beats does a semibreve last?",
-   "options": [
-    "1",
-    "2",
-    "4",
-    "8"
-   ],
-   "answer": 2,
-   "explain": "A semibreve (whole note) = 4 crotchet beats."
-  },
-  {
-   "prompt": "What is the US name for a quaver?",
-   "options": [
-    "Quarter note",
-    "Eighth note",
-    "Half note",
-    "16th note"
-   ],
-   "answer": 1,
-   "explain": "Quaver = eighth note. Two quavers make one crotchet."
-  },
-  {
-   "prompt": "How many crotchet beats is this note worth?",
-   "visual": {
-    "type": "glyph",
-    "g": "𝅗𝅥",
-    "dot": true,
-    "alt": "a dotted minim"
-   },
-   "options": [
-    "2",
-    "2½",
-    "3",
-    "4"
-   ],
-   "answer": 2,
-   "explain": "Minim = 2, the dot adds half (1), so 2 + 1 = 3."
-  },
-  {
-   "prompt": "Which rest hangs down from the 4th line of the stave?",
-   "options": [
-    "Minim rest",
-    "Semibreve rest",
-    "Crotchet rest",
-    "Breve rest"
-   ],
-   "answer": 1,
-   "explain": "The semibreve rest hangs from the 4th line; the minim rest sits on the 3rd line."
-  },
-  {
-   "prompt": "How many demisemiquavers fit into one crotchet?",
-   "options": [
-    "2",
-    "4",
-    "8",
-    "16"
-   ],
-   "answer": 2,
-   "explain": "Crotchet → 2 quavers → 4 semiquavers → 8 demisemiquavers."
-  },
-  {
-   "prompt": "How many crotchet beats does a breve last?",
-   "options": [
-    "4",
-    "6",
-    "8",
-    "16"
-   ],
-   "answer": 2,
-   "explain": "A breve is twice a semibreve: 8 crotchet beats."
-  },
-  {
-   "prompt": "How many crotchet beats do these tied notes last?",
-   "visual": {
-    "type": "glyph",
-    "g": "𝅘𝅥",
-    "tieTo": "𝅘𝅥𝅮",
-    "alt": "a crotchet tied to a quaver"
-   },
-   "options": [
-    "1",
-    "1½",
-    "2",
-    "3"
-   ],
-   "answer": 1,
-   "explain": "Crotchet (1) + quaver (½) = 1½. A tie adds the two values together."
-  },
-  {
-   "prompt": "In 3/4 time, what does the top number 3 tell you?",
-   "options": [
-    "3 beats in each bar",
-    "Each beat is a dotted note",
-    "The piece has 3 bars",
-    "Play 3 times faster"
-   ],
-   "answer": 0,
-   "explain": "Top number = how many beats in a bar."
-  },
-  {
-   "prompt": "In 3/2 time, what kind of note gets one beat?",
-   "options": [
-    "Crotchet",
-    "Minim",
-    "Quaver",
-    "Semibreve"
-   ],
-   "answer": 1,
-   "explain": "Bottom number 2 = minim (half note) beat."
-  },
-  {
-   "prompt": "Common time (C) is the same as which time signature?",
-   "options": [
-    "2/2",
-    "3/4",
-    "4/4",
-    "2/4"
-   ],
-   "answer": 2,
-   "explain": "C = 4/4. Cut time (¢) = 2/2."
-  },
-  {
-   "prompt": "In 3/8 time, each beat is a …",
-   "options": [
-    "crotchet",
-    "quaver",
-    "minim",
-    "semiquaver"
-   ],
-   "answer": 1,
-   "explain": "Bottom number 8 = quaver (eighth note) beat."
-  },
-  {
-   "prompt": "In 4/2 time, which rest is used for a whole bar of silence?",
-   "options": [
-    "Semibreve rest",
-    "Minim rest",
-    "Breve rest",
-    "Two crotchet rests"
-   ],
-   "answer": 2,
-   "explain": "4/2 has 8 crotchet beats in a bar, so a whole-bar rest is the breve rest."
-  }
- ]
-};
-</script>
-<script src="../../assets/test.js"></script>
+<script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory · Grades 1–5", "week": 1, "title": "Basic rhythm and extreme time values"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
 </body>
 </html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 15: Ornaments and instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e9e7e1);--bk:light-dark(#1b1b1b,#0b0b0b);--grn:light-dark(#1e8a4c,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band+.band{padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute);white-space:normal}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.stack{display:grid;gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.big{font-family:"Noto Serif",serif;font-size:clamp(30px,5vw,44px);color:var(--red);line-height:1.05}
+.fb{min-height:1.6em;font-weight:600}.ok{color:var(--grn)}.no{color:var(--red)}
+svg{display:block}svg text{font-family:Inter,sans-serif}
+svg .gl{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+.kb{width:100%;margin-top:10px;touch-action:manipulation;cursor:pointer}
+.stv{width:100%;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--blk)}
+.chips span.r{border-color:var(--red);color:var(--red)}
+table.t{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+table.t th,table.t td{text-align:left;padding:8px 8px;border-bottom:1px solid color-mix(in srgb,var(--mute) 35%,transparent);vertical-align:top}
+table.t th{font-size:13px;color:var(--mute);font-weight:600}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.watch li{margin:.4em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}
+.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qt .m{font-size:34px;line-height:1}
+.qz .fig{width:100%;max-width:300px}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:var(--grn);background:light-dark(#e3f3ea,#163a26);color:var(--grn)}
+.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}
+.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+.pulse{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pulse div{min-width:46px;height:58px;padding:0 6px;border-radius:10px;background:var(--bg);display:grid;place-items:center;border:2px solid var(--blk);font-weight:700;transition:background .08s}
+.pulse div.acc{border-color:var(--red)}.pulse div.lit{background:var(--hi);border-color:var(--red)}
+.pulse div.gap{margin-left:14px}
+@media(max-width:600px){table.t{font-size:13px}}
+
+.orn{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+.orn svg.ic{width:80px;height:60px}
+.vr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;cursor:pointer}
+.vr .tr{position:relative;height:26px;background:var(--bg);border-radius:6px;border:1.5px solid var(--blk)}
+.vr .tr b{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--ink);opacity:.8}
+.vr:hover .tr b,.vr.on .tr b{background:var(--red);opacity:1}
+.vr span{font-weight:700;font-size:14px}
+</style></head>
+<body>
+<a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← All weeks · Vicky's Piano Studio</a>
+<section class="band"><div class="wrap">
+  <span class="tag">Week 15 of 16</span><span class="tag b">Ornaments, instruments and voices</span>
+  <h1>Ornaments, the orchestra and voices</h1>
+  <p class="sub">Learn how composers decorate a melody, who plays it in the orchestra, and which voices sing it in a choir.</p>
+  <div class="card">
+    <h2>Watch</h2>
+    <ul class="watch"><li><a href="https://youtu.be/C_8e4b9GdXU">Ornaments</a></li><li><a href="https://youtu.be/srQ6WiECCyU">The orchestra</a></li><li><a href="https://youtu.be/e1SAPrwHhXk">Voices and choral scores</a></li></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack">
+  <div class="card">
+    <h2>Ornaments</h2>
+    <p>Each ornament is a shorthand sign for a group of quick notes. Tap one to see the sign, how it is played, and to hear it on the note E.</p>
+    <div class="row" role="group" aria-label="Ornament" id="orB"></div>
+    <div class="orn"><svg class="ic" id="orI" viewBox="0 0 80 60" role="img" aria-label="Ornament sign"></svg><div><div class="big" id="orN" style="font-size:30px"></div><p id="orTxt" style="margin:6px 0 0"></p></div></div>
+    <div class="note-s" style="margin-top:10px"><b>Played as:</b></div>
+    <div id="orS"></div>
+    <div class="row"><button id="orPlay">▶ Play</button><button id="orPlain">▶ Plain note (no ornament)</button></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack">
+  <div class="card">
+    <h2>The orchestra</h2>
+    <p>Four families, grouped by <b>how they make their sound</b>.</p>
+    <div class="row" role="group" aria-label="Family" id="ofB"></div>
+    <p class="fb" id="ofTxt" style="margin-top:10px"></p>
+    <div id="ofT"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="card">
+    <h2>Voices</h2>
+    <p>From highest to lowest. Tap a voice to hear the bottom and top of its usual range (approximate).</p>
+    <div id="vcR"></div>
+    <p class="note-s" style="margin-top:10px">A choir is usually <b>SATB</b>: soprano, alto, tenor, bass.</p>
+  </div>
+  <div class="card">
+    <h2>Short score and open score</h2>
+    <p><b>Short score:</b> two staves, like piano music. Soprano and alto share the treble stave; tenor and bass share the bass stave.</p>
+    <p><b>Open score:</b> four staves, one for each voice. The tenor part uses a treble clef with a small <b>8</b> underneath: sing it <b>one octave lower</b> than written.</p>
+    <div id="vcS"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>Week 15 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>This week's homework</h2>
+    <p class="note-s" style="margin-top:12px">Next week: music in context, bringing everything together on real scores.</p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week course</h2>
+  <div class="weeks" id="weeks"></div>
+  <div class="row" style="margin-top:14px;gap:18px"><a href="week-14-terms-and-articulation.html">← Week 14</a><a href="week-16-music-in-context.html">Week 16 →</a></div>
+</div></section>
+<script>
+
+const L='CDEFGAB',SEMI=[0,2,4,5,7,9,11];
+function P(s){const m=/^([A-G])(bb|b|#|x|)(-?\d)$/.exec(s);const acc={bb:-2,b:-1,'':0,'#':1,x:2}[m[2]],o=+m[3],i=L.indexOf(m[1]);return{l:m[1],acc,o,d:o*7+i,m:12*(o+1)+SEMI[i]+acc,s}}
+const ACC={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'};
+const nn=s=>{const p=typeof s==='string'?P(s):s;return p.l+ACC[p.acc]};
+const frac=b=>({.5:'½',.25:'¼',.125:'⅛',1.5:'1½',.75:'¾',.375:'⅜',2.5:'2½',3.5:'3½',1.75:'1¾',.875:'⅞',3.75:'3¾',.1875:'³⁄₁₆',.0625:'¹⁄₁₆'}[b]??String(b));
+let AC;const ctx=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(t,m,dur,vol=.24){try{const a=ctx(),f=440*2**((m-69)/12),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.012,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur+.02);[[1,1],[2,.38],[3,.14],[4,.06]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.05)})}catch(e){}}
+const click=(t,acc)=>{try{const a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(acc?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.06)}catch(e){}};
+let TM=[];const later=(ms,fn)=>TM.push(setTimeout(fn,ms));
+function stopAll(){TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
+function playSeq(ev,bpm=90){const a=ctx(),t0=a.currentTime+.06,spb=60/bpm;ev.forEach(([m,s,d,v])=>[].concat(m).forEach(x=>{if(x!=null)tone(t0+s*spb,typeof x==='string'?P(x).m:x,Math.max(.05,d*spb*.95),v??.22)}));return spb}
+const $=id=>document.getElementById(id);
+function seg(el,items,sel,cb){el.innerHTML=items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.i)}}
+
+const SH='FCGDAEB',FL='BEADGCF';
+const ksAcc=(ks,l)=>ks>0?(SH.slice(0,ks).includes(l)?1:0):ks<0?(FL.slice(0,-ks).includes(l)?-1:0):0;
+const nameOf=(l,acc,o)=>l+({'-2':'bb','-1':'b','0':'','1':'#','2':'x'}[acc])+o;
+function trans(s,steps,semis){const p=P(s),d=p.d+steps,l=L[((d%7)+7)%7],o=Math.floor(d/7),nat=12*(o+1)+SEMI[L.indexOf(l)];return nameOf(l,p.m+semis-nat,o)}
+function inKey(notes,ks){return notes.map(n=>{const p=P(n.p),def=ksAcc(ks,p.l);return Object.assign({},n,{hide:p.acc===def,nat:p.acc===0&&def!==0})})}
+const scaleOf=(t,pat)=>pat.map((s,k)=>trans(t,k,s));
+const MAJ=[0,2,4,5,7,9,11,12],HMIN=[0,2,3,5,7,8,11,12];
+
+const degN=(t,pat,k)=>trans(t,k,Math.floor(k/7)*12+pat[k%7]);
+function triad(t,pat,deg,inv=0){let ns=[0,2,4].map(i=>degN(t,pat,deg-1+i));for(let i=0;i<inv;i++){const f=ns.shift();ns.push(trans(f,7,12))}return ns}
+/* keyboard: lo,hi are MIDI numbers of white keys; hl = {midi:{t:label,c:colour}} */
+const isBlack=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
+function kb(el,lo,hi,hl={},onKey){let w='',b='',x=0;const KW=30,pos={};
+  for(let m=lo;m<=hi;m++)if(!isBlack(m)){pos[m]=x;x+=KW}
+  for(let m=lo;m<=hi;m++){const h=hl[m];if(!isBlack(m)){const X=pos[m];w+=`<rect data-m="${m}" x="${X}" y="0" width="${KW-1}" height="140" rx="3" fill="${h?(h.c||'var(--red)'):'var(--wk)'}" stroke="var(--line)"/>`;
+      if(h&&h.t)w+=`<text x="${X+KW/2-.5}" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${h.t}</text>`;else if(m%12===0)w+=`<text x="${X+KW/2-.5}" y="128" text-anchor="middle" font-size="11" fill="#555" pointer-events="none">C${m/12-1}</text>`}
+    else if(pos[m-1]!==undefined){const X=pos[m-1]+KW-9;b+=`<rect data-m="${m}" x="${X}" y="0" width="18" height="88" rx="2" fill="${h?(h.c||'var(--red)'):'var(--bk)'}"/>`;if(h&&h.t)b+=`<text x="${X+9}" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">${h.t}</text>`}}
+  el.setAttribute('viewBox',`0 0 ${x} 142`);el.style.maxWidth=Math.round(x*1.6)+'px';el.innerHTML=w+b;el.onclick=e=>{const r=e.target.closest('rect');if(!r)return;const m=+r.dataset.m;tone(ctx().currentTime+.02,m,.8);onKey&&onKey(m)}}
+/* stave: {clef, notes:[{p:'C4',x,c,lab}], w, h, yb, ks:+n sharps/-n flats, ts:'3/4'} */
+const CL={treble:{b:30,g:'𝄞'},bass:{b:18,g:'𝄢'},alto:{b:24,g:'𝄡'},tenor:{b:22,g:'𝄡'}};
+const KS={treble:{s:[38,35,39,36,33,37,34],f:[34,37,33,36,32,35,31]},bass:{s:[24,21,25,22,19,23,20],f:[20,23,19,22,18,21,17]},alto:{s:[31,28,32,29,26,30,27],f:[27,30,26,29,25,28,24]}};
+function staff(o){const w=o.w||420,h=o.h||130,yb=o.yb||88,c=o.clef||'treble',B=CL[c].b,y=d=>yb-(d-B)*5,x0=6;let s='';
+  for(let i=0;i<5;i++)s+=`<line x1="${x0}" x2="${w-6}" y1="${yb-i*10}" y2="${yb-i*10}" stroke="var(--line)" stroke-width="1.1"/>`;
+  if(c==='treble')s+=`<text class="gl" x="${x0+2}" y="${y(32)+12}" font-size="56" fill="var(--ink)">${CL[c].g}</text>`;
+  else if(c==='bass')s+=`<text class="gl" x="${x0+4}" y="${y(24)+15}" font-size="40" fill="var(--ink)">${CL[c].g}</text>`;
+  else s+=`<text class="gl" x="${x0+3}" y="${y(28)+20}" font-size="40" fill="var(--ink)">${CL[c].g}</text>`;
+  let xx=48;if(o.ks&&KS[c]){const arr=o.ks>0?KS[c].s:KS[c].f;for(let i=0;i<Math.abs(o.ks);i++){s+=`<text class="gl" x="${xx}" y="${y(arr[i])+(o.ks>0?6:4)}" font-size="22" fill="var(--ink)">${o.ks>0?'♯':'♭'}</text>`;xx+=11}xx+=6}
+  if(o.ts){const [a,b]=o.ts.split('/');if(b)s+=`<text x="${xx+8}" y="${yb-22}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="Noto Serif,serif">${a}</text><text x="${xx+8}" y="${yb+2}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="Noto Serif,serif">${b}</text>`;else s+=`<text class="gl" x="${xx}" y="${yb-12}" font-size="34" fill="var(--ink)">${a}</text>`}
+  (o.bars||[]).forEach(x=>s+=`<line x1="${x}" x2="${x}" y1="${yb-40}" y2="${yb}" stroke="var(--line)" stroke-width="1.4"/>`);
+  (o.notes||[]).forEach(n=>{const p=P(n.p),X=n.x,Y=y(p.d),col=n.c||'var(--ink)';
+    for(let d=B-2;d>=p.d;d-=2)s+=`<line x1="${X-13}" x2="${X+13}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)" stroke-width="1.3"/>`;
+    for(let d=B+10;d<=p.d;d+=2)s+=`<line x1="${X-13}" x2="${X+13}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)" stroke-width="1.3"/>`;
+    if((p.acc&&!n.hide)||n.nat)s+=`<text class="gl" x="${X-(p.acc===-2?30:22)}" y="${Y+6}" font-size="20" fill="${col}">${n.nat?'♮':ACC[p.acc]}</text>`;
+    s+=`<ellipse cx="${X}" cy="${Y}" rx="7" ry="5" transform="rotate(-20 ${X} ${Y})" fill="${col}"/>`;
+    if(n.st)s+=`<circle cx="${X}" cy="${Y+(p.d>=B+4?-12:12)}" r="2.4" fill="${col}"/>`;
+    if(n.top)s+=`<text x="${X}" y="${Math.min(yb-48,Y-14)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="${col}">${n.top}</text>`;
+    if(n.lab)s+=`<text x="${X}" y="${h-4}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${n.lab}</text>`});
+  return `<svg class="stv" style="max-width:${w*1.25}px" viewBox="0 0 ${w} ${h}" role="img" aria-label="${o.aria||'stave'}">${s}</svg>`}
+/* quiz */
+function quiz(QZ){window.__QZ=QZ;const qz=$('qz'),ans=Array(QZ.length).fill(-1);let sub=false;
+  const fig=f=>!f?'':typeof f==='object'?`<div class="fig">${staff(f)}</div>`:`<span class="m" aria-hidden="true">${f}</span>`;
+  const draw=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${fig(q[1])}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||sub)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');$('qwarn').textContent=''};
+  $('qsubmit').onclick=()=>{if(sub)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=$('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    sub=true;w.textContent='';let sc=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)sc++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+    const nm=$('qname').value.trim().replace(/[<>&"]/g,''),pct=Math.round(sc/QZ.length*100),r=$('qres');
+    r.innerHTML=`<div class="big">${sc} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${nm}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Look at the ones in red, then try again.':'Watch the videos again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('qreset').onclick=()=>{sub=false;ans.fill(-1);draw();$('qres').hidden=true;$('qwarn').textContent=''};draw()}
+const W=['Basic rhythm','Grouping, triplets, compound time','Irregular metres','Stave, clefs, ledger lines','C clefs, enharmonics, transposing','Major keys, tones & semitones','Minors, technical names, chromatic','Circle of fifths','Diatonic intervals','Any interval','Tonic triad','Primary chords, inversions','Cadences, harmonizing','Terms and articulation','Ornaments, instruments, voices','Music in context'];
+function courseMap(cur,LINKS){$('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===cur?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('')}
+
+{
+
+/* ornaments: sequences [note, start beat, length] around main note E5 for 2 beats */
+const OR=[['Trill','tr','Rapid alternation between the written note and the note above.',[['E5',0,.25],['F5',.25,.25],['E5',.5,.25],['F5',.75,.25],['E5',1,.25],['F5',1.25,.25],['E5',1.5,.5]]],
+ ['Upper mordent','um','A quick flick to the note above and back.',[['E5',0,.12],['F5',.12,.12],['E5',.24,1.76]]],
+ ['Lower mordent','lm','The same squiggle with a vertical line through it: a quick dip to the note below and back.',[['E5',0,.12],['D5',.12,.12],['E5',.24,1.76]]],
+ ['Turn','tu','Four notes wrapping around the main note: above, main, below, main.',[['F5',0,.5],['E5',.5,.5],['D5',1,.5],['E5',1.5,.5]]],
+ ['Acciaccatura','ac','A tiny note with a slash through its stem: a very quick “crushed” note just before the beat.',[['D5',0,.08],['E5',.08,1.92]]],
+ ['Appoggiatura','ap','A tiny note with no slash: it leans on the main note and takes part of its time.',[['F5',0,1],['E5',1,1]]]];
+let orn=0;
+function icon(k){const ink='var(--ink)';if(k==='tr')return `<text x="40" y="42" text-anchor="middle" font-size="34" font-style="italic" font-weight="800" fill="${ink}" font-family="Noto Serif,serif">tr</text>`;
+  const zig='<path d="M12 36 L22 24 L30 34 L42 20 L50 30 L62 18" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>';
+  if(k==='um')return zig;if(k==='lm')return zig+'<line x1="38" y1="10" x2="38" y2="46" stroke="var(--ink)" stroke-width="3"/>';
+  if(k==='tu')return '<path d="M10 34 C10 18,28 18,40 30 C52 42,70 42,70 26" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>';
+  const grace=`<ellipse cx="28" cy="40" rx="6" ry="4.4" transform="rotate(-20 28 40)" fill="${ink}"/><line x1="33.5" y1="38" x2="33.5" y2="12" stroke="${ink}" stroke-width="2"/><path d="M33.5 12 q8 6 6 14" fill="none" stroke="${ink}" stroke-width="2"/><ellipse cx="56" cy="34" rx="9" ry="6.4" transform="rotate(-20 56 34)" fill="${ink}"/><line x1="64" y1="32" x2="64" y2="2" stroke="${ink}" stroke-width="2"/>`;
+  return k==='ac'?grace+`<line x1="24" y1="30" x2="42" y2="18" stroke="${ink}" stroke-width="2"/>`:grace}
+function drawOR(){const [n,k,t,seq]=OR[orn];$('orI').innerHTML=icon(k);$('orN').textContent=n;$('orTxt').textContent=t;
+  $('orS').innerHTML=staff({clef:'treble',w:620,h:130,yb:88,notes:seq.map((s,i)=>({p:s[0],x:90+i*(seq.length>4?66:110),c:s[0]==='E5'?'var(--ink)':'var(--red)',lab:nn(s[0])}))})}
+const playOR=()=>{stopAll();playSeq(OR[orn][3].map(([p,s,d])=>[p,s,d]),80)};
+seg($('orB'),OR.map(o=>o[0]),0,i=>{orn=i;drawOR();playOR()});$('orPlay').onclick=playOR;$('orPlain').onclick=()=>{stopAll();playSeq([['E5',0,2]],80)};drawOR();
+
+/* orchestra */
+const OF=[['Strings','Played with a bow (arco) or plucked (pizzicato).',[['Violin','Treble','Highest string'],['Viola','Alto','A little lower than the violin'],['Cello','Bass (tenor for high notes)','Lower still'],['Double bass','Bass','Lowest string; sounds an octave lower than written']]],
+ ['Woodwind','Blown; most use a reed that vibrates.',[['Flute','Treble','No reed'],['Piccolo','Treble','No reed; sounds an octave higher than written'],['Clarinet','Treble','Single reed; transposes (in B♭ or A)'],['Oboe','Treble','Double reed'],['Cor anglais','Treble','Double reed; transposes (in F)'],['Bassoon','Bass (tenor for high notes)','Double reed']]],
+ ['Brass','The player’s lips vibrate into a cup-shaped mouthpiece.',[['Trumpet','Treble','Highest brass; often transposes (in B♭)'],['Horn','Treble','Transposes (in F)'],['Trombone','Bass (tenor for high notes)','Uses a slide'],['Tuba','Bass','Lowest brass']]],
+ ['Percussion','Struck or shaken.',[['Definite pitch','—','Timpani, tubular bells, xylophone, marimba, glockenspiel, vibraphone, celesta'],['Indefinite pitch','—','Side drum, bass drum, cymbals, tambourine, castanets, tam-tam, triangle']]]];
+seg($('ofB'),OF.map(f=>f[0]),0,i=>drawOF(i));
+function drawOF(i){const [n,how,rows]=OF[i];$('ofTxt').textContent=`${n}: ${how}`;
+  $('ofT').innerHTML=`<table class="t"><tr><th>${i===3?'Group':'Instrument'}</th><th>${i===3?'':'Clef'}</th><th>${i===3?'Instruments':'Notes'}</th></tr>`+rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]==='—'?'':r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</table>'}
+drawOF(0);
+
+/* voices */
+const VC=[['Soprano','C4','A5'],['Mezzo-soprano','A3','F5'],['Alto','F3','D5'],['Tenor','C3','A4'],['Baritone','A2','F4'],['Bass','E2','E4']];
+const lo=P('C2').m,hi=P('C6').m,pct=m=>(m-lo)/(hi-lo)*100;
+$('vcR').innerHTML=VC.map((v,i)=>`<div class="vr" data-i="${i}" role="button" tabindex="0"><span>${v[0]}</span><div class="tr"><b style="left:${pct(P(v[1]).m)}%;width:${pct(P(v[2]).m)-pct(P(v[1]).m)}%"></b></div></div>`).join('')+'<div class="vr"><span></span><div class="note-s" style="display:flex;justify-content:space-between"><span>C2</span><span>middle C</span><span>C6</span></div></div>';
+const vPlay=i=>{stopAll();document.querySelectorAll('.vr').forEach((r,j)=>r.classList.toggle('on',j===i));playSeq([[VC[i][1],0,.9],[VC[i][2],1,.9]],90)};
+$('vcR').onclick=e=>{const r=e.target.closest('.vr[data-i]');if(r)vPlay(+r.dataset.i)};$('vcR').onkeydown=e=>{const r=e.target.closest('.vr[data-i]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();vPlay(+r.dataset.i)}};
+$('vcS').innerHTML=staff({clef:'treble',w:300,h:110,yb:76,notes:[{p:'E5',x:150,lab:''},{p:'G4',x:150}]})+staff({clef:'bass',w:300,h:120,yb:72,notes:[{p:'C4',x:150},{p:'C3',x:150}]})+'<p class="note-s">Short score: S and A on the treble stave, T and B on the bass stave.</p>';
+
+quiz([
+ ['A trill is:','',['A quick dip to the note below','A rapid alternation between the written note and the note above','A tiny note with a slash','A pause'],1,'Trill = rapid alternation with the note above.'],
+ ['An upper mordent is:','',['A quick flick to the note above and back','A quick dip to the note below and back','Four notes around the main note','A long held note'],0,'Upper mordent: main – above – main.'],
+ ['How does a lower mordent look different from an upper mordent?','',['It is upside down','It has a vertical line through it','It is written in red','It has a dot'],1,'The lower mordent has a vertical line through the squiggle.'],
+ ['A turn is played as:','',['Above, main, below, main','Main, above, main','Below, main','Main, main, main'],0,'Four notes wrapping around the main note.'],
+ ['An acciaccatura is:','',['A tiny note with a slash, played very quickly before the beat','A tiny note that takes half the main note’s value','A trill','A pause'],0,'The “crushed” grace note has a slash.'],
+ ['An appoggiatura:','',['Has a slash and is very quick','Has no slash and takes part of the main note’s time','Is a kind of rest','Is only for singers'],1,'It leans on the main note and takes time from it.'],
+ ['Pizzicato means:','',['Bowed','Plucked','Muted','Very loud'],1,'Pizzicato = pluck the strings.'],
+ ['Arco means:','',['Plucked','Played with the bow','Played softly','Sung'],1,'Arco = use the bow.'],
+ ['Which clef does the viola mostly use?','',['Treble','Alto','Tenor','Bass'],1,'The viola reads the alto clef.'],
+ ['The double bass sounds:','',['As written','An octave higher than written','An octave lower than written','A 5th lower'],2,'Double bass sounds an octave lower.'],
+ ['The piccolo sounds:','',['As written','An octave higher than written','An octave lower than written','A tone lower'],1,'Piccolo sounds an octave higher.'],
+ ['The clarinet is a:','',['No-reed woodwind','Single-reed woodwind','Double-reed woodwind','Brass instrument'],1,'Clarinet = single reed.'],
+ ['The oboe is a:','',['Single-reed woodwind','Double-reed woodwind','Brass instrument','String instrument'],1,'Oboe = double reed.'],
+ ['The horn usually transposes in:','',['B♭','A','F','E♭'],2,'Horn in F sounds a perfect 5th lower.'],
+ ['Which percussion instrument has a definite pitch?','',['Side drum','Cymbals','Timpani','Triangle'],2,'Timpani can play definite notes.'],
+ ['Which percussion instrument has an indefinite pitch?','',['Xylophone','Glockenspiel','Triangle','Tubular bells'],2,'The triangle makes a sound without a definite pitch.'],
+ ['What is the highest female voice?','',['Alto','Mezzo-soprano','Soprano','Tenor'],2,'Soprano is the highest.'],
+ ['In an open score, the tenor part uses a treble clef with a small 8. This means:','',['Sing an octave higher','Sing an octave lower than written','Sing 8 bars rest','Sing loudly'],1,'The 8 below the clef means one octave lower.']
+]);
+courseMap(15,{"1": "week-01-rhythm.html", "2": "week-02-compound-time.html", "3": "week-03-irregular-metres.html", "4": "week-04-clefs.html", "5": "week-05-c-clefs-and-transposing.html", "6": "week-06-major-keys.html", "7": "week-07-minors-and-chromatic.html", "8": "week-08-circle-of-fifths.html", "9": "week-09-intervals.html", "10": "week-10-any-interval.html", "11": "week-11-tonic-triad.html", "12": "week-12-chords-and-inversions.html", "13": "week-13-cadences.html", "14": "week-14-terms-and-articulation.html", "15": "week-15-ornaments-and-instruments.html", "16": "week-16-music-in-context.html"});
+}
+</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory · Grades 1–5", "week": 15, "title": "Ornaments, the orchestra and voices"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>

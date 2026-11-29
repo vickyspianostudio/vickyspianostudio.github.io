@@ -1,9 +1,9 @@
 /**
- * Courseware test receiver — Google Apps Script
+ * Courseware quiz receiver — Google Apps Script
  * ------------------------------------------------
- * When a student submits a test on the website, this script:
+ * When a student submits a quiz on the website, this script:
  *   1. emails you the marked worksheet (in the email body, plus PDF and HTML attachments)
- *   2. adds a row to the Google Sheet "Courseware test submissions"
+ *   2. adds a row to the Google Sheet "Courseware quiz submissions"
  *
  * One-time setup (see the setup guide):
  *   - Paste this whole file into a new Apps Script project.
@@ -84,14 +84,14 @@ function handle_(d, isSample) {
   };
 
   var html = worksheetHTML(data);
-  var file = (student.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'student') + '-week-' + week + '-test';
+  var file = (student.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'student') + '-week-' + week + '-quiz';
   var pdf = Utilities.newBlob(html, 'text/html', file + '.html').getAs('application/pdf').setName(file + '.pdf');
   MailApp.sendEmail({
     to: PROPS.getProperty('TEACHER_EMAIL') || Session.getEffectiveUser().getEmail(),
-    subject: (isSample ? '[Sample] ' : '') + student + ' · Week ' + week + ' test · ' + score + '/' + answers.length,
+    subject: (isSample ? '[Sample] ' : '') + student + ' · Week ' + week + ' quiz · ' + score + '/' + answers.length,
     htmlBody: html,
     attachments: [pdf, Utilities.newBlob(html, 'text/html', file + '.html')],
-    name: 'Courseware tests'
+    name: 'Courseware quizzes'
   });
 
   getSheet_().appendRow([new Date(), student, code, clean(d.course, 60), week, data.title, score, answers.length,
@@ -106,7 +106,7 @@ function getSheet_() {
   var id = PROPS.getProperty('SHEET_ID'), ss;
   if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
   if (!ss) {
-    ss = SpreadsheetApp.create('Courseware test submissions');
+    ss = SpreadsheetApp.create('Courseware quiz submissions');
     var sh = ss.getSheets()[0];
     sh.appendRow(['Submitted', 'Student', 'Code', 'Course', 'Week', 'Test', 'Score', 'Out of', 'Percent', 'Answers', 'Page', 'Note']);
     sh.setFrozenRows(1);
@@ -143,7 +143,7 @@ function worksheetHTML(d) {
   }).join("");
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>' + esc(d.student) + ' - Week ' + esc(d.week) + ' test</title>' +
+    '<title>' + esc(d.student) + ' - Week ' + esc(d.week) + ' quiz</title>' +
     '<style>' +
     'body{font-family:Arial,Helvetica,sans-serif;color:#151515;margin:0;padding:28px;font-size:13px;line-height:1.45}' +
     'h1{font-family:Georgia,serif;font-size:22px;margin:0 0 4px}' +
@@ -158,7 +158,7 @@ function worksheetHTML(d) {
     '.ok .m{color:#1e8a4c}.no .m{color:#d23a26}.no td:nth-child(3){color:#d23a26}' +
     '.foot{margin-top:18px;color:#5d5d5a;font-size:11px}' +
     '</style></head><body>' +
-    '<h1>Week ' + esc(d.week) + ' test: ' + esc(d.title) + '</h1>' +
+    '<h1>Week ' + esc(d.week) + ' quiz: ' + esc(d.title) + '</h1>' +
     '<p class="sub">' + esc(d.courseTitle) + ' &middot; ' + esc(d.studio) + '</p>' +
     '<table class="info">' +
     '<tr><td>Student</td><td><b>' + esc(d.student) + '</b></td></tr>' +

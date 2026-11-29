@@ -20,7 +20,7 @@ function worksheetHTML(d) {
   }).join("");
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>' + esc(d.student) + ' - Week ' + esc(d.week) + ' test</title>' +
+    '<title>' + esc(d.student) + ' - Week ' + esc(d.week) + ' quiz</title>' +
     '<style>' +
     'body{font-family:Arial,Helvetica,sans-serif;color:#151515;margin:0;padding:28px;font-size:13px;line-height:1.45}' +
     'h1{font-family:Georgia,serif;font-size:22px;margin:0 0 4px}' +
@@ -35,7 +35,7 @@ function worksheetHTML(d) {
     '.ok .m{color:#1e8a4c}.no .m{color:#d23a26}.no td:nth-child(3){color:#d23a26}' +
     '.foot{margin-top:18px;color:#5d5d5a;font-size:11px}' +
     '</style></head><body>' +
-    '<h1>Week ' + esc(d.week) + ' test: ' + esc(d.title) + '</h1>' +
+    '<h1>Week ' + esc(d.week) + ' quiz: ' + esc(d.title) + '</h1>' +
     '<p class="sub">' + esc(d.courseTitle) + ' &middot; ' + esc(d.studio) + '</p>' +
     '<table class="info">' +
     '<tr><td>Student</td><td><b>' + esc(d.student) + '</b></td></tr>' +

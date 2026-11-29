@@ -5,59 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 4: Clefs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a patient teacher; a theory workbook that makes sound
-   IDEA: manuscript stave + a real keyboard, linked
-   PICTURE: grand staff over four octaves of keys
-   COLOUR and TYPE: paper white, ink black, one red for the current note; Noto Serif + Inter
-   LAYOUT: playable stave+keyboard first, then lines/spaces, middle C, quiz */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--wk:light-dark(#ffffff,#e9e7e1);--bk:light-dark(#1b1b1b,#0b0b0b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e9e7e1);--bk:light-dark(#1b1b1b,#0b0b0b);--grn:light-dark(#1e8a4c,#5fd394)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band+.band{padding-top:0}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
 p{max-width:68ch;margin:.3em 0 1em}
-.sub{color:var(--mute)}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
-.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
-.stage{background:var(--paper);border-radius:18px;padding:clamp(14px,2.4vw,28px);margin-top:14px}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute);white-space:normal}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.stack{display:grid;gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.big{font-family:"Noto Serif",serif;font-size:clamp(30px,5vw,44px);color:var(--red);line-height:1.05}
+.fb{min-height:1.6em;font-weight:600}.ok{color:var(--grn)}.no{color:var(--red)}
+svg{display:block}svg text{font-family:Inter,sans-serif}
+svg .gl{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+.kb{width:100%;margin-top:10px;touch-action:manipulation;cursor:pointer}
+.stv{width:100%;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--blk)}
+.chips span.r{border-color:var(--red);color:var(--red)}
+table.t{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+table.t th,table.t td{text-align:left;padding:8px 8px;border-bottom:1px solid color-mix(in srgb,var(--mute) 35%,transparent);vertical-align:top}
+table.t th{font-size:13px;color:var(--mute);font-weight:600}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.watch li{margin:.4em 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}
+.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qt .m{font-size:34px;line-height:1}
+.qz .fig{width:100%;max-width:300px}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true]{border-color:var(--grn);background:light-dark(#e3f3ea,#163a26);color:var(--grn)}
+.qz button.wrong,.qz button.wrong[aria-pressed=true]{border-color:var(--red);background:var(--hi);color:var(--red)}
+.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+.pulse{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pulse div{min-width:46px;height:58px;padding:0 6px;border-radius:10px;background:var(--bg);display:grid;place-items:center;border:2px solid var(--blk);font-weight:700;transition:background .08s}
+.pulse div.acc{border-color:var(--red)}.pulse div.lit{background:var(--hi);border-color:var(--red)}
+.pulse div.gap{margin-left:14px}
+@media(max-width:600px){table.t{font-size:13px}}
+
 .readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin:12px 0 4px}
-.big{font-family:"Noto Serif",serif;font-size:clamp(36px,6vw,52px);line-height:1;color:var(--red)}
 .big small{font-size:18px;color:var(--mute);font-family:Inter;margin-left:10px}
-svg text{font-family:Inter,sans-serif}
 .clef{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;fill:var(--ink)}
-#staff,#qstaff{width:100%;display:block;cursor:pointer}
-#kb{width:100%;display:block;margin-top:10px;touch-action:manipulation}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-.card{background:var(--paper);border-radius:16px;padding:20px}
-.letters button{min-width:52px;font-weight:700}
-.fb{min-height:1.6em;font-weight:600}
-.ok{color:#1e8a4c}.no{color:var(--red)}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid color-mix(in srgb,var(--mute) 40%,transparent);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:600}
-.stars{color:var(--red);white-space:nowrap;letter-spacing:2px}
-.note-s{font-size:13px;color:var(--mute)}
-@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.6);opacity:.2}to{transform:none;opacity:1}}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+#stEl{width:100%;cursor:pointer}
+@media(max-width:600px){.readout{grid-template-columns:1fr}}
+</style></head>
 <body>
 <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:12px max(5vw,16px) 0;font:600 14px Inter,system-ui,sans-serif;color:inherit;text-decoration:none;opacity:.75">← All weeks · Vicky's Piano Studio</a>
-
 <section class="band"><div class="wrap">
-  <span class="tag">Week 4 of 16</span><span class="tag b">The stave, treble/bass clefs and ledger lines</span>
+  <span class="tag">Week 4 of 16</span><span class="tag b">The stave, treble/bass clefs, ledger lines and accidentals</span>
   <h1>Every line and space on the stave is one key on the piano</h1>
-  <p class="sub">Tap a piano key or a line or space on the stave. The note appears, the key lights up, and you hear it. The grade tag tells you whether you need to know that note yet.</p>
+  <p class="sub">Our focus moves from rhythm to pitch. Learn to read the treble and bass staves, go beyond them with ledger lines, change notes with sharps, flats and naturals, and move a melody up or down an octave.</p>
+  <div class="card">
+    <h2>Watch</h2>
+    <ul class="watch"><li><a href="https://youtu.be/290NOtnMkmM">The stave, clefs and middle C</a></li><li><a href="https://youtu.be/zeGmc3bxl4k">Ledger lines</a></li><li><a href="https://youtu.be/DDMbSKmZx0o">Accidentals</a></li><li><a href="https://youtu.be/VlAiQfxmgwM">Octave transposition</a></li></ul>
+  </div>
+</div></section>
 
-  <div class="stage">
+<section class="band"><div class="wrap stack">
+  <div class="card">
+    <h2>Explore the stave and the keyboard</h2>
+    <p>Tap a piano key or a line or space on the stave. The note appears, the key lights up, and you hear it.</p>
     <div class="row" role="group" aria-label="Clef">
       <button data-clef="grand" aria-pressed="true">Grand staff</button>
       <button data-clef="treble" aria-pressed="false">Treble clef</button>
@@ -68,385 +95,260 @@ th{font-size:14px;color:var(--mute);font-weight:600}
       <div class="big" id="name" aria-live="polite">Middle C<small>C4</small></div>
       <div class="note-s" id="where"></div>
     </div>
-    <svg id="staff" viewBox="0 0 640 250" role="img" aria-label="Clickable stave"></svg>
-    <svg id="kb" viewBox="0 0 870 150" role="img" aria-label="Piano keyboard, C2 to C6"></svg>
-    <p class="note-s" style="margin-top:8px">Black keys work too. They show the sharp spelling; sharps and flats come in Chapter 4.</p>
+    <svg id="stEl" viewBox="0 0 640 250" role="img" aria-label="Clickable stave"></svg>
+    <svg id="kbEl" class="kb" viewBox="0 0 870 150" role="img" aria-label="Piano keyboard, C2 to C6"></svg>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap grid2">
+<section class="band"><div class="wrap grid2">
   <div class="card">
     <h2>Lines and spaces</h2>
-    <p>Learn the five lines and the four spaces as separate groups. Tap a button to see and hear each set.</p>
-    <div class="row" role="group" aria-label="Mnemonics">
-      <button data-mn="tl" aria-pressed="true">Treble lines</button><button data-mn="ts" aria-pressed="false">Treble spaces</button>
-      <button data-mn="bl" aria-pressed="false">Bass lines</button><button data-mn="bs" aria-pressed="false">Bass spaces</button>
-    </div>
-    <svg id="mn" viewBox="0 0 420 130" style="width:100%;margin-top:10px" role="img" aria-label="Lines and spaces"></svg>
+    <p>The <b>treble clef</b> (G clef) curls around the 2nd line, G. The <b>bass clef</b> (F clef) starts on the 4th line, F, with a dot on each side of it. Tap a button to see and hear each set.</p>
+    <div class="row" role="group" aria-label="Mnemonics" id="mnB"></div>
+    <div id="mn" style="margin-top:10px"></div>
     <p class="fb" id="mntext"></p>
   </div>
   <div class="card">
-    <h2>Middle C joins the two staves</h2>
-    <p>The same key, C4, can be written on a short line below the treble stave or on a short line above the bass stave. Tap the picture to hear it.</p>
-    <svg id="mid" viewBox="0 0 420 210" style="width:100%" role="img" aria-label="Middle C in both clefs"></svg>
-    <p class="note-s">Ledger lines are short extra lines for notes above or below the stave, spaced like the stave lines. In Grade 1 you only need the one for middle C.</p>
+    <h2>Middle C and ledger lines</h2>
+    <p>Ledger lines are short extra lines above or below the stave. Middle C sits on <b>one ledger line below</b> the treble stave and <b>one ledger line above</b> the bass stave. This week, practise up to <b>two</b> ledger lines.</p>
+    <div class="row" role="group" aria-label="Ledger examples" id="lgB"></div>
+    <div id="lg" style="margin-top:10px"></div>
+    <p class="fb" id="lgTxt"></p>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band"><div class="wrap grid2">
   <div class="card">
-    <h2>Quick quiz: name the note</h2>
-    <p class="note-s">Only Grade 1 notes: on the stave, the spaces just outside it, and middle C.</p>
-    <div class="row" role="group" aria-label="Quiz clef">
-      <button data-q="treble" aria-pressed="true">Treble</button><button data-q="bass" aria-pressed="false">Bass</button><button data-q="mix" aria-pressed="false">Mixed</button>
-      <span class="note-s" id="score" style="margin-left:auto">Score 0 / 0 · Streak 0</span>
-    </div>
-    <svg id="qstaff" viewBox="0 0 640 150" role="img" aria-label="Quiz stave" style="max-width:640px;margin:10px 0"></svg>
-    <div class="row letters" id="letters"></div>
-    <p class="fb" id="qfb" aria-live="polite"></p>
+    <h2>Sharps, flats and naturals</h2>
+    <p>An accidental goes <b>in front of</b> the note. A sharp raises it by one semitone, a flat lowers it by one semitone, and a natural cancels them.</p>
+    <div class="row" role="group" aria-label="Note" id="acN"></div>
+    <div class="row" role="group" aria-label="Accidental" id="acA" style="margin-top:10px"></div>
+    <div id="acS"></div>
+    <svg id="acK" class="kb" role="img" aria-label="Keyboard"></svg>
+    <p class="fb" id="acTxt"></p>
+  </div>
+  <div class="card">
+    <h2>The bar-line rule</h2>
+    <p>An accidental lasts until the <b>end of the bar</b>. The bar line cancels it. To cancel it earlier, write a natural.</p>
+    <div id="blS"></div>
+    <div class="row"><button id="blPlay">▶ Play</button></div>
+    <ol style="margin-top:10px">
+      <li>F♯: the sharp is written.</li>
+      <li>No sign, but still in the same bar: <b>still F♯</b>.</li>
+      <li>A natural sign cancels it: F♮.</li>
+      <li>New bar: the sharp is gone, so plain <b>F</b>.</li>
+    </ol>
   </div>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>Octave transposition</h2>
+    <p>Rewrite a melody exactly one octave higher or lower: every note keeps its letter name. Use middle C as your landmark when you move between the treble and bass clefs.</p>
+    <div class="row" role="group" aria-label="Version" id="otB"></div>
+    <div id="otS" style="margin-top:10px"></div>
+    <div class="row"><button id="otPlay">▶ Play this version</button><span class="note-s" id="otTxt"></span></div>
+  </div>
+</div></section>
 
-
-<section class="band" style="padding-top:0"><div class="wrap"><div id="test"></div></div></section>
-
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>Week 4 Quiz · 18 questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="card">
+    <h2>This week's homework</h2>
+    <p class="note-s" style="margin-top:12px">Next week: alto and tenor clefs, double sharps and flats, enharmonic equivalents and transposing instruments.</p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week course</h2>
+  <div class="weeks" id="weeks"></div>
+  <div class="row" style="margin-top:14px;gap:18px"><a href="week-03-irregular-metres.html">← Week 3</a><a href="week-05-c-clefs-and-transposing.html">Week 5 →</a></div>
+</div></section>
 <script>
+
+const L='CDEFGAB',SEMI=[0,2,4,5,7,9,11];
+function P(s){const m=/^([A-G])(bb|b|#|x|)(-?\d)$/.exec(s);const acc={bb:-2,b:-1,'':0,'#':1,x:2}[m[2]],o=+m[3],i=L.indexOf(m[1]);return{l:m[1],acc,o,d:o*7+i,m:12*(o+1)+SEMI[i]+acc,s}}
+const ACC={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'};
+const nn=s=>{const p=typeof s==='string'?P(s):s;return p.l+ACC[p.acc]};
+const frac=b=>({.5:'½',.25:'¼',.125:'⅛',1.5:'1½',.75:'¾',.375:'⅜',2.5:'2½',3.5:'3½',1.75:'1¾',.875:'⅞',3.75:'3¾',.1875:'³⁄₁₆',.0625:'¹⁄₁₆'}[b]??String(b));
+let AC;const ctx=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(t,m,dur,vol=.24){try{const a=ctx(),f=440*2**((m-69)/12),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.012,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur+.02);[[1,1],[2,.38],[3,.14],[4,.06]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.05)})}catch(e){}}
+const click=(t,acc)=>{try{const a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(acc?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.06)}catch(e){}};
+let TM=[];const later=(ms,fn)=>TM.push(setTimeout(fn,ms));
+function stopAll(){TM.forEach(clearTimeout);TM=[];document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
+function playSeq(ev,bpm=90){const a=ctx(),t0=a.currentTime+.06,spb=60/bpm;ev.forEach(([m,s,d,v])=>[].concat(m).forEach(x=>{if(x!=null)tone(t0+s*spb,typeof x==='string'?P(x).m:x,Math.max(.05,d*spb*.95),v??.22)}));return spb}
+const $=id=>document.getElementById(id);
+function seg(el,items,sel,cb){el.innerHTML=items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.i)}}
+
+const SH='FCGDAEB',FL='BEADGCF';
+const ksAcc=(ks,l)=>ks>0?(SH.slice(0,ks).includes(l)?1:0):ks<0?(FL.slice(0,-ks).includes(l)?-1:0):0;
+const nameOf=(l,acc,o)=>l+({'-2':'bb','-1':'b','0':'','1':'#','2':'x'}[acc])+o;
+function trans(s,steps,semis){const p=P(s),d=p.d+steps,l=L[((d%7)+7)%7],o=Math.floor(d/7),nat=12*(o+1)+SEMI[L.indexOf(l)];return nameOf(l,p.m+semis-nat,o)}
+function inKey(notes,ks){return notes.map(n=>{const p=P(n.p),def=ksAcc(ks,p.l);return Object.assign({},n,{hide:p.acc===def,nat:p.acc===0&&def!==0})})}
+const scaleOf=(t,pat)=>pat.map((s,k)=>trans(t,k,s));
+const MAJ=[0,2,4,5,7,9,11,12],HMIN=[0,2,3,5,7,8,11,12];
+
+const degN=(t,pat,k)=>trans(t,k,Math.floor(k/7)*12+pat[k%7]);
+function triad(t,pat,deg,inv=0){let ns=[0,2,4].map(i=>degN(t,pat,deg-1+i));for(let i=0;i<inv;i++){const f=ns.shift();ns.push(trans(f,7,12))}return ns}
+/* keyboard: lo,hi are MIDI numbers of white keys; hl = {midi:{t:label,c:colour}} */
+const isBlack=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
+function kb(el,lo,hi,hl={},onKey){let w='',b='',x=0;const KW=30,pos={};
+  for(let m=lo;m<=hi;m++)if(!isBlack(m)){pos[m]=x;x+=KW}
+  for(let m=lo;m<=hi;m++){const h=hl[m];if(!isBlack(m)){const X=pos[m];w+=`<rect data-m="${m}" x="${X}" y="0" width="${KW-1}" height="140" rx="3" fill="${h?(h.c||'var(--red)'):'var(--wk)'}" stroke="var(--line)"/>`;
+      if(h&&h.t)w+=`<text x="${X+KW/2-.5}" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${h.t}</text>`;else if(m%12===0)w+=`<text x="${X+KW/2-.5}" y="128" text-anchor="middle" font-size="11" fill="#555" pointer-events="none">C${m/12-1}</text>`}
+    else if(pos[m-1]!==undefined){const X=pos[m-1]+KW-9;b+=`<rect data-m="${m}" x="${X}" y="0" width="18" height="88" rx="2" fill="${h?(h.c||'var(--red)'):'var(--bk)'}"/>`;if(h&&h.t)b+=`<text x="${X+9}" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">${h.t}</text>`}}
+  el.setAttribute('viewBox',`0 0 ${x} 142`);el.style.maxWidth=Math.round(x*1.6)+'px';el.innerHTML=w+b;el.onclick=e=>{const r=e.target.closest('rect');if(!r)return;const m=+r.dataset.m;tone(ctx().currentTime+.02,m,.8);onKey&&onKey(m)}}
+/* stave: {clef, notes:[{p:'C4',x,c,lab}], w, h, yb, ks:+n sharps/-n flats, ts:'3/4'} */
+const CL={treble:{b:30,g:'𝄞'},bass:{b:18,g:'𝄢'},alto:{b:24,g:'𝄡'},tenor:{b:22,g:'𝄡'}};
+const KS={treble:{s:[38,35,39,36,33,37,34],f:[34,37,33,36,32,35,31]},bass:{s:[24,21,25,22,19,23,20],f:[20,23,19,22,18,21,17]},alto:{s:[31,28,32,29,26,30,27],f:[27,30,26,29,25,28,24]}};
+function staff(o){const w=o.w||420,h=o.h||130,yb=o.yb||88,c=o.clef||'treble',B=CL[c].b,y=d=>yb-(d-B)*5,x0=6;let s='';
+  for(let i=0;i<5;i++)s+=`<line x1="${x0}" x2="${w-6}" y1="${yb-i*10}" y2="${yb-i*10}" stroke="var(--line)" stroke-width="1.1"/>`;
+  if(c==='treble')s+=`<text class="gl" x="${x0+2}" y="${y(32)+12}" font-size="56" fill="var(--ink)">${CL[c].g}</text>`;
+  else if(c==='bass')s+=`<text class="gl" x="${x0+4}" y="${y(24)+15}" font-size="40" fill="var(--ink)">${CL[c].g}</text>`;
+  else s+=`<text class="gl" x="${x0+3}" y="${y(28)+20}" font-size="40" fill="var(--ink)">${CL[c].g}</text>`;
+  let xx=48;if(o.ks&&KS[c]){const arr=o.ks>0?KS[c].s:KS[c].f;for(let i=0;i<Math.abs(o.ks);i++){s+=`<text class="gl" x="${xx}" y="${y(arr[i])+(o.ks>0?6:4)}" font-size="22" fill="var(--ink)">${o.ks>0?'♯':'♭'}</text>`;xx+=11}xx+=6}
+  if(o.ts){const [a,b]=o.ts.split('/');if(b)s+=`<text x="${xx+8}" y="${yb-22}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="Noto Serif,serif">${a}</text><text x="${xx+8}" y="${yb+2}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="Noto Serif,serif">${b}</text>`;else s+=`<text class="gl" x="${xx}" y="${yb-12}" font-size="34" fill="var(--ink)">${a}</text>`}
+  (o.bars||[]).forEach(x=>s+=`<line x1="${x}" x2="${x}" y1="${yb-40}" y2="${yb}" stroke="var(--line)" stroke-width="1.4"/>`);
+  (o.notes||[]).forEach(n=>{const p=P(n.p),X=n.x,Y=y(p.d),col=n.c||'var(--ink)';
+    for(let d=B-2;d>=p.d;d-=2)s+=`<line x1="${X-13}" x2="${X+13}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)" stroke-width="1.3"/>`;
+    for(let d=B+10;d<=p.d;d+=2)s+=`<line x1="${X-13}" x2="${X+13}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)" stroke-width="1.3"/>`;
+    if((p.acc&&!n.hide)||n.nat)s+=`<text class="gl" x="${X-(p.acc===-2?30:22)}" y="${Y+6}" font-size="20" fill="${col}">${n.nat?'♮':ACC[p.acc]}</text>`;
+    s+=`<ellipse cx="${X}" cy="${Y}" rx="7" ry="5" transform="rotate(-20 ${X} ${Y})" fill="${col}"/>`;
+    if(n.st)s+=`<circle cx="${X}" cy="${Y+(p.d>=B+4?-12:12)}" r="2.4" fill="${col}"/>`;
+    if(n.top)s+=`<text x="${X}" y="${Math.min(yb-48,Y-14)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="${col}">${n.top}</text>`;
+    if(n.lab)s+=`<text x="${X}" y="${h-4}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${n.lab}</text>`});
+  return `<svg class="stv" style="max-width:${w*1.25}px" viewBox="0 0 ${w} ${h}" role="img" aria-label="${o.aria||'stave'}">${s}</svg>`}
+/* quiz */
+function quiz(QZ){window.__QZ=QZ;const qz=$('qz'),ans=Array(QZ.length).fill(-1);let sub=false;
+  const fig=f=>!f?'':typeof f==='object'?`<div class="fig">${staff(f)}</div>`:`<span class="m" aria-hidden="true">${f}</span>`;
+  const draw=()=>{qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${fig(q[1])}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')};
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||sub)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');$('qwarn').textContent=''};
+  $('qsubmit').onclick=()=>{if(sub)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=$('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    sub=true;w.textContent='';let sc=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)sc++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+    const nm=$('qname').value.trim().replace(/[<>&"]/g,''),pct=Math.round(sc/QZ.length*100),r=$('qres');
+    r.innerHTML=`<div class="big">${sc} / ${QZ.length}</div><p style="margin:8px 0 0">${nm?`<b>${nm}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Look at the ones in red, then try again.':'Watch the videos again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('qreset').onclick=()=>{sub=false;ans.fill(-1);draw();$('qres').hidden=true;$('qwarn').textContent=''};draw()}
+const W=['Basic rhythm','Grouping, triplets, compound time','Irregular metres','Stave, clefs, ledger lines','C clefs, enharmonics, transposing','Major keys, tones & semitones','Minors, technical names, chromatic','Circle of fifths','Diatonic intervals','Any interval','Tonic triad','Primary chords, inversions','Cadences, harmonizing','Terms and articulation','Ornaments, instruments, voices','Music in context'];
+function courseMap(cur,LINKS){$('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===cur?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('')}
+
 {
-const L='CDEFGAB',SEMI=[0,2,4,5,7,9,11],CN={C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',B:'B'};
+
+/* ---------- explorer (stave + keyboard) ---------- */
 const dOf=(l,o)=>o*7+L.indexOf(l);
-const nm=d=>L[((d%7)+7)%7]+Math.floor(d/7);
-const midi=(d,acc=0)=>12*(Math.floor(d/7)+1)+SEMI[((d%7)+7)%7]+acc;
-let ac;
-function play(m){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,f=440*2**((m-69)/12),g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+1.6);[[1,1],[2,.4],[3,.18],[4,.08]].forEach(([h,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*h;og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+1.7)})}catch(e){}}
-
-/* ---------- 谱表绘制 ---------- */
-const SP=10; // 线距
-const STAFF={treble:{bottom:30,clef:'𝄞',clefD:32},bass:{bottom:18,clef:'𝄢',clefD:24}};
-function staffSVG(x0,x1,yBottom,type){
-  let s='';for(let i=0;i<5;i++){const y=yBottom-i*SP;s+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1.2"/>`}
-  const st=STAFF[type],gy=yBottom-(st.clefD-st.bottom)*SP/2;
-  s+= type==='treble'
-    ? `<text class="clef" x="${x0+4}" y="${gy+10}" font-size="58">${st.clef}</text>`
-    : `<text class="clef" x="${x0+6}" y="${gy+14}" font-size="40">${st.clef}</text>`;
-  return s}
-const yFor=(d,bottomD,yBottom)=>yBottom-(d-bottomD)*SP/2;
-function noteSVG(d,bottomD,yBottom,x,acc,cls){
-  const y=yFor(d,bottomD,yBottom);let s='';
-  for(let l=bottomD-2;l>=d;l-=2)s+=`<line x1="${x-15}" x2="${x+15}" y1="${yFor(l,bottomD,yBottom)}" y2="${yFor(l,bottomD,yBottom)}" stroke="var(--line)" stroke-width="1.4"/>`;
-  for(let l=bottomD+10;l<=d;l+=2)s+=`<line x1="${x-15}" x2="${x+15}" y1="${yFor(l,bottomD,yBottom)}" y2="${yFor(l,bottomD,yBottom)}" stroke="var(--line)" stroke-width="1.4"/>`;
+const nmD=d=>L[((d%7)+7)%7]+Math.floor(d/7);
+const midiD=(d,acc=0)=>12*(Math.floor(d/7)+1)+SEMI[((d%7)+7)%7]+acc;
+const play=m=>tone(ctx().currentTime+.02,m,1.2,.3);
+const SP=10,STAFF={treble:{bottom:30,clef:'𝄞',clefD:32},bass:{bottom:18,clef:'𝄢',clefD:24}};
+function staffSVG(x0,x1,yB,type){let s='';for(let i=0;i<5;i++){const y=yB-i*SP;s+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1.2"/>`}
+  const st=STAFF[type],gy=yB-(st.clefD-st.bottom)*SP/2;
+  s+=type==='treble'?`<text class="clef" x="${x0+4}" y="${gy+10}" font-size="58">${st.clef}</text>`:`<text class="clef" x="${x0+6}" y="${gy+14}" font-size="40">${st.clef}</text>`;return s}
+const yFor=(d,bD,yB)=>yB-(d-bD)*SP/2;
+function noteSVG(d,bD,yB,x,acc){const y=yFor(d,bD,yB);let s='';
+  for(let l=bD-2;l>=d;l-=2)s+=`<line x1="${x-15}" x2="${x+15}" y1="${yFor(l,bD,yB)}" y2="${yFor(l,bD,yB)}" stroke="var(--line)" stroke-width="1.4"/>`;
+  for(let l=bD+10;l<=d;l+=2)s+=`<line x1="${x-15}" x2="${x+15}" y1="${yFor(l,bD,yB)}" y2="${yFor(l,bD,yB)}" stroke="var(--line)" stroke-width="1.4"/>`;
   if(acc)s+=`<text x="${x-26}" y="${y+6}" font-size="20" fill="var(--red)" class="clef">♯</text>`;
-  s+=`<g class="${cls||''}" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="7.4" ry="5.3" transform="rotate(-20 ${x} ${y})" fill="var(--red)"/></g>`;
-  return s}
-
-/* ---------- 主探索器 ---------- */
-const staff=document.getElementById('staff'),kb=document.getElementById('kb');
+  return s+`<ellipse cx="${x}" cy="${y}" rx="7.4" ry="5.3" transform="rotate(-20 ${x} ${y})" fill="var(--red)"/>`}
+const stEl=$('stEl'),kbEl=$('kbEl');
 let clef='grand',cur={d:dOf('C',4),acc:0},showNames=false;
 const LAY={grand:{h:250,staves:[['treble',95],['bass',185]]},treble:{h:170,staves:[['treble',110]]},bass:{h:170,staves:[['bass',100]]}};
-function whichStaff(d){if(clef==='treble')return 0;if(clef==='bass')return 0;return d>=28?0:1}
-function drawStaff(){
-  const lay=LAY[clef];staff.setAttribute('viewBox',`0 0 640 ${lay.h}`);
-  let s='';lay.staves.forEach(([t,yb])=>s+=staffSVG(20,620,yb,t));
-  if(clef==='grand')s+=`<line x1="20" x2="20" y1="${95-40}" y2="185" stroke="var(--line)" stroke-width="1.6"/><path d="M14 ${55} q-10 32 0 65 q-10 32 0 65" fill="none" stroke="var(--line)" stroke-width="2"/>`;
-  const [t,yb]=lay.staves[whichStaff(cur.d)];
-  s+=noteSVG(cur.d,STAFF[t].bottom,yb,330,cur.acc,'pop');
-  s+=`<rect x="0" y="0" width="640" height="${lay.h}" fill="transparent" id="hit"/>`;
-  staff.innerHTML=s}
-staff.addEventListener('click',e=>{
-  const pt=staff.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(staff.getScreenCTM().inverse());
-  const lay=LAY[clef];let best=null;
-  lay.staves.forEach(([t,yb],i)=>{const b=STAFF[t].bottom;const d=Math.round(b+(yb-p.y)*2/SP);const dist=Math.abs(yFor(d,b,yb)-p.y);
-    const ok=clef!=='grand'||(i===0?d>=28:d<28);if(ok&&(!best||dist<best.dist))best={d,dist}});
-  if(!best)return;const d=Math.max(dOf('C',2),Math.min(dOf('C',6),best.d));set(d,0)});
-
-/* 键盘 */
-const W0=dOf('C',2),W1=dOf('C',6),NW=W1-W0+1,KW=30;
-function drawKB(){
-  let w='',b='';
-  for(let d=W0;d<=W1;d++){const x=(d-W0)*KW,on=cur.d===d&&!cur.acc,isC=L[d%7]==='C';
+const whichStaff=d=>clef!=='grand'?0:(d>=28?0:1);
+function drawStaff(){const lay=LAY[clef];stEl.setAttribute('viewBox',`0 0 640 ${lay.h}`);let s='';lay.staves.forEach(([t,yb])=>s+=staffSVG(20,620,yb,t));
+  if(clef==='grand')s+=`<line x1="20" x2="20" y1="55" y2="185" stroke="var(--line)" stroke-width="1.6"/>`;
+  const [t,yb]=lay.staves[whichStaff(cur.d)];s+=noteSVG(cur.d,STAFF[t].bottom,yb,330,cur.acc);
+  stEl.innerHTML=s+`<rect x="0" y="0" width="640" height="${lay.h}" fill="transparent"/>`}
+stEl.addEventListener('click',e=>{const pt=stEl.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(stEl.getScreenCTM().inverse());let best=null;
+  LAY[clef].staves.forEach(([t,yb],i)=>{const b=STAFF[t].bottom,d=Math.round(b+(yb-p.y)*2/SP),dist=Math.abs(yFor(d,b,yb)-p.y),ok=clef!=='grand'||(i===0?d>=28:d<28);if(ok&&(!best||dist<best.dist))best={d,dist}});
+  if(best)set(Math.max(dOf('C',2),Math.min(dOf('C',6),best.d)),0)});
+const W0=dOf('C',2),W1=dOf('C',6),KW=30;
+function drawKB(){let w='',b='';for(let d=W0;d<=W1;d++){const x=(d-W0)*KW,on=cur.d===d&&!cur.acc,isC=L[d%7]==='C';
     w+=`<rect data-d="${d}" x="${x}" y="0" width="${KW-1}" height="148" rx="3" fill="${on?'var(--red)':'var(--wk)'}" stroke="var(--line)" stroke-width="1"/>`;
-    if(showNames||isC)w+=`<text x="${x+KW/2-.5}" y="138" text-anchor="middle" font-size="${isC?12:11}" font-weight="${isC?700:400}" fill="${on?'#fff':'#333'}" pointer-events="none">${isC?nm(d):L[d%7]}</text>`;
-    if(d===dOf('C',4))w+=`<circle cx="${x+KW/2-.5}" cy="118" r="3" fill="${on?'#fff':'var(--red)'}" pointer-events="none"/>`;
-    const l=L[d%7];if(d<W1&&l!=='E'&&l!=='B'){const on2=cur.d===d&&cur.acc;b+=`<rect data-d="${d}" data-a="1" x="${x+KW-9}" y="0" width="18" height="92" rx="2" fill="${on2?'var(--red)':'var(--bk)'}"/>`}}
-  kb.setAttribute('viewBox',`0 0 ${NW*KW} 150`);kb.innerHTML=w+b}
-kb.addEventListener('click',e=>{const r=e.target.closest('rect');if(r)set(+r.dataset.d,r.dataset.a?1:0)});
-
-function info(d,acc){
-  if(acc)return [`${L[d%7]}♯ is the black key just to the right of ${L[d%7]}`,'Chapter 4'];
-  const t=clef==='bass'?'bass':(clef==='treble'?'treble':(d>=28?'treble':'bass')),b=STAFF[t].bottom,k=d-b,lbl=t==='treble'?'treble stave':'bass stave';
-  let where,n=0;const ord=['','1st','2nd','3rd','4th','5th','6th','7th','8th'];
+    if(showNames||isC)w+=`<text x="${x+KW/2-.5}" y="138" text-anchor="middle" font-size="${isC?12:11}" font-weight="${isC?700:400}" fill="${on?'#fff':'#333'}" pointer-events="none">${isC?nmD(d):L[d%7]}</text>`;
+    const l=L[d%7];if(d<W1&&l!=='E'&&l!=='B')b+=`<rect data-d="${d}" data-a="1" x="${x+KW-9}" y="0" width="18" height="92" rx="2" fill="${cur.d===d&&cur.acc?'var(--red)':'var(--bk)'}"/>`}
+  kbEl.setAttribute('viewBox',`0 0 ${(W1-W0+1)*KW} 150`);kbEl.innerHTML=w+b}
+kbEl.addEventListener('click',e=>{const r=e.target.closest('rect');if(r)set(+r.dataset.d,r.dataset.a?1:0)});
+function info(d,acc){if(acc)return [`${L[d%7]}♯: the black key just to the right of ${L[d%7]}`,''];
+  const t=clef==='bass'?'bass':clef==='treble'?'treble':(d>=28?'treble':'bass'),k=d-STAFF[t].bottom,lbl=t+' stave',ord=['','1st','2nd','3rd','4th','5th','6th','7th','8th'];let where,n=0;
   if(k>=0&&k<=8)where=k%2===0?`${ord[k/2+1]} line of the ${lbl}`:`${ord[(k+1)/2]} space of the ${lbl}`;
   else if(k<0){if(-k%2===0){n=-k/2;where=`On the ${ord[n]} ledger line below the ${lbl}`}else{n=(-k-1)/2;where=n?`Below the ${ord[n]} ledger line under the ${lbl}`:`In the space just below the ${lbl}`}}
   else{const u=k-8;if(u%2===0){n=u/2;where=`On the ${ord[n]} ledger line above the ${lbl}`}else{n=(u-1)/2;where=n?`Above the ${ord[n]} ledger line over the ${lbl}`:`In the space just above the ${lbl}`}}
-  const g=(n===0||(n===1&&d===28))?'Grade 1':n<=2?'Grade 2':'Grade 3';
-  return [where,g]}
-function readout(){const {d,acc}=cur,[w,g]=info(d,acc),n=L[d%7]+(acc?'♯':''),o=Math.floor(d/7),mc=d===28&&!acc;
-  document.getElementById('name').innerHTML=(mc?'Middle C':n)+`<small>${n}${o}</small>`;
-  document.getElementById('where').innerHTML=`${w}<br><span class="tag" style="margin:6px 0 0">${acc?'Coming up in Chapter 4':g==='Grade 1'?'You need this in Grade 1':'Not needed until '+g}</span>`}
-function set(d,acc){cur={d,acc};readout();drawStaff();drawKB();play(midi(d,acc))}
-document.querySelectorAll('[data-clef]').forEach(b=>b.onclick=()=>{clef=b.dataset.clef;
-  document.querySelectorAll('[data-clef]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  if(clef==='treble'&&cur.d<dOf('F',3))cur={d:dOf('C',4),acc:0};if(clef==='bass'&&cur.d>dOf('G',4))cur={d:dOf('C',4),acc:0};
-  drawStaff();drawKB();readout()});
-document.getElementById('names').onclick=e=>{showNames=!showNames;e.currentTarget.setAttribute('aria-pressed',showNames);drawKB()};
-
-/* ---------- 线间记忆 ---------- */
-const MN={tl:['treble',[30,32,34,36,38],'E G B D F: Every Good Boy Deserves Fruit'],ts:['treble',[31,33,35,37],'F A C E: the spaces spell FACE'],bl:['bass',[18,20,22,24,26],'G B D F A: Good Boys Deserve Fruit Always'],bs:['bass',[19,21,23,25],'A C E G: All Cows Eat Grass']};
-function drawMn(k){const [t,ds,txt]=MN[k],yb=95;let s=staffSVG(10,410,yb,t);
-  ds.forEach((d,i)=>{const x=110+i*62,y=yFor(d,STAFF[t].bottom,yb);s+=`<ellipse cx="${x}" cy="${y}" rx="7.4" ry="5.3" transform="rotate(-20 ${x} ${y})" fill="var(--red)"/><text x="${x}" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${L[d%7]}</text>`});
-  document.getElementById('mn').innerHTML=s;document.getElementById('mntext').textContent=txt}
-document.querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mn]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMn(b.dataset.mn);MN[b.dataset.mn][1].forEach((d,i)=>setTimeout(()=>play(midi(d)),i*260))});
-drawMn('tl');
-
-/* ---------- 中央C ---------- */
-{let s=staffSVG(10,410,70,'treble')+staffSVG(10,410,170,'bass');
- s+=noteSVG(28,30,70,110,0)+noteSVG(28,18,170,310,0);
- s+=`<text x="132" y="85" font-size="13" fill="var(--mute)">treble: ledger line below</text><text x="288" y="124" text-anchor="end" font-size="13" fill="var(--mute)">bass: ledger line above</text>`;
- s+=`<text x="210" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)">Same note, same key: C4</text>`;
- document.getElementById('mid').innerHTML=s;document.getElementById('mid').onclick=()=>play(60)}
-
-/* ---------- 测验 ---------- */
-let qmode='treble',q=null,right=0,total=0,streak=0,answered=false;
-const RANGE={treble:[dOf('C',4),dOf('G',5)],bass:[dOf('F',2),dOf('C',4)]};
-function newQ(){const t=qmode==='mix'?(Math.random()<.5?'treble':'bass'):qmode,[a,b]=RANGE[t];let d;do{d=a+Math.floor(Math.random()*(b-a+1))}while(q&&d===q.d);q={t,d};answered=false;drawQ();const f=document.getElementById('qfb');f.className='fb';f.textContent='Tap the letter name'}
-function drawQ(reveal){const yb=100;let s=staffSVG(20,620,yb,q.t)+noteSVG(q.d,STAFF[q.t].bottom,yb,330,0,'pop');
-  if(reveal)s+=`<text x="380" y="${yFor(q.d,STAFF[q.t].bottom,yb)+6}" font-size="18" font-weight="700" fill="var(--red)">${nm(q.d)}</text>`;
-  document.getElementById('qstaff').innerHTML=s}
-document.getElementById('letters').innerHTML=[...L].map(l=>`<button data-l="${l}">${l}</button>`).join('')+`<button id="next">Next →</button>`;
-document.getElementById('letters').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='next')return newQ();if(answered)return;
-  answered=true;total++;const ok=b.dataset.l===L[q.d%7];if(ok){right++;streak++}else streak=0;
-  const fb=document.getElementById('qfb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?`Yes! That is ${L[q.d%7]}.`:`Not quite. It is ${L[q.d%7]}.`;
-  document.getElementById('score').textContent=`Score ${right} / ${total} · Streak ${streak}`;drawQ(true);play(midi(q.d));if(ok)setTimeout(newQ,1100)};
-document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qmode=b.dataset.q;document.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ()});
-newQ();
-
+  return [where,n<=2?(n?`${n} ledger line${n>1?'s':''}: practise this week`:'On the stave'):`${n} ledger lines: beyond this week`]}
+function readout(){const {d,acc}=cur,[w,g]=info(d,acc),n=L[d%7]+(acc?'♯':''),o=Math.floor(d/7);
+  $('name').innerHTML=(d===28&&!acc?'Middle C':n)+`<small>${n}${o}</small>`;$('where').innerHTML=w+(g?`<br><span class="tag" style="margin:6px 0 0">${g}</span>`:'')}
+function set(d,acc){cur={d,acc};readout();drawStaff();drawKB();play(midiD(d,acc))}
+document.querySelectorAll('[data-clef]').forEach(b=>b.onclick=()=>{clef=b.dataset.clef;document.querySelectorAll('[data-clef]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(clef==='treble'&&cur.d<dOf('F',3))cur={d:28,acc:0};if(clef==='bass'&&cur.d>dOf('G',4))cur={d:28,acc:0};drawStaff();drawKB();readout()});
+$('names').onclick=e=>{showNames=!showNames;e.currentTarget.setAttribute('aria-pressed',showNames);drawKB()};
 drawStaff();drawKB();readout();
+
+/* ---------- lines and spaces ---------- */
+const MN=[['Treble lines','treble',['E4','G4','B4','D5','F5'],'E G B D F: Every Good Boy Deserves Fruit'],['Treble spaces','treble',['F4','A4','C5','E5'],'F A C E: the spaces spell FACE'],['Bass lines','bass',['G2','B2','D3','F3','A3'],'G B D F A: Good Boys Deserve Fruit Always'],['Bass spaces','bass',['A2','C3','E3','G3'],'A C E G: All Cows Eat Grass']];
+function drawMn(i){const [,c,ns,t]=MN[i];$('mn').innerHTML=staff({clef:c,w:420,h:130,notes:ns.map((p,k)=>({p,x:120+k*62,c:'var(--red)',lab:p[0]}))});$('mntext').textContent=t;return ns}
+seg($('mnB'),MN.map(x=>x[0]),0,i=>{const ns=drawMn(i);playSeq(ns.map((p,k)=>[p,k*.5,.45]),120)});drawMn(0);
+
+/* ---------- ledger lines ---------- */
+const LG=[['Treble: below','treble',['C4','B3','A3'],'C (1 ledger line), B (below it), A (2 ledger lines)'],['Treble: above','treble',['A5','B5','C6'],'A (1 ledger line), B (above it), C (2 ledger lines)'],['Bass: above','bass',['C4','D4','E4'],'C (1 ledger line), D (above it), E (2 ledger lines)'],['Bass: below','bass',['E2','D2','C2'],'E (1 ledger line), D (below it), C (2 ledger lines)']];
+function drawLg(i){const [,c,ns,t]=LG[i];$('lg').innerHTML=staff({clef:c,w:420,h:150,yb:96,notes:ns.map((p,k)=>({p,x:150+k*80,c:'var(--red)',lab:p}))});$('lgTxt').textContent=t;return ns}
+seg($('lgB'),LG.map(x=>x[0]),0,i=>{const ns=drawLg(i);playSeq(ns.map((p,k)=>[p,k*.6,.55]),120)});drawLg(0);
+
+/* ---------- accidentals ---------- */
+const AN=['C','D','E','F','G','A','B'],AA=[['♮ natural',''],['♯ sharp','#'],['♭ flat','b']];let an=3,aa=1;
+seg($('acN'),AN,an,i=>{an=i;drawAc(true)});seg($('acA'),AA.map(x=>x[0]),aa,i=>{aa=i;drawAc(true)});
+function drawAc(snd){const s=AN[an]+AA[aa][1]+'4',p=P(s),base=P(AN[an]+'4');
+  $('acS').innerHTML=staff({clef:'treble',w:300,h:120,yb:84,notes:[{p:s,x:170,c:'var(--red)',nat:aa===0}]});
+  kb($('acK'),P('C4').m,P('C5').m,{[p.m]:{t:nn(p)}});
+  $('acTxt').textContent=aa===0?`${AN[an]} natural: the white key.`:`${nn(p)} is one semitone ${aa===1?'higher':'lower'} than ${AN[an]}${(aa===1&&'EB'.includes(AN[an]))||(aa===2&&'CF'.includes(AN[an]))?' — here that is a white key!':''}.`;
+  if(snd)tone(ctx().currentTime+.02,p.m,.9)}
+drawAc(false);
+
+/* ---------- bar-line rule ---------- */
+$('blS').innerHTML=staff({clef:'treble',w:460,h:130,bars:[300,452],notes:[{p:'F#4',x:90,c:'var(--red)',lab:'1. F♯'},{p:'F4',x:160,lab:'2. F♯'},{p:'F4',x:240,nat:true,lab:'3. F♮'},{p:'F4',x:370,lab:'4. F'}]});
+$('blPlay').onclick=()=>{stopAll();playSeq([['F#4',0,.9],['F#4',1,.9],['F4',2,.9],['F4',3,.9]],90)};
+
+/* ---------- octave transposition ---------- */
+const MEL=['E4','F4','G4','A4','B4','G4','E4'];
+const shift=(p,o)=>p.slice(0,-1)+(+p.slice(-1)+o);
+const OT=[['Original (treble)','treble',0,'The melody as written.'],['One octave higher (treble)','treble',1,'Every note moves up 8 notes; the letters stay the same.'],['One octave lower (bass clef)','bass',-1,'In the bass clef the octave-lower melody sits neatly on the stave, with no ledger lines.']];
+let ot=0;seg($('otB'),OT.map(x=>x[0]),0,i=>{ot=i;drawOt()});
+function drawOt(){const [,c,o,t]=OT[ot];$('otS').innerHTML=staff({clef:c,w:520,h:150,yb:100,notes:MEL.map((p,k)=>({p:shift(p,o),x:110+k*58,c:'var(--red)',lab:shift(p,o)}))});$('otTxt').textContent=t}
+$('otPlay').onclick=()=>{stopAll();playSeq(MEL.map((p,k)=>[shift(p,OT[ot][2]),k*.5,.45]),110)};drawOt();
+
+quiz([
+ ['Name this note.',{clef:'treble',w:260,h:110,yb:76,notes:[{p:'G4',x:160}]},['E','F','G','B'],2,'The 2nd line of the treble stave is G (the line the G clef curls around).'],
+ ['Name this note.',{clef:'treble',w:260,h:110,yb:76,notes:[{p:'E5',x:160}]},['C','D','E','F'],2,'The top space of the treble stave is E (F-A-C-E).'],
+ ['Name this note.',{clef:'bass',w:260,h:110,yb:76,notes:[{p:'A3',x:160}]},['F','G','A','B'],2,'The top line of the bass stave is A (G-B-D-F-A).'],
+ ['Name this note.',{clef:'bass',w:260,h:110,yb:76,notes:[{p:'C3',x:160}]},['A','C','E','G'],1,'The 2nd space of the bass stave is C (A-C-E-G).'],
+ ['This note sits on one ledger line below the treble stave. What is it?',{clef:'treble',w:260,h:110,yb:76,notes:[{p:'C4',x:160}]},['Middle C','B','D','A'],0,'One ledger line below the treble stave is middle C.'],
+ ['The four spaces of the treble stave, from the bottom, spell:','',['EGBD','FACE','ACEG','GBDF'],1,'F-A-C-E.'],
+ ['The four spaces of the bass stave, from the bottom, are:','',['F A C E','G B D F','A C E G','E G B D'],2,'All Cows Eat Grass.'],
+ ['The treble clef is also called the G clef because:','',['It looks like a G','It curls around the G line (2nd line)','G is the lowest note','It is used for guitar'],1,'Its curl circles the 2nd line, which is G.'],
+ ['The bass clef is also called the F clef because:','',['Its two dots sit either side of the F line (4th line)','F is its lowest note','It looks like an F','It is used for flute'],0,'It begins on the 4th line, F, with a dot each side.'],
+ ['Name this note.',{clef:'treble',w:260,h:120,yb:72,notes:[{p:'A3',x:160}]},['A','B','C','G'],0,'Two ledger lines below the treble stave is A.'],
+ ['Name this note.',{clef:'treble',w:260,h:120,yb:96,notes:[{p:'A5',x:160}]},['G','A','B','C'],1,'One ledger line above the treble stave is A.'],
+ ['Name this note.',{clef:'bass',w:260,h:120,yb:96,notes:[{p:'E4',x:160}]},['C','D','E','F'],2,'Above the bass stave: 1 ledger line = C, 2 ledger lines = E.'],
+ ['A sharp (♯):','',['Raises a note by one tone','Raises a note by one semitone','Lowers a note by one semitone','Cancels a flat only'],1,'A sharp raises a note by a semitone.'],
+ ['A flat (♭):','',['Lowers a note by one semitone','Lowers a note by one tone','Raises a note by one semitone','Makes a note shorter'],0,'A flat lowers a note by a semitone.'],
+ ['A natural sign (♮):','',['Raises a note','Lowers a note','Cancels a sharp or flat','Repeats the bar'],2,'A natural cancels a previous sharp or flat.'],
+ ['In one bar: F♯, then later an F with no sign. The second F sounds as:','',['F','F♯','F♭','G'],1,'The accidental lasts until the end of the bar.'],
+ ['In the next bar, an F with no sign sounds as:','',['F♯','F (natural)','F♭','E'],1,'The bar line cancels the accidental.'],
+ ['A melody is moved down one octave. A G above middle C (G4) becomes:','',['G3','G5','C4','F3'],0,'One octave lower keeps the letter: G4 → G3.']
+]);
+courseMap(4,{"1": "week-01-rhythm.html", "2": "week-02-compound-time.html", "3": "week-03-irregular-metres.html", "4": "week-04-clefs.html", "5": "week-05-c-clefs-and-transposing.html", "6": "week-06-major-keys.html", "7": "week-07-minors-and-chromatic.html", "8": "week-08-circle-of-fifths.html", "9": "week-09-intervals.html", "10": "week-10-any-interval.html", "11": "week-11-tonic-triad.html", "12": "week-12-chords-and-inversions.html", "13": "week-13-cadences.html", "14": "week-14-terms-and-articulation.html", "15": "week-15-ornaments-and-instruments.html", "16": "week-16-music-in-context.html"});
 }
 </script>
 <script src="../../assets/test-config.js"></script>
 <script src="../../assets/worksheet.js"></script>
-<script>
-window.TEST = {
- "course": "abrsm-theory",
- "courseTitle": "ABRSM Music Theory · Grades 1–5",
- "week": 4,
- "title": "The stave, treble/bass clefs and ledger lines",
- "questions": [
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "treble",
-    "note": "E4"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 2,
-   "explain": "Treble lines from the bottom: E G B D F. This is the 1st line."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "treble",
-    "note": "A4"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 5,
-   "explain": "Treble spaces spell F A C E. This is the 2nd space."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "treble",
-    "note": "D5"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 1,
-   "explain": "4th line of the treble stave: E G B D F → D."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "treble",
-    "note": "C4"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 0,
-   "explain": "Middle C, on the ledger line just below the treble stave."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "treble",
-    "note": "G5"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 4,
-   "explain": "The space just above the top line (F) is G."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "bass",
-    "note": "G2"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 4,
-   "explain": "Bass lines from the bottom: G B D F A. This is the 1st line."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "bass",
-    "note": "C3"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 0,
-   "explain": "Bass spaces: A C E G. This is the 2nd space."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "bass",
-    "note": "A3"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 5,
-   "explain": "Top line of the bass stave is A."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "bass",
-    "note": "C4"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 0,
-   "explain": "Middle C, on the ledger line just above the bass stave."
-  },
-  {
-   "prompt": "Name this note.",
-   "visual": {
-    "type": "note",
-    "clef": "bass",
-    "note": "F2"
-   },
-   "options": [
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "A",
-    "B"
-   ],
-   "answer": 3,
-   "explain": "The space just below the bottom line (G) is F."
-  },
-  {
-   "prompt": "What do the four spaces of the treble stave spell, from the bottom up?",
-   "options": [
-    "F A C E",
-    "E G B D",
-    "A C E G",
-    "G B D F"
-   ],
-   "answer": 0,
-   "explain": "Treble spaces: F A C E."
-  },
-  {
-   "prompt": "Middle C on the treble stave and middle C on the bass stave are …",
-   "options": [
-    "the same key on the piano",
-    "an octave apart",
-    "two different notes called C",
-    "only used in Grade 2"
-   ],
-   "answer": 0,
-   "explain": "Both are C4, the same piano key, written on a ledger line."
-  }
- ]
-};
-</script>
-<script src="../../assets/test.js"></script>
+<script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory · Grades 1–5", "week": 4, "title": "Every line and space on the stave is one key on the piano"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
 </body>
 </html>
