@@ -40,7 +40,7 @@ The Courses page lets students pick a course; each course has its own page at `c
 | Course | Folder | Status |
 | --- | --- | --- |
 | ABRSM Music Theory Levels 1 to 5 | `courses/abrsm-theory/` | 16 weeks |
-| CM Level 1 & 2 | `courses/cm-level-1-2/` | placeholder |
+| CM Level 1 & 2 | `courses/cm-level-1-2/` | 16 weeks |
 | CM Level 3 & 4 | `courses/cm-level-3-4/` | 16 weeks |
 | CM Level 5 & 6 | `courses/cm-level-5-6/` | 16 weeks |
 | CM Level 7 & 8 | `courses/cm-level-7-8/` | 16 weeks |

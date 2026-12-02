@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<title>CM Prep–2 Week 10: Triads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&family=Inter:wght@400;600;700&family=Noto+Serif:ital,wght@0,600;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient, friendly teacher for young beginners; a theory workbook that makes sound
+   IDEA: a triad is notes 1, 3 and 5 played together or one at a time
+   COLOUR and TYPE: paper white, ink black, red for the thing to notice, blue for a second idea; Noto Serif + Inter, Noto Music clefs
+   LAYOUT: video, explorers, explanation cards, practice, quiz, course map */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--paper:light-dark(#f6f5f2,#1c1d1f);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#2a2a2a,#d8d6d0);--red:light-dark(#d23a26,#ff6a52);--hi:light-dark(#ffe1d9,#5a2a22);--blk:light-dark(#e4e2dc,#2c2d30);--wk:light-dark(#ffffff,#e8e6e1);--bk:light-dark(#1b1b1b,#0a0a0a);--blue:light-dark(#2f6fd6,#7aa7ff);--bhi:light-dark(#dfe9fb,#1f2d47);--grn:light-dark(#1e8a4c,#5fd08f);--faint:light-dark(#b9b7b1,#5b5a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 1em}
+a{color:var(--red)}
+.sub,.note-s{color:var(--mute)}.note-s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--red);margin:0 6px 8px 0;white-space:nowrap}
+.tag.b{background:transparent;border:1px solid var(--mute);color:var(--mute)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+button[hidden]{display:none}
+.m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif;font-weight:400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.keys button{min-width:52px;padding:0 10px}
+.staffbox{background:var(--bg);border-radius:14px;padding:6px 8px}
+.staffbox svg{width:100%;max-height:260px;display:block}
+.staffbox.tall svg{max-height:340px}
+.big{font-family:"Noto Serif",serif;font-size:clamp(28px,4.6vw,42px);color:var(--red);line-height:1}
+.big.bl{color:var(--blue)}
+.kb{position:relative;height:130px;margin-top:10px;user-select:none;touch-action:manipulation}
+.kb .w,.kb .k{position:absolute;top:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:700;padding-bottom:6px;transition:background .1s;cursor:pointer}
+.kb .w{height:130px;background:var(--wk);border:1.5px solid var(--line);color:#151515}
+.kb .k{height:80px;background:var(--bk);color:#fff;z-index:2;font-size:11px}
+.kb .in{background:#d9d7d1}.kb .k.in{background:#555}
+.kb .alt,.kb .red{background:var(--red)!important;color:#fff!important;border-color:var(--red)}
+.kb .blu{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)}
+.kb .play{outline:4px solid #f2b33d;outline-offset:-4px}
+.fb{min-height:1.6em;font-weight:600}.ok{color:var(--grn)}.no{color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--blk);vertical-align:top}.tbl th{font-size:13px;color:var(--mute)}
+.weeks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.weeks a,.weeks span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--blk);color:var(--ink);text-decoration:none;white-space:nowrap}
+.weeks .cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.weeks a{border-color:var(--red);color:var(--red)}
+ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
+.say{font-family:"Noto Serif",serif;font-size:22px;letter-spacing:.04em}
+.tip{border-left:4px solid var(--red);padding:6px 0 6px 14px;margin:12px 0}
+.qz{padding-left:1.6em;margin:16px 0 0}.qz>li{margin:0 0 22px;padding-left:4px}.qz .qt{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.qz .qimg{width:min(100%,380px);background:var(--bg);border-radius:10px;padding:2px 6px}.qz .qimg svg{width:100%;display:block}.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz button.right,.qz button.right[aria-pressed=true],#pOpts button.right{border-color:#1e8a4c;background:#e3f3ea;color:#145c33;opacity:1}.qz button.wrong,.qz button.wrong[aria-pressed=true],#pOpts button.wrong{border-color:var(--red);background:var(--hi);color:var(--red);opacity:1}.qz .ex{font-size:14px;margin-top:6px;font-weight:600}.qz li.miss .qt{color:var(--red)}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.resbox{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--red)}.resbox[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.kb .w,.kb .k{transition:none}}
+
+</style></head>
+<body>
+
+<section class="band"><div class="wrap">
+  <span class="tag">Week 10 of 16</span><span class="tag b">CM Levels Prep, 1 &amp; 2</span>
+  <h1>Triads: three-note chords</h1>
+  <p class="sub">A <b>triad</b> is a <b>three-note chord</b>. To build a <b>major triad</b>, play the <b>1st, 3rd and 5th</b> notes of a major scale or five-finger pattern. You can play it as a <b>block chord</b> (all together) or a <b>broken chord</b> (one note at a time).</p>
+
+  <div class="card">
+    <h2>Watch</h2>
+    <ul><li><a href="https://youtu.be/Tzq3W4jHWfs">Week 10: Triads: Construction & Types</a></li></ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Triad builder</h2>
+    <p>Start from a five-finger pattern. Keep fingers <b>1, 3 and 5</b>: that is the triad.</p>
+    <div class="lbl">Root</div>
+    <div class="row keys" id="tTon" role="group" aria-label="Root"></div>
+    <div class="lbl">Type</div>
+    <div class="row" id="tType" role="group" aria-label="Major or minor"></div>
+    <div class="lbl">Play it as</div>
+    <div class="row" id="tForm" role="group" aria-label="Block or broken"></div>
+    <div class="big" id="tName" style="margin-top:18px" aria-live="polite"></div>
+    <div class="staffbox" id="tStaff" style="margin-top:12px"></div>
+    <p id="tText" style="margin-top:12px"></p>
+    <div class="row"><button id="tPlay" class="pri">▶ Play it</button></div>
+    <div class="kb" id="kb" aria-label="Keyboard"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h2>The parts of a triad</h2>
+    <div class="staffbox" id="partsPic"></div>
+    <ul>
+      <li>The <b>root</b> is the bottom note. It gives the triad its name.</li>
+      <li>The <b>3rd</b> is a 3rd above the root.</li>
+      <li>The <b>5th</b> is a 5th above the root.</li>
+    </ul>
+    <p class="note-s">On the staff a triad looks like a little snowman: <b>line-line-line</b> or <b>space-space-space</b>.</p>
+  </div>
+  <div class="card">
+    <h2>Block or broken?</h2>
+    <div class="staffbox" id="bbPic"></div>
+    <p><b>Block chord:</b> all three notes at the same time, stacked on one stem.<br><b>Broken chord:</b> the notes one after another.</p>
+    <p class="note-s">A <b>minor triad</b> comes from the minor five-finger pattern: the middle note is a half step lower.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Practice: triads</h2>
+    <p class="note-s" style="margin-top:0">These don't count. Keep going until it feels easy.</p>
+    <p id="pQ" style="font-weight:600;margin:0 0 8px"></p>
+    <div class="staffbox" id="pStaff"></div>
+    <div class="row" id="pOpts" role="group" aria-label="Choose an answer" style="margin-top:12px"></div>
+    <p class="fb" id="pFb" aria-live="polite" style="margin-top:10px"></p>
+    <div class="row"><button id="pPlay">▶ Hear it</button><button id="pNext">Next one ▸</button><span class="note-s" id="pScore"></span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Week 10 Quiz · <span id="qcount">18</span> questions</h2>
+    <p class="note-s">Answer every question, then press <b>Submit</b> to see your score and the correct answers.</p>
+    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600">Your name <input type="text" id="qname" autocomplete="name" placeholder="First and last name"></label>
+    <ol class="qz" id="qz"></ol>
+    <div class="row"><button id="qsubmit" class="pri">Submit</button><button id="qreset">Start again</button></div>
+    <p class="fb no" id="qwarn" aria-live="polite"></p>
+    <div class="resbox" id="qres" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px">The 16-week CM theory course (Levels Prep, 1 &amp; 2)</h2>
+  <div class="weeks" id="weeks"></div>
+  <p class="note-s" style="margin-top:14px">Next week: building a triad on every note of the scale, and the primary triads I, IV and V.</p>
+</div></section>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap"><a href="week-09-five-finger-patterns.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">← Week 9</a><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">All weeks</a><a href="week-11-triads-of-the-scale.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;opacity:.85">Week 11 →</a></div>
+<footer style="max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 36px;font:13px/1.6 Inter,system-ui,sans-serif;opacity:.75">© 2026 Vicky's Piano Studio. All rights reserved. This lesson may not be copied, downloaded or republished without written permission. <a href="../../terms.html" style="color:inherit">Terms of use</a> · <a href="mailto:vickyspianostudio@gmail.com" style="color:inherit">vickyspianostudio@gmail.com</a></footer>
+<script>
+{{
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LET='CDEFGAB',BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const accStr=a=>a===1?'♯':a===-1?'♭':'';
+/* 'C4','F#4','Bb3' -> note object */
+function N(s){if(typeof s!=='string')return s;const l=s[0];let i=1,alt=0;while(s[i]==='#'||s[i]==='b'){alt+=s[i]==='#'?1:-1;i++}
+  const oct=+s.slice(i);return {l,alt,oct,abs:oct*7+LET.indexOf(l),m:12*(oct+1)+BASE[l]+alt,name:l+accStr(alt),s}}
+const nm=s=>N(s).name;
+const fromAbs=(abs,alt=0)=>LET[abs%7]+(alt>0?'#'.repeat(alt):'b'.repeat(-alt))+Math.floor(abs/7);
+/* spell a diatonic pattern from a tonic string like 'G4' */
+function spell(ton,steps){const t=N(ton);let abs=t.abs,m=t.m;const out=[ton];
+  steps.forEach(st=>{abs++;m+=st;const l=LET[abs%7],oct=Math.floor(abs/7),alt=m-(12*(oct+1)+BASE[l]);out.push(fromAbs(abs,alt))});return out}
+const PAT={maj:[2,2,1,2,2,2,1],nat:[2,1,2,2,1,2,2],har:[2,1,2,2,1,3,1]};
+/* key signatures: [type,count] */
+const KEYS={C:['#',0],G:['#',1],D:['#',2],A:['#',3],E:['#',4],B:['#',5],F:['b',1],Bb:['b',2],Eb:['b',3],Am:['#',0],Em:['#',1],Dm:['b',1]};
+const KPOS={t:{'#':[8,5,9,6,3,7,4],b:[4,7,3,6,2,5,1]},b:{'#':[6,3,7,4,1,5,2],b:[2,5,1,4,0,3,-1]}};
+const BOT={t:30,b:18};
+
+/* ---------- glyphs ---------- */
+function sharp(x,y,S,c){const h=1.3*S,t=.11*S,bw=.46*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${x-.2*S-t/2}" y="${y-h+.12*S}" width="${t}" height="${2*h-.12*S}"/><rect x="${x+.2*S-t/2}" y="${y-h}" width="${t}" height="${2*h-.12*S}"/>
+  <polygon points="${x-bw},${y-.32*S+bt/2+.13*S} ${x+bw},${y-.32*S+bt/2-.13*S} ${x+bw},${y-.32*S-bt/2-.13*S} ${x-bw},${y-.32*S-bt/2+.13*S}"/>
+  <polygon points="${x-bw},${y+.36*S+bt/2+.13*S} ${x+bw},${y+.36*S+bt/2-.13*S} ${x+bw},${y+.36*S-bt/2-.13*S} ${x-bw},${y+.36*S-bt/2+.13*S}"/></g>`}
+function flat(x,y,S,c){const a=x-.28*S;
+  return `<g stroke="${c}" fill="none" stroke-linecap="round"><line x1="${a}" x2="${a}" y1="${y-1.75*S}" y2="${y+.5*S}" stroke-width="${.12*S}"/>
+  <path d="M${a},${y+.5*S} C${a+.95*S},${y} ${a+.75*S},${y-.75*S} ${a},${y-.12*S}" stroke-width="${.2*S}"/></g>`}
+function natural(x,y,S,c){const t=.11*S,l=x-.22*S,r=x+.22*S,bt=.2*S;
+  return `<g fill="${c}"><rect x="${l-t/2}" y="${y-1.25*S}" width="${t}" height="${1.75*S}"/><rect x="${r-t/2}" y="${y-.5*S}" width="${t}" height="${1.75*S}"/>
+  <polygon points="${l},${y-.3*S+.1*S} ${r},${y-.3*S-.1*S} ${r},${y-.3*S-.1*S-bt} ${l},${y-.3*S+.1*S-bt}"/>
+  <polygon points="${l},${y+.42*S+.1*S} ${r},${y+.42*S-.1*S} ${r},${y+.42*S-.1*S-bt} ${l},${y+.42*S+.1*S-bt}"/></g>`}
+const ACC={'1':sharp,'-1':flat,'0':natural};
+const ln=(x1,x2,y1,y2,w,c='var(--line)')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs}" font-family="${o.ff||'Inter,sans-serif'}" font-weight="${o.fw||700}" ${o.it?'font-style="italic"':''} fill="${o.c||'var(--ink)'}">${t}</text>`;
+
+/* ---------- staff ----------
+ o.clef 't' | 'b' | 'g' (grand); o.items: {n:['C4'],d:'w|h|q|dh',c,lab,lc,st,acc:false,nat:true,w,ghost} | {bar:1} | {dbl:1} | {sp:w}
+ o.key 'G' etc, o.time '4/4' | 'C', o.extra(ctx) returns extra svg */
+function staff(o={}){
+  const S=o.S||10,clef=o.clef||'t',items=o.items||[],dx=o.dx||3.2,lab=items.some(i=>i.lab!=null)||o.lab;
+  const cl=clef==='g'?['t','b']:[clef];
+  const padT=o.padT??4.4*S,gap=o.gap??5*S,padB=o.padB??(3.4*S+(lab?2.6*S:0));
+  const tops=cl.map((c,i)=>padT+i*(4*S+gap)),lastBot=tops[tops.length-1]+4*S,H=lastBot+padB;
+  const Y=(c,p)=>tops[cl.indexOf(c)]+4*S-p*S/2;
+  const ks=o.key?KEYS[o.key]:null,kn=ks?ks[1]:0;
+  const xl=clef==='g'?1.8*S:.3*S;
+  let x=xl+4.4*S;const kx=x;x+=kn*1.05*S+(kn?.5*S:0);const tsx=x;if(o.time)x+=3*S;x+=.3*S;
+  const pos=[];
+  const hasAcc=it=>it.n&&(it.nat||(it.acc!==false&&it.n.some(q=>N(q).alt)));
+  items.forEach(it=>{if(it.bar||it.dbl){pos.push(x+.5*S);x+=1.3*S}else if(it.sp){pos.push(x);x+=it.sp*S}else{const w=(it.w||dx)*S,ex=hasAcc(it)&&!it.w?1.1*S:0;pos.push(x+ex+w/2);x+=w+ex}});
+  const W=o.W||x+.5*S;
+  let s='';
+  cl.forEach(c=>{const top=tops[cl.indexOf(c)];
+    for(let l=0;l<5;l++)s+=ln(xl,W-.2*S,top+l*S,top+l*S,S*.09);
+    if(o.noClef!==true)s+=c==='t'?`<text class="m" x="${xl+.45*S}" y="${Y('t',2)+1.2*S}" font-size="${3.7*S}" fill="${o.clefCol||'var(--ink)'}">𝄞</text>`
+      :`<text class="m" x="${xl+.45*S}" y="${Y('b',6)+2.45*S}" font-size="${3.7*S}" fill="${o.clefCol||'var(--ink)'}">𝄢</text>`;
+    if(ks)for(let i=0;i<kn;i++)s+=(ks[0]==='#'?sharp:flat)(kx+i*1.05*S+.5*S,Y(c,KPOS[c][ks[0]][i]),S*.95,(o.keyHl||[]).includes(i)?'var(--red)':(o.keyCol||'var(--ink)'));
+    if(o.time){const cx=tsx+1.3*S,tc=o.timeCol||'var(--ink)';
+      if(o.time==='C')s+=tx(cx,Y(c,4)+1.05*S,'C',{fs:3.1*S,ff:'Noto Serif,serif',fw:900,c:tc});
+      else{const [a,b]=o.time.split('/');s+=tx(cx,Y(c,4)-.05*S,a,{fs:2.75*S,ff:'Noto Serif,serif',fw:900,c:tc})+tx(cx,Y(c,0)-.05*S,b,{fs:2.75*S,ff:'Noto Serif,serif',fw:900,c:tc})}}
+  });
+  if(clef==='g'){const a=xl,t=tops[0],b=lastBot,m=(t+b)/2,h=b-t;
+    s+=ln(a,a,t,b,S*.14);
+    s+=`<path d="M${a-.35*S},${t} C${a-1.5*S},${t+.12*h} ${a-.2*S},${m-.12*h} ${a-1.3*S},${m} C${a-.2*S},${m+.12*h} ${a-1.5*S},${b-.12*h} ${a-.35*S},${b}" fill="none" stroke="var(--ink)" stroke-width="${.3*S}" stroke-linecap="round"/>`}
+  const yTop=tops[0],yBot=lastBot;
+  items.forEach((it,i)=>{const cx=pos[i];
+    if(it.bar){s+=ln(cx,cx,yTop,yBot,S*.12)}
+    else if(it.dbl){s+=ln(cx-.45*S,cx-.45*S,yTop,yBot,S*.12)+ln(cx+.1*S,cx+.1*S,yTop,yBot,S*.42)}
+    else if(it.n&&it.n.length){
+      const ns=it.n.map(N),st=it.st||(clef==='g'?(ns[0].abs>=28?'t':'b'):clef),ps=ns.map(n=>n.abs-BOT[st]),col=it.c||'var(--ink)',d=it.d||'w';
+      const lo=Math.min(...ps),hi=Math.max(...ps);
+      for(let lp=-2;lp>=lo;lp-=2)s+=ln(cx-1.15*S,cx+1.15*S,Y(st,lp),Y(st,lp),S*.1);
+      for(let lp=10;lp<=hi;lp+=2)s+=ln(cx-1.15*S,cx+1.15*S,Y(st,lp),Y(st,lp),S*.1);
+      ns.forEach((n,k)=>{const p=ps[k],cy=Y(st,p),nc=(it.cs&&it.cs[k])||col;
+        if(it.nat)s+=natural(cx-1.55*S,cy,S*.9,it.ac||'var(--red)');
+        else if(n.alt&&it.acc!==false)s+=ACC[n.alt](cx-1.55*S,cy,S*.9,it.ac||'var(--red)');
+        if(d==='w')s+=`<ellipse cx="${cx}" cy="${cy}" rx="${.78*S}" ry="${.52*S}" fill="${nc}"/><ellipse cx="${cx}" cy="${cy}" rx="${.38*S}" ry="${.25*S}" transform="rotate(-35 ${cx} ${cy})" fill="var(--bg)"/>`;
+        else if(d==='h'||d==='dh')s+=`<ellipse cx="${cx}" cy="${cy}" rx="${.66*S}" ry="${.46*S}" transform="rotate(-22 ${cx} ${cy})" fill="${nc}"/><ellipse cx="${cx}" cy="${cy}" rx="${.5*S}" ry="${.2*S}" transform="rotate(-22 ${cx} ${cy})" fill="var(--bg)"/>`;
+        else s+=`<ellipse cx="${cx}" cy="${cy}" rx="${.66*S}" ry="${.46*S}" transform="rotate(-22 ${cx} ${cy})" fill="${nc}"/>`;
+        if(d==='dh'||d==='dq'){const dy=p%2===0?cy-S/2:cy;s+=`<circle cx="${cx+1.15*S}" cy="${dy}" r="${.17*S}" fill="${nc}"/>`}
+      });
+      if(d!=='w'){const up=(lo+hi)/2<4;
+        s+=up?ln(cx+.6*S,cx+.6*S,Y(st,lo)-.1*S,Y(st,hi)-3.4*S,S*.11,col):ln(cx-.6*S,cx-.6*S,Y(st,hi)+.1*S,Y(st,lo)+3.4*S,S*.11,col)}
+      if(it.lab!=null)s+=tx(cx,lastBot+padB-1.5*S,it.lab,{fs:1.3*S,c:it.lc||col});
+    }
+  });
+  if(o.extra)s+=o.extra({S,Y,W,H,pos,tops,lastBot,padB,xl});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'music staff'}">${s}</svg>`}
+/* note list -> items quickly */
+const NI=(list,d='w',more={})=>list.map(n=>({n:Array.isArray(n)?n:[n],d,...more}));
+
+/* ---------- static keyboard picture (for quiz / practice) ---------- */
+const WH=[0,2,4,5,7,9,11],BLK={1:0,3:1,6:3,8:4,10:5};
+function kbSVG({lo=60,nW=8,marks={},labels={},S=10}={}){const ww=2.4*S,wh=9*S,bw=1.5*S,bh=5.6*S,W=nW*ww+2,H=wh+2;let s='',b='';
+  for(let i=0;i<nW;i++){const m=lo+12*Math.floor(i/7)+WH[i%7],x=1+i*ww,f=marks[m]||'var(--wk)';
+    s+=`<rect x="${x}" y="1" width="${ww}" height="${wh}" rx="${.3*S}" fill="${f}" stroke="var(--line)" stroke-width="${.12*S}"/>`;
+    if(labels[m])s+=tx(x+ww/2,wh-.8*S,labels[m],{fs:1.2*S,c:marks[m]?'#fff':'#151515'})}
+  for(let o=0;o<Math.ceil(nW/7);o++)for(const [pc,wi] of Object.entries(BLK)){const idx=o*7+wi+1;if(idx>=nW)continue;const m=lo+12*o+ +pc,x=1+idx*ww-bw/2,f=marks[m]||'#1b1b1b';
+    b+=`<rect x="${x}" y="1" width="${bw}" height="${bh}" rx="${.2*S}" fill="${f}"/>`;if(labels[m])b+=tx(x+bw/2,bh-.6*S,labels[m],{fs:.95*S,c:'#fff'})}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="keyboard">${s}${b}</svg>`}
+
+/* ---------- audio ---------- */
+let ac,timers=[];
+const actx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,f,dur,vol=.22){try{const a=actx(),g=a.createGain();g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.7,t+Math.max(.01,dur-.04));g.gain.exponentialRampToValueAtTime(.001,t+dur);[[1,1],[2,.35],[3,.12]].forEach(([h,v])=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=f*h;og.gain.value=v;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+const now=()=>{try{return actx().currentTime}catch(e){return 0}};
+function stopAll(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.play').forEach(e=>e.classList.remove('play'))}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+const toM=x=>typeof x==='number'?x:N(x).m;
+/* steps: list of note | [chord] | {n:[..],b:beats,v:vol,art:'stac'}; sp = seconds per beat */
+function playSeq(steps,sp=.4,onStep){stopAll();const t0=now()+.06;let t=0;
+  steps.forEach((st,i)=>{const o=(st&&st.n)?st:{n:Array.isArray(st)?st:[st]},b=o.b||1,dur=o.art==='stac'?Math.min(.14,sp*b*.4):sp*b*(o.art==='leg'?1.02:.95);
+    o.n.forEach(n=>n!=null&&tone(t0+t,hz(toM(n)),dur,(o.v??.22)/Math.sqrt(o.n.length)));
+    if(onStep){const tt=t;at((tt+.06)*1000,()=>onStep(o,i))}t+=sp*b});
+  if(onStep)at((t+.2)*1000,()=>onStep(null,-1));return t}
+
+/* ---------- live keyboard ---------- */
+function KB(el,{lo=48,nW=15,names=false,onKey}={}){let h='';
+  for(let i=0;i<nW;i++){const m=lo+12*Math.floor(i/7)+WH[i%7];const d=names?LET[i%7]:'';h+=`<div class="w" data-m="${m}" data-d="${d}" style="left:${i/nW*100}%;width:${100/nW}%">${d}</div>`}
+  for(let o=0;o<Math.ceil(nW/7);o++)for(const [pc,wi] of Object.entries(BLK)){const idx=o*7+wi+1;if(idx>=nW)continue;const m=lo+12*o+ +pc,left=idx/nW*100-100/nW*.31;h+=`<div class="k" data-m="${m}" style="left:${left}%;width:${100/nW*.62}%"></div>`}
+  el.innerHTML=h;
+  const api={clear(){el.querySelectorAll('[data-m]').forEach(e=>{e.classList.remove('in','alt','red','blu','play');e.textContent=e.dataset.d||''})},
+    mark(list){api.clear();list.forEach(x=>{const e=el.querySelector(`[data-m="${toM(x.m)}"]`);if(!e)return;e.classList.add(x.cls||'in');if(x.t!=null)e.textContent=x.t})},
+    flash(m){el.querySelectorAll('.play').forEach(e=>e.classList.remove('play'));if(m!=null)el.querySelector(`[data-m="${toM(m)}"]`)?.classList.add('play')}};
+  el.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-m]');if(!k)return;const m=+k.dataset.m;tone(now()+.02,hz(m),.5);api.flash(m);setTimeout(()=>k.classList.remove('play'),350);onKey&&onKey(m)});
+  return api}
+
+/* ---------- button group helper ---------- */
+function group(id,list,cur,on){const el=$(id);el.innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;stopAll();el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(b.dataset.v)}}
+
+/* ---------- practice ---------- */
+/* gen() -> {img, opts, ans, why, play?, after?, key?} ; mkQ helps build one */
+function mkQ(img,right,wrongs,why,more={}){const opts=shuffle([right,...shuffle(wrongs).slice(0,more.n?more.n-1:3)]);return {img,opts,ans:opts.indexOf(right),why,key:img+right,...more}}
+function practice(gen){let q,done,r=0,t=0;
+  function nx(){stopAll();let g,k=0;do g=gen();while(q&&g.key===q.key&&k++<12);q=g;done=false;
+    $('pStaff').innerHTML=q.img;$('pOpts').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');$('pFb').textContent='';$('pPlay').hidden=!q.play;$('pQ').innerHTML=q.ask||''}
+  $('pOpts').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;t++;const ok=+b.dataset.i===q.ans;if(ok)r++;
+    $('pOpts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    if(q.after)$('pStaff').innerHTML=q.after;
+    const fb=$('pFb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ Yes! ':`✗ It's ${q.opts[q.ans]}. `)+q.why;$('pScore').textContent=`${r} / ${t} correct`};
+  $('pPlay').onclick=()=>q.play&&q.play();$('pNext').onclick=nx;nx()}
+
+/* ---------- quiz ---------- */
+const qimg=svg=>`<div class="qimg">${svg}</div>`;
+function quiz(QZ){window.__QZ=QZ;QZ.forEach((q,i)=>{const idx=shuffle(q[2].map((_,j)=>j));QZ[i]=[q[0],q[1],idx.map(j=>q[2][j]),idx.indexOf(q[3]),q[4]]});
+  const qz=$('qz'),ans=Array(QZ.length).fill(-1);let submitted=false;$('qcount').textContent=QZ.length;
+  function draw(){qz.innerHTML=QZ.map((q,i)=>`<li data-q="${i}"><div class="qt"><span>${q[0]}</span>${q[1]}</div><div class="opts" role="group" aria-label="Question ${i+1}">${q[2].map((o,j)=>`<button data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div><div class="ex"></div></li>`).join('')}
+  qz.onclick=e=>{const b=e.target.closest('button');if(!b||submitted)return;const li=b.closest('li'),i=+li.dataset.q;ans[i]=+b.dataset.o;li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));li.classList.remove('miss');$('qwarn').textContent=''};
+  $('qsubmit').onclick=()=>{if(submitted)return;const left=ans.map((a,i)=>a<0?i:-1).filter(i=>i>=0),w=$('qwarn');
+    if(left.length){w.textContent=`Please answer every question first: ${left.length} left (No. ${left.map(i=>i+1).join(', ')}).`;left.forEach(i=>qz.children[i].classList.add('miss'));qz.children[left[0]].scrollIntoView({behavior:'smooth',block:'center'});return}
+    submitted=true;w.textContent='';let score=0;
+    QZ.forEach((q,i)=>{const li=qz.children[i],ok=ans[i]===q[3];if(ok)score++;const bs=li.querySelectorAll('button');bs[q[3]].classList.add('right');if(!ok)bs[ans[i]].classList.add('wrong');bs.forEach(x=>x.disabled=true);const ex=li.querySelector('.ex');ex.className='ex '+(ok?'ok':'no');ex.textContent=(ok?'✓ Correct. ':'✗ Answer: '+q[2][q[3]]+'. ')+q[4]});
+    const nmv=$('qname').value.trim(),pct=Math.round(score/QZ.length*100),r=$('qres');
+    r.innerHTML=`<div class="big">${score} / ${QZ.length}</div><p style="margin:8px 0 0">${nmv?`<b>${nmv.replace(/[<>&"']/g,'')}</b>, you`:'You'} scored ${pct}%. ${pct>=90?'Excellent work!':pct>=66?'Good job. Check the ones in red and try them again.':'Watch the video again, then press Start again.'}</p>`;r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('qreset').onclick=()=>{submitted=false;ans.fill(-1);draw();$('qres').hidden=true;$('qwarn').textContent=''};
+  draw()}
+
+/* ---------- course map ---------- */
+const WEEKS=['Staff & clefs','Note names','Sharps, flats & naturals','Steps & intervals','First key signatures','Major scales','More major keys','Minor scales',
+ 'Five-finger patterns','Triads','Triads of the scale','Chord function','Cadences','Rhythm & meter','Motif & repetition','Sequence & expression'];
+const LINKS={1:"week-01-staff-and-clefs.html",2:"week-02-note-names.html",3:"week-03-sharps-flats-and-naturals.html",4:"week-04-steps-and-intervals.html",5:"week-05-first-key-signatures.html",6:"week-06-major-scales.html",7:"week-07-more-major-keys.html",8:"week-08-minor-scales.html",9:"week-09-five-finger-patterns.html",10:"week-10-triads.html",11:"week-11-triads-of-the-scale.html",12:"week-12-chord-function.html",13:"week-13-cadences.html",14:"week-14-rhythm-and-meter.html",15:"week-15-motif-and-repetition.html",16:"week-16-sequence-and-expression.html"};
+function courseMap(cur){$('weeks').innerHTML=WEEKS.map((w,i)=>{const n=i+1,t=`${n}. ${w}`;return n===cur?`<span class="cur">${t}</span>`:LINKS[n]?`<a href="${LINKS[n]}">${t}</a>`:`<span>${t}</span>`}).join('')}
+
+/* ---------- scale on the staff with W / H under each step ---------- */
+function scaleStaff(notes,o={}){const S=o.S||10,steps=o.steps!==false,nums=o.nums!==false,hl=o.hl||[];
+  const items=notes.map((s,i)=>({n:[s],d:o.d||'w',acc:o.accIdx?o.accIdx.includes(i):o.acc!==false,c:hl.includes(i)?(o.hc||'var(--red)'):'var(--ink)',lab:nums?String(i+1):undefined,lc:hl.includes(i)?(o.hc||'var(--red)'):'var(--mute)'}));
+  return staff({clef:o.clef||'t',S,key:o.key,dx:o.dx||3.2,items,padB:(3.4+(nums?2.6:0)+(steps?2.2:0))*S,aria:notes.map(nm).join(' '),
+    extra:({pos,lastBot})=>steps?notes.slice(1).map((s,i)=>{const d=N(s).m-N(notes[i]).m,a=Math.abs(d),t=a===1?'H':a===2?'W':a===3?'W+H':'';
+      return tx((pos[i]+pos[i+1])/2,lastBot+3.6*S,t,{fs:1.25*S,c:a===2?'var(--ink)':'var(--red)'})}).join(''):''})}
+
+/* ================= Week 10 ================= */
+const TON={C:'C4',D:'D4',E:'E4',F:'F4',G:'G4',A:'A4'},FP={maj:[2,2,1,2],min:[2,1,2,2]};let r='C',ty='maj',fm='block';
+const kb=KB($('kb'),{lo:60,nW:15});
+group('tTon',Object.keys(TON).map(k=>[k,k]),r,v=>{r=v;draw()});
+group('tType',[['maj','Major'],['min','Minor']],ty,v=>{ty=v;draw()});
+group('tForm',[['block','Block chord'],['broken','Broken chord']],fm,v=>{fm=v;draw()});
+const tri=(k,t)=>{const p=spell(TON[k],FP[t]);return [p[0],p[2],p[4]]};
+const tname=(k,t)=>`${k} ${t==='maj'?'major':'minor'}`;
+function draw(){const p=spell(TON[r],FP[ty]),t=[p[0],p[2],p[4]],S=11;
+  const items=p.map((s,i)=>({n:[s],d:'q',c:i%2?'var(--faint)':'var(--red)',lab:String(i+1),lc:i%2?'var(--mute)':'var(--red)'}));
+  items.push({bar:1});
+  if(fm==='block')items.push({n:t,d:'w',c:'var(--red)',w:5,lab:'block'});else t.forEach((s,i)=>items.push({n:[s],d:'q',c:'var(--red)',lab:i===1?'broken':''}));
+  items.push({dbl:1});
+  $('tName').textContent=`${tname(r,ty)} triad: ${t.map(nm).join(' – ')}`;
+  $('tStaff').innerHTML=staff({clef:'t',S,items});
+  $('tText').innerHTML=`From the ${tname(r,ty)} five-finger pattern (${p.map(nm).join(' ')}), keep notes <b>1, 3 and 5</b>: <b>${t.map(nm).join(', ')}</b>.`;
+  kb.mark(t.map((s,i)=>({m:N(s).m,cls:ty==='min'&&i===1?'red':'blu',t:['R','3','5'][i]})))}
+$('tPlay').onclick=()=>{const t=tri(r,ty);playSeq(fm==='block'?[{n:t,b:3}]:[...t,{n:[null]},{n:t,b:2}],.42)};
+draw();
+$('partsPic').innerHTML=staff({clef:'t',S:12,dx:4,items:[{n:['G4','B4','D5'],d:'w',lab:'G B D'},{sp:2}],extra:({pos,Y,S})=>tx(pos[0]+2.6*S,Y('t',8)+.3*S,'5th',{fs:.85*S,a:'start',c:'var(--red)'})+tx(pos[0]+2.6*S,Y('t',6)+.3*S,'3rd',{fs:.85*S,a:'start',c:'var(--red)'})+tx(pos[0]+2.6*S,Y('t',4)+.3*S,'root',{fs:.85*S,a:'start',c:'var(--red)'})});
+$('bbPic').innerHTML=staff({clef:'t',S:9,items:[{n:['C4','E4','G4'],d:'h',w:5,lab:'block'},{bar:1},{n:['C4'],d:'q'},{n:['E4'],d:'q',lab:'broken'},{n:['G4'],d:'q'},{n:[],sp:3},{dbl:1}]});
+
+practice(()=>{const k=pick(Object.keys(TON)),t=Math.random()<.65?'maj':'min',n=tri(k,t),r2=Math.random();
+  if(r2<.6){const brk=Math.random()<.4,img=staff({clef:'t',S:12,items:brk?[{sp:3},...NI(n,'q'),{sp:3}]:[{sp:5},{n,d:'w'},{sp:5}]});
+    const wr=[tname(k,t==='maj'?'min':'maj'),...Object.keys(TON).filter(x=>x!==k).map(x=>tname(x,t))];
+    return mkQ(img,tname(k,t),wr,`The root is ${N(n[0]).l} and the 3rd is ${nm(n[1])}: ${tname(k,t)}.`,{ask:'Name this triad.',play:()=>playSeq(brk?n:[{n,b:2}],.42)})}
+  const brk=Math.random()<.5,img=staff({clef:'t',S:12,items:brk?[{sp:3},...NI(n,'q'),{sp:3}]:[{sp:5},{n,d:'w'},{sp:5}]});
+  return mkQ(img,brk?'Broken chord':'Block chord',[brk?'Block chord':'Broken chord'],brk?'The notes are played one after another.':'All three notes are stacked and played together.',{ask:'Block chord or broken chord?',n:2,play:()=>playSeq(brk?n:[{n,b:2}],.42)})});
+
+const tq=(n,brk)=>qimg(staff({clef:'t',S:8,items:brk?[{sp:2},...NI(n,'q'),{sp:2}]:[{sp:4},{n,d:'w'},{sp:4}]}));
+quiz([
+ ['A triad is a chord with how many notes?','',['2','3','4','5'],1,'Tri = three.'],
+ ['A major triad uses which notes of the major scale or five-finger pattern?','',['1, 2 and 3','1, 3 and 5','1, 4 and 5','2, 4 and 6'],1,'Root, 3rd and 5th.'],
+ ['The bottom note of a triad in root position is called the:','',['top','root','5th','tonic chord'],1,'The root gives the triad its name.'],
+ ['A block chord is played:','',['one note at a time','with all notes at the same time','very slowly','with the left hand only'],1,'All the notes together.'],
+ ['A broken chord is played:','',['all together','one note at a time','an octave higher','with a pedal'],1,'The notes one after another.'],
+ ['What are the notes of the C major triad?','',['C D E','C E G','C F A','C E♭ G'],1,'1, 3, 5 of C major: C E G.'],
+ ['What are the notes of the G major triad?','',['G B D','G B♭ D','G C E','G A B'],0,'G A B C D → G B D.'],
+ ['What are the notes of the F major triad?','',['F A C','F A♭ C','F B♭ D','F G A'],0,'F G A B♭ C → F A C.'],
+ ['What are the notes of the D major triad?','',['D F A','D F♯ A','D G B','D E F♯'],1,'D E F♯ G A → D F♯ A.'],
+ ['To change a major triad into a minor triad, you:','',['raise the root','lower the 3rd a half step','lower the 5th a half step','add a 4th note'],1,'Just like the five-finger pattern: lower the middle note.'],
+ ['What are the notes of the A minor triad?','',['A C E','A C♯ E','A B C','A D F'],0,'A major is A C♯ E; lower C♯ to C.'],
+ ['On the staff, a triad in root position is written:','',['line-space-line','on all lines or all spaces','on any three notes','only with leger lines'],1,'Line-line-line or space-space-space.'],
+ ['Name this triad.',tq(['C4','E4','G4']),['C major','A minor','F major','C minor'],0,'C E G.'],
+ ['Name this triad.',tq(['G4','B4','D5']),['G major','G minor','D major','B minor'],0,'G B D.'],
+ ['Name this triad.',tq(['D4','F#4','A4'],true),['D minor','D major','F♯ minor','A major'],1,'D F♯ A, played as a broken chord.'],
+ ['Name this triad.',tq(['D4','F4','A4']),['D major','D minor','F major','A minor'],1,'D F A: the 3rd is F, not F♯.'],
+ ['Is this a block chord or a broken chord?',tq(['F4','A4','C5'],true),['Block chord','Broken chord'],1,'The notes are written one after another.'],
+ ['Is this a block chord or a broken chord?',tq(['F4','A4','C5']),['Block chord','Broken chord'],0,'The notes are stacked and played together.']]);
+courseMap(10);
+}}
+</script>
+<script src="../../assets/test-config.js"></script>
+<script src="../../assets/worksheet.js"></script>
+<script>window.QUIZ_META={"course": "cm-level-1-2", "courseTitle": "CM Level 1 & 2", "week": 10, "title": "Triads"};</script>
+<script src="../../assets/quiz-bridge.js"></script>
+</body>
+</html>
