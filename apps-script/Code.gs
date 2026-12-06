@@ -35,6 +35,7 @@
  *   REPO_RAW        only if the website repository moves
  */
 
+var VERSION = '2026-12-06 roster';
 var REPO_RAW_DEFAULT = 'https://raw.githubusercontent.com/vickyspianostudio/vickyspianostudio.github.io/main/';
 var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
@@ -56,10 +57,11 @@ function setup() {
     Logger.log(c.title + ' (' + c.weeks.length + ' weeks): ' + ss.getUrl());
   });
   var roster = roster_(courses);
-  Logger.log('Student roster (private, only you can open it): ' + roster.getUrl());
   Logger.log('Spreadsheets are in the Drive folder "Quiz results": ' + folder_().getUrl());
   Logger.log('Worksheet emails go to: ' + recipients_(s).join(', ') + (yes_(s.EMAIL_WORKSHEETS) ? '' : '  (EMAIL_WORKSHEETS=no, so none are sent)'));
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
+  Logger.log('Quiz roster (private), only you can open it: ' + roster.getUrl());
+  Logger.log('Setup finished (script version ' + VERSION + ').');
 }
 
 /* Applies a changed config/settings.env (or course list) immediately. */
