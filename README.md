@@ -27,7 +27,7 @@ Students can also save their own worksheet as a PDF.
 
 **Student codes and the roster.** Students type a personal code instead of their name (`askForCode: true` in `assets/test-config.js`). The script checks it against the private **"Quiz roster (private)"** spreadsheet in the teacher's Google Drive (columns: Code, Student name, Courses (a dropdown of course names), Active, Notes). Only an active code enrolled in that course is accepted, and the name in the results comes from the roster. Codes are filled in automatically when a student name is typed (clearing a Code cell issues a new one; `generateCodes` does the same by hand); set Active to `no` or delete the row when a student leaves. Codes and names are never stored in this repository.
 
-**Settings: `config/settings.env`.** Who receives the emails (`RESULTS_EMAIL`), who can edit the spreadsheets (`SHARE_SHEETS_WITH`), whether to email at all (`EMAIL_WORKSHEETS`), and the time zone. The script reads this file from GitHub, so edits apply within about 10 minutes without redeploying. The spreadsheets themselves live in the Drive of the Google account that ran the script's setup. This repo is public: never put passwords or student data in that file.
+**Settings live in Google, not here.** Who receives the emails (`RESULTS_EMAIL`), who can open the results spreadsheets (`SHARE_SHEETS_WITH`, the complete list, applied when the teacher runs `reloadSettings`), whether to email at all (`EMAIL_WORKSHEETS`) and the time zone are set in the **Settings** tab of the teacher's private "Quiz roster (private)" spreadsheet. Nothing in this repository can change where student results go, so a GitHub break-in cannot redirect them.
 
 - One-time setup: follow `apps-script/setup-guide-zh.pdf` (Chinese, about 10 minutes). The script itself is `apps-script/Code.gs`.
 - After deploying, paste the Web app URL into `assets/test-config.js`.
@@ -73,7 +73,6 @@ The Courses page lets students pick a course; each course has its own page at `c
 | `assets/test-config.js` | Where quiz results are sent (paste your Web app URL here) |
 | `assets/quiz-bridge.js`, `assets/worksheet.js` | Sends quiz results, and the worksheet layout |
 | `apps-script/` | Google Apps Script code and the setup guide |
-| `config/settings.env` | Where quiz results go (email, spreadsheet sharing) |
 | `.nojekyll` | Tells GitHub to serve the files as they are |
 
 ---

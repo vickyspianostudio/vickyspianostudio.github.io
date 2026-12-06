@@ -7,13 +7,15 @@
  *      (one spreadsheet per course, one tab per week; all attempts are kept)
  *   2. emails the marked worksheet (in the email body, plus PDF and HTML attachments)
  *
- * Settings live in the website repository on GitHub: config/settings.env
+ * Settings live in the "Settings" tab of your private "Quiz roster" spreadsheet
+ * (never on GitHub, so a GitHub break-in cannot redirect student results):
  *   RESULTS_EMAIL      who receives the worksheet emails
- *   SHARE_SHEETS_WITH  who gets edit access to the spreadsheets
+ *   SHARE_SHEETS_WITH  who can open the results spreadsheets (the full list: anyone
+ *                      else is removed when you run setup or reloadSettings)
  *   EMAIL_WORKSHEETS   yes / no
  *   TIMEZONE           e.g. America/Los_Angeles
- * Edit that file on GitHub; the script picks up changes within ~10 minutes
- * (run "reloadSettings" to apply them at once).
+ * Email changes apply within a minute. Sharing changes apply when you run
+ * "reloadSettings" (or setup); the log lists who was added or removed.
  *
  * The course list (and each week's title) is read from assets/courses.js on
  * GitHub, so new courses and weeks get their own spreadsheet and tab automatically.
@@ -36,7 +38,7 @@
  *   REPO_RAW        only if the website repository moves
  */
 
-var VERSION = '2026-12-06 roster + course dropdown + auto codes';
+var VERSION = '2026-12-06 settings tab';
 var REPO_RAW_DEFAULT = 'https://raw.githubusercontent.com/vickyspianostudio/vickyspianostudio.github.io/main/';
 var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
@@ -45,40 +47,46 @@ var PROPS = PropertiesService.getScriptProperties();
 var ROSTER_HEADER = ['Code', 'Student name', 'Courses', 'Active', 'Notes'];
 var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';     // no I, L, O, 0, 1: easy to read aloud
 var ALL_COURSES = 'All courses';
-var REJECT_ALERT = 50;                                   // email a warning after this many wrong codes in a day
+var REJECT_ALERT = 50;
+var SETTINGS_ROWS = [
+  ['RESULTS_EMAIL', 'Who receives each marked worksheet by email. Several addresses: separate with commas.'],
+  ['SHARE_SHEETS_WITH', 'Who can open and edit the six results spreadsheets (you always can). This is the full list: anyone else is removed when you run reloadSettings.'],
+  ['EMAIL_WORKSHEETS', 'yes = email each worksheet; no = spreadsheet rows only.'],
+  ['TIMEZONE', 'Time zone for the Submitted column, e.g. America/Los_Angeles.']
+];                                   // email a warning after this many wrong codes in a day
 
 /* ===================== functions to run from the editor ===================== */
 
 /* Run once (and again after adding a course, if you want its tabs ready before anyone submits). */
 function setup() {
-  var s = settings_(true), courses = courses_(true), ids = Object.keys(courses);
+  var courses = courses_(true), ids = Object.keys(courses);
   if (!ids.length) throw new Error('Could not read the course list from GitHub (assets/courses.js).');
+  var roster = roster_(courses), s = settings_(true);
   ids.forEach(function (id) {
     var c = courses[id], ss = spreadsheetFor_(id, c, s);
     c.weeks.forEach(function (title, i) { tabFor_(ss, i + 1, title); });
     Logger.log(c.title + ' (' + c.weeks.length + ' weeks): ' + ss.getUrl());
   });
-  var roster = roster_(courses);
+  syncSharing_(s);
   rosterTrigger_(roster);
   fillCodes_(roster.getSheetByName('Roster'));
   Logger.log('Automatic student codes: on. Type a student name in the roster and a code appears.');
   Logger.log('Spreadsheets are in the Drive folder "Quiz results": ' + folder_().getUrl());
   Logger.log('Worksheet emails go to: ' + recipients_(s).join(', ') + (yes_(s.EMAIL_WORKSHEETS) ? '' : '  (EMAIL_WORKSHEETS=no, so none are sent)'));
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
-  Logger.log('Quiz roster (private), only you can open it: ' + roster.getUrl());
+  Logger.log('Quiz roster (private), with the Settings tab: ' + roster.getUrl());
   Logger.log('Setup finished (script version ' + VERSION + ').');
 }
 
-/* Applies a changed config/settings.env (or course list) immediately. */
+/* Applies the Settings tab (including who can open the spreadsheets) and a changed course list now. */
 function reloadSettings() {
-  var s = settings_(true), courses = courses_(true);
-  Object.keys(courses).forEach(function (id) {
-    var ssId = PROPS.getProperty('SS_' + id);
-    if (ssId) share_(SpreadsheetApp.openById(ssId), id, s);
-  });
+  var courses = courses_(true);
   roster_(courses);
   CacheService.getScriptCache().remove('roster');
-  Logger.log('Settings now: ' + JSON.stringify(s));
+  var s = settings_(true);
+  Logger.log('Worksheet emails go to: ' + recipients_(s).join(', ') + (yes_(s.EMAIL_WORKSHEETS) ? '' : '  (EMAIL_WORKSHEETS=no, so none are sent)'));
+  Logger.log('Time zone: ' + s.TIMEZONE);
+  syncSharing_(s);
   Logger.log('Courses: ' + Object.keys(courses).join(', '));
 }
 
@@ -226,14 +234,12 @@ function spreadsheetFor_(id, course, s) {
   if (!ss) {
     ss = SpreadsheetApp.create('Quiz results · ' + course.title);
     PROPS.setProperty('SS_' + id, ss.getId());
-    PROPS.deleteProperty('SHARED_' + id);
     try { DriveApp.getFileById(ss.getId()).moveTo(folder_()); } catch (e) { console.warn(e); }
     var first = ss.getSheets()[0];
     tabFor_(ss, 1, course.weeks[0]);
     if (ss.getSheets().length > 1) ss.deleteSheet(first);
   }
   if (s.TIMEZONE && ss.getSpreadsheetTimeZone() !== s.TIMEZONE) ss.setSpreadsheetTimeZone(s.TIMEZONE);
-  share_(ss, id, s);
   return ss;
 }
 
@@ -261,14 +267,46 @@ function tabFor_(ss, week, title) {
   return sh;
 }
 
-function share_(ss, id, s) {
-  var want = emails_(s.SHARE_SHEETS_WITH), done = (PROPS.getProperty('SHARED_' + id) || '').split(',').filter(String);
-  var me = (Session.getEffectiveUser().getEmail() || '').toLowerCase();
-  want.forEach(function (e) {
-    if (e === me || done.indexOf(e) >= 0) return;
-    try { ss.addEditor(e); done.push(e); } catch (err) { console.warn('Could not share with ' + e + ': ' + err); }
+/* Makes access to every results spreadsheet match SHARE_SHEETS_WITH exactly (only when you run
+   setup or reloadSettings, never during a student's submission). Your own account is never removed. */
+function syncSharing_(s) {
+  var want = emails_(s.SHARE_SHEETS_WITH), me = (Session.getEffectiveUser().getEmail() || '').toLowerCase();
+  var added = {}, removed = {}, problems = [];
+  Object.keys(PROPS.getProperties()).filter(function (k) { return k.indexOf('SS_') === 0; }).forEach(function (k) {
+    var ss; try { ss = SpreadsheetApp.openById(PROPS.getProperty(k)); } catch (e) { return; }
+    var owner = (ss.getOwner() && ss.getOwner().getEmail() || '').toLowerCase();
+    var has = {};
+    ss.getEditors().forEach(function (u) { has[(u.getEmail() || '').toLowerCase()] = 'editor'; });
+    ss.getViewers().forEach(function (u) { var e = (u.getEmail() || '').toLowerCase(); if (!has[e]) has[e] = 'viewer'; });
+    Object.keys(has).forEach(function (e) {
+      if (!e || e === me || e === owner || want.indexOf(e) >= 0) return;
+      try { if (has[e] === 'editor') ss.removeEditor(e); else ss.removeViewer(e); removed[e] = 1; }
+      catch (err) { problems.push('could not remove ' + e + ' from ' + ss.getName() + ': ' + err); }
+    });
+    want.forEach(function (e) {
+      if (e === me || e === owner || has[e] === 'editor') return;
+      try { ss.addEditor(e); added[e] = 1; } catch (err) { problems.push('could not share ' + ss.getName() + ' with ' + e + ': ' + err); }
+    });
+    try {
+      var f = DriveApp.getFileById(ss.getId());
+      if (f.getSharingAccess() !== DriveApp.Access.PRIVATE) {
+        f.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
+        problems.push('turned off "anyone with the link" access on ' + ss.getName());
+      }
+    } catch (err) { problems.push('could not check link sharing on ' + ss.getName() + ': ' + err); }
   });
-  PROPS.setProperty('SHARED_' + id, done.join(','));
+  Logger.log('Results spreadsheets can be opened by: you' + (want.filter(function (e) { return e !== me; }).length ? ', ' + want.filter(function (e) { return e !== me; }).join(', ') : ' only'));
+  if (Object.keys(added).length) Logger.log('Access added: ' + Object.keys(added).join(', '));
+  if (Object.keys(removed).length) Logger.log('Access removed: ' + Object.keys(removed).join(', '));
+  problems.forEach(function (p) { Logger.log('Note: ' + p); });
+  var rid = PROPS.getProperty('ROSTER_ID');
+  if (rid) {
+    try {
+      var r = SpreadsheetApp.openById(rid), others = r.getEditors().concat(r.getViewers())
+        .map(function (u) { return (u.getEmail() || '').toLowerCase(); }).filter(function (e) { return e && e !== me; });
+      if (others.length) Logger.log('Warning: your private roster (student codes and settings) is also shared with ' + others.join(', ') + '. Remove them in its Share menu unless that is intended.');
+    } catch (e) {}
+  }
 }
 
 function folder_() {
@@ -298,6 +336,20 @@ function roster_(courses) {
     sh.getRange('D2:D').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['yes', 'no'], true).setAllowInvalid(false).build());
     sh.getRange('A1').setNote('Filled in automatically when you type a student name. To give a student a new code, clear this cell.');
     sh.getRange('D1').setNote('yes = can submit. no = paused / left the course.');
+  }
+
+  /* "Settings" tab: created once, prefilled from the values the script used before; never overwritten */
+  if (!ss.getSheetByName('Settings')) {
+    var old = JSON.parse(PROPS.getProperty('LAST_SETTINGS') || '{}'), me = Session.getEffectiveUser().getEmail();
+    var defaults = { RESULTS_EMAIL: old.RESULTS_EMAIL || me, SHARE_SHEETS_WITH: old.SHARE_SHEETS_WITH || '',
+                     EMAIL_WORKSHEETS: old.EMAIL_WORKSHEETS || 'yes', TIMEZONE: old.TIMEZONE || Session.getScriptTimeZone() };
+    var st = ss.insertSheet('Settings');
+    st.getRange(1, 1, 1, 3).setValues([['Setting', 'Value', 'What it does']]).setFontWeight('bold').setBackground('#f1efea');
+    st.getRange(2, 1, SETTINGS_ROWS.length, 3).setValues(SETTINGS_ROWS.map(function (r) { return [r[0], defaults[r[0]], r[1]]; }));
+    st.setFrozenRows(1); st.setColumnWidth(1, 170); st.setColumnWidth(2, 320); st.setColumnWidth(3, 520);
+    st.getRange(2, 1, SETTINGS_ROWS.length, 1).setFontWeight('bold');
+    var ew = 2 + SETTINGS_ROWS.map(function (r) { return r[0]; }).indexOf('EMAIL_WORKSHEETS');
+    st.getRange(ew, 2).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['yes', 'no'], true).setAllowInvalid(false).build());
   }
 
   /* "Courses" tab: the list the Courses dropdown offers (refreshed on every setup / reloadSettings) */
@@ -382,7 +434,7 @@ function rejected_() {
   } catch (e) { console.warn(e); }
 }
 
-/* ===================== settings and course list from GitHub ===================== */
+/* ===================== course list from GitHub (not secret: it only lists the courses) ===================== */
 
 function fetchText_(path, cacheKey, fresh) {
   var cache = CacheService.getScriptCache();
@@ -399,23 +451,29 @@ function fetchText_(path, cacheKey, fresh) {
   }
 }
 
+/* Reads the Settings tab of the private roster (cached for a minute). */
 function settings_(fresh) {
-  var text = fetchText_('config/settings.env', 'settings', fresh), s;
-  if (text != null) { s = parseEnv_(text); PROPS.setProperty('LAST_SETTINGS', JSON.stringify(s)); }
-  else s = JSON.parse(PROPS.getProperty('LAST_SETTINGS') || '{}');      // GitHub unreachable: use last good copy
+  var cache = CacheService.getScriptCache(), s = null, hit = !fresh && cache.get('settings');
+  if (hit) s = JSON.parse(hit);
+  else {
+    try {
+      var st = SpreadsheetApp.openById(PROPS.getProperty('ROSTER_ID')).getSheetByName('Settings');
+      s = {};
+      st.getDataRange().getValues().slice(1).forEach(function (r) {
+        var k = String(r[0] || '').trim().toUpperCase();
+        if (/^[A-Z_]+$/.test(k)) s[k] = String(r[1] == null ? '' : r[1]).trim();
+      });
+      PROPS.setProperty('LAST_SETTINGS', JSON.stringify(s));
+    } catch (e) {
+      s = JSON.parse(PROPS.getProperty('LAST_SETTINGS') || '{}');      // roster not created yet / unreadable
+    }
+    cache.put('settings', JSON.stringify(s), 60);
+  }
   if (!emails_(s.RESULTS_EMAIL).length) s.RESULTS_EMAIL = Session.getEffectiveUser().getEmail();
-  if (!s.EMAIL_WORKSHEETS) s.EMAIL_WORKSHEETS = 'yes';
+  if (!/^(yes|no)$/i.test(s.EMAIL_WORKSHEETS || '')) s.EMAIL_WORKSHEETS = 'yes';
+  try { Utilities.formatDate(new Date(), s.TIMEZONE || 'x', 'yyyy'); if (!s.TIMEZONE) throw 0; }
+  catch (e) { s.TIMEZONE = Session.getScriptTimeZone(); }
   return s;
-}
-
-function parseEnv_(text) {
-  var out = {};
-  String(text).split(/\r?\n/).forEach(function (line) {
-    var m = /^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
-    if (!m || /^\s*#/.test(line)) return;
-    out[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
-  });
-  return out;
 }
 
 function courses_(fresh) {
