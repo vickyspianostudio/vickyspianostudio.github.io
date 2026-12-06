@@ -22,7 +22,8 @@
  * lists who may submit. One row per student:
  *   Code | Student name | Courses | Active   (Courses: dropdown of course names, or All courses)
  * Only an active code enrolled in that course is accepted, and the name in the
- * results comes from the roster. Run "generateCodes" to fill in codes for new rows.
+ * results comes from the roster. A code appears automatically when you type a
+ * student's name (clear a Code cell to get a new code); "generateCodes" does the same by hand.
  * Removing a student: set Active to "no" or delete the row (takes effect within a minute).
  *
  * One-time setup (see the setup guide):
@@ -35,7 +36,7 @@
  *   REPO_RAW        only if the website repository moves
  */
 
-var VERSION = '2026-12-06 roster + course dropdown';
+var VERSION = '2026-12-06 roster + course dropdown + auto codes';
 var REPO_RAW_DEFAULT = 'https://raw.githubusercontent.com/vickyspianostudio/vickyspianostudio.github.io/main/';
 var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
@@ -58,6 +59,9 @@ function setup() {
     Logger.log(c.title + ' (' + c.weeks.length + ' weeks): ' + ss.getUrl());
   });
   var roster = roster_(courses);
+  rosterTrigger_(roster);
+  fillCodes_(roster.getSheetByName('Roster'));
+  Logger.log('Automatic student codes: on. Type a student name in the roster and a code appears.');
   Logger.log('Spreadsheets are in the Drive folder "Quiz results": ' + folder_().getUrl());
   Logger.log('Worksheet emails go to: ' + recipients_(s).join(', ') + (yes_(s.EMAIL_WORKSHEETS) ? '' : '  (EMAIL_WORKSHEETS=no, so none are sent)'));
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
@@ -88,21 +92,47 @@ function sendTestEmail() {
 
 /* Fills in a random code (and Active = yes) for every roster row that has a name but no code. */
 function generateCodes() {
-  var sh = roster_(courses_(false)).getSheetByName('Roster'), values = sh.getDataRange().getValues();
-  var col = rosterCols_(values[0]), used = {}, made = 0;
-  values.slice(1).forEach(function (r) { var c = normCode_(r[col.code]); if (c) used[c] = 1; });
-  for (var i = 1; i < values.length; i++) {
-    var name = String(values[i][col.name] || '').trim();
-    if (!name || String(values[i][col.code] || '').trim()) continue;
-    var code;
-    do { code = randomCode_(); } while (used[normCode_(code)]);
-    used[normCode_(code)] = 1;
-    sh.getRange(i + 1, col.code + 1).setValue(code);
-    if (!String(values[i][col.active] || '').trim()) sh.getRange(i + 1, col.active + 1).setValue('yes');
-    made++;
-  }
-  CacheService.getScriptCache().remove('roster');
+  var made = fillCodes_(roster_(courses_(false)).getSheetByName('Roster'));
   Logger.log(made ? made + ' new code(s) added. Give each student their code.' : 'Every student with a name already has a code.');
+}
+
+/* Runs by itself whenever the roster is edited (installed by setup): new names get codes at once. */
+function onRosterEdit(e) {
+  if (!e || !e.range) return;
+  var sh = e.range.getSheet();
+  if (sh.getName() !== 'Roster' || e.range.getRow() + e.range.getNumRows() - 1 < 2) return;
+  fillCodes_(sh);
+}
+
+function fillCodes_(sh) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var values = sh.getDataRange().getValues(), col = rosterCols_(values[0]), used = {}, made = 0;
+    values.slice(1).forEach(function (r) { var c = normCode_(r[col.code]); if (c) used[c] = 1; });
+    for (var i = 1; i < values.length; i++) {
+      var name = String(values[i][col.name] || '').trim();
+      if (!name || String(values[i][col.code] || '').trim()) continue;
+      var code;
+      do { code = randomCode_(); } while (used[normCode_(code)]);
+      used[normCode_(code)] = 1;
+      sh.getRange(i + 1, col.code + 1).setValue(code);
+      if (!String(values[i][col.active] || '').trim()) sh.getRange(i + 1, col.active + 1).setValue('yes');
+      made++;
+    }
+    if (made) CacheService.getScriptCache().remove('roster');
+    return made;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* Makes sure exactly one "on edit" trigger watches the roster. */
+function rosterTrigger_(ss) {
+  var mine = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'onRosterEdit'; });
+  var ok = mine.filter(function (t) { return t.getTriggerSourceId() === ss.getId(); });
+  mine.forEach(function (t) { if (ok.indexOf(t) < 0 || t !== ok[0]) ScriptApp.deleteTrigger(t); });   // old or duplicate ones
+  if (!ok.length) ScriptApp.newTrigger('onRosterEdit').forSpreadsheet(ss).onEdit().create();
 }
 
 /* ===================== web app ===================== */
@@ -266,7 +296,7 @@ function roster_(courses) {
     sh.setColumnWidth(1, 110); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 320); sh.setColumnWidth(4, 70); sh.setColumnWidth(5, 240);
     sh.getRange('A2:A').setNumberFormat('@');
     sh.getRange('D2:D').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['yes', 'no'], true).setAllowInvalid(false).build());
-    sh.getRange('A1').setNote('Leave empty for new students, then run "generateCodes" in Apps Script.');
+    sh.getRange('A1').setNote('Filled in automatically when you type a student name. To give a student a new code, clear this cell.');
     sh.getRange('D1').setNote('yes = can submit. no = paused / left the course.');
   }
 
@@ -282,6 +312,7 @@ function roster_(courses) {
 
   /* Courses column dropdown: added once, then left alone so your "Allow multiple selections" setting stays */
   var roster = ss.getSheetByName('Roster'), col = roster.getRange('C2:C');
+  roster.getRange('A1').setNote('Filled in automatically a moment after you type a student name. To give a student a new code, clear their Code cell.');
   roster.getRange('C1').setNote('Pick the courses this student may submit quizzes for (or All courses). ' +
     'Several courses: in Data > Data validation, set this rule to Display style "Chip" and tick "Allow multiple selections".');
   if (!roster.getRange('C2').getDataValidation()) {
