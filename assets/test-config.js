@@ -6,5 +6,5 @@
 window.TEST_CONFIG = {
   endpoint: "",
   studio: "Vicky's Piano Studio",
-  askForCode: false   // true = students must also type a student code you give them
+  askForCode: true    // true = students type the code from the teacher's roster (the name comes from the roster)
 };

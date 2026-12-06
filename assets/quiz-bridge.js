@@ -1,6 +1,7 @@
 /* Connects each week's quiz to the teacher's email.
    Works with the quiz already on every lesson page (#qz, #qname, #qsubmit, #qres).
-   When a student submits: their name is required, the marked worksheet is sent
+   When a student submits: their name (or, with askForCode, their student code)
+   is required, the marked worksheet is sent
    to the Google Apps Script in test-config.js, and they get "Save as PDF" and
    "Download worksheet" buttons.
    Needs, loaded before it: test-config.js, worksheet.js, window.QUIZ_META,
@@ -30,20 +31,36 @@ if (list && sub && res && nameIn) {
     return ` (shown: ${GLYPH[f] || plain(f)})`;
   };
   const done = () => !res.hidden && !!list.querySelector("button[disabled]");
-  let attempt = 0, sentFor = -1, payload = null, sheet = "";
+  let attempt = 0, sentFor = -1, payload = null, sheet = "", stashed = null;
+
+  /* student-code mode: the name box becomes a code box; the teacher's roster supplies the name */
+  const USE_CODE = !!CFG.askForCode;
+  if (USE_CODE) {
+    const lab = nameIn.closest("label");
+    const txt = lab && [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (txt) txt.textContent = "Your student code ";
+    Object.assign(nameIn, { placeholder: "e.g. K7P-4QX", autocomplete: "off", spellcheck: false, maxLength: 12 });
+    nameIn.setAttribute("autocapitalize", "characters");
+    nameIn.setAttribute("aria-label", "Your student code");
+  }
 
   /* name is required before the page's own Submit runs */
   document.addEventListener("click", e => {
     if (!e.target.closest || !e.target.closest("#qsubmit") || done()) return;
     if (!nameIn.value.trim()) {
       e.stopImmediatePropagation(); e.preventDefault();
-      if (warn) warn.textContent = "Please type your name first, so your teacher knows whose worksheet it is.";
+      if (warn) warn.textContent = USE_CODE ? "Please type your student code first. Your teacher gave it to you."
+                                            : "Please type your name first, so your teacher knows whose worksheet it is.";
       nameIn.focus(); nameIn.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
     }
+    /* keep the code out of the page's own greeting ("K7P-4QX, you scored…"); put it back right after */
+    if (USE_CODE) { stashed = nameIn.value; nameIn.value = ""; }
   }, true);
 
   /* runs after the page's own Submit has marked the quiz */
   sub.addEventListener("click", () => {
+    if (stashed !== null) { nameIn.value = stashed; stashed = null; }
     if (!done() || sentFor === attempt) return;
     sentFor = attempt;
     const QZ = window.__QZ || [];
@@ -56,7 +73,8 @@ if (list && sub && res && nameIn) {
       return { n: i + 1, question: plain(q[0]) + figText(q[1]), given: gi >= 0 ? plain(q[2][gi]) : "", correct: plain(q[2][q[3]]), ok };
     });
     payload = { v: 1, studio: CFG.studio || "", course: M.course, courseTitle: M.courseTitle, week: M.week, title: M.title,
-      student: nameIn.value.trim().slice(0, 60), code: "", score, total: QZ.length,
+      student: USE_CODE ? "" : nameIn.value.trim().slice(0, 60), code: USE_CODE ? nameIn.value.trim().slice(0, 30) : "",
+      score, total: QZ.length,
       when: new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
       answers, page: location.href, website: "" };
     sheet = worksheetHTML(payload);
@@ -72,14 +90,21 @@ if (list && sub && res && nameIn) {
   async function send() {
     const retry = res.querySelector('[data-qb="retry"]');
     if (!CFG.endpoint) { say("Your teacher has not switched on emailed results yet. You can still save your worksheet below."); return; }
+    if (USE_CODE) payload.code = nameIn.value.trim().slice(0, 30);   // a corrected code is used on retry
     say("Sending your worksheet to your teacher…"); if (retry) retry.hidden = true;
+    const WHY = {
+      code: "That student code was not recognised. Check it, correct it in the box above, then press Try sending again.",
+      inactive: "This student code is no longer active. Please ask your teacher.",
+      course: "Your student code is not enrolled in this course. Please ask your teacher."
+    };
     try {
       const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       const j = await r.json();
-      if (!j.ok) throw new Error(j.error || "error");
-      say("Sent to your teacher ✓", "ok");
+      if (!j.ok) { const e = new Error(j.error || "error"); e.known = WHY[j.error]; throw e; }
+      if (j.student) { payload.student = j.student; sheet = worksheetHTML(payload); }
+      say(j.student ? `Sent as ${j.student} ✓` : "Sent to your teacher ✓", "ok");
     } catch (err) {
-      say("Could not send. Check your internet connection and press Try sending again.", "no");
+      say(err.known || "Could not send. Check your internet connection and press Try sending again.", "no");
       if (retry) retry.hidden = false;
     }
   }
@@ -87,7 +112,8 @@ if (list && sub && res && nameIn) {
   res.addEventListener("click", e => {
     const act = e.target.closest && e.target.closest("[data-qb]")?.dataset.qb; if (!act || !payload) return;
     if (act === "retry") return send();
-    const name = `${payload.student.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "student"}-week-${payload.week}-quiz`;
+    const who = payload.student || payload.code;
+    const name = `${who.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "student"}-week-${payload.week}-quiz`;
     if (act === "html") {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([sheet], { type: "text/html" })); a.download = name + ".html";

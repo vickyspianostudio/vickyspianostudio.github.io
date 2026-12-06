@@ -18,6 +18,13 @@
  * The course list (and each week's title) is read from assets/courses.js on
  * GitHub, so new courses and weeks get their own spreadsheet and tab automatically.
  *
+ * Students: the private "Quiz roster" spreadsheet (created by setup, in your Drive)
+ * lists who may submit. One row per student:
+ *   Code | Student name | Courses | Active
+ * Only an active code enrolled in that course is accepted, and the name in the
+ * results comes from the roster. Run "generateCodes" to fill in codes for new rows.
+ * Removing a student: set Active to "no" or delete the row (takes effect within a minute).
+ *
  * One-time setup (see the setup guide):
  *   - Paste this whole file into a new Apps Script project.
  *   - Choose the function "setup" and click Run. Approve the permissions.
@@ -25,7 +32,6 @@
  *   - Copy the Web app URL (ends in /exec) into assets/test-config.js on the website.
  *
  * Optional (Project Settings > Script properties):
- *   STUDENT_CODES   comma-separated codes, e.g.  amy01, ben02  (leave empty to accept any name)
  *   REPO_RAW        only if the website repository moves
  */
 
@@ -34,6 +40,9 @@ var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
 var HEADER = ['Submitted', 'Student', 'Score', 'Out of', 'Percent'];
 var PROPS = PropertiesService.getScriptProperties();
+var ROSTER_HEADER = ['Code', 'Student name', 'Courses', 'Active', 'Notes'];
+var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';     // no I, L, O, 0, 1: easy to read aloud
+var REJECT_ALERT = 50;                                   // email a warning after this many wrong codes in a day
 
 /* ===================== functions to run from the editor ===================== */
 
@@ -46,6 +55,8 @@ function setup() {
     c.weeks.forEach(function (title, i) { tabFor_(ss, i + 1, title); });
     Logger.log(c.title + ' (' + c.weeks.length + ' weeks): ' + ss.getUrl());
   });
+  var roster = roster_(courses);
+  Logger.log('Student roster (private, only you can open it): ' + roster.getUrl());
   Logger.log('Spreadsheets are in the Drive folder "Quiz results": ' + folder_().getUrl());
   Logger.log('Worksheet emails go to: ' + recipients_(s).join(', ') + (yes_(s.EMAIL_WORKSHEETS) ? '' : '  (EMAIL_WORKSHEETS=no, so none are sent)'));
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
@@ -58,6 +69,8 @@ function reloadSettings() {
     var ssId = PROPS.getProperty('SS_' + id);
     if (ssId) share_(SpreadsheetApp.openById(ssId), id, s);
   });
+  roster_(courses);
+  CacheService.getScriptCache().remove('roster');
   Logger.log('Settings now: ' + JSON.stringify(s));
   Logger.log('Courses: ' + Object.keys(courses).join(', '));
 }
@@ -65,9 +78,28 @@ function reloadSettings() {
 /* Sends a sample submission (Week 1 of the first course): adds a "Sample Student" row and emails you. */
 function sendTestEmail() {
   var courses = courses_(false), id = Object.keys(courses)[0];
-  var r = handle_({ course: id, week: 1, student: 'Sample Student', code: '', studio: "Vicky's Piano Studio",
+  var r = handle_({ course: id, week: 1, code: '', studio: "Vicky's Piano Studio",
     answers: [{ question: 'Sample question 1', given: 'A', correct: 'A' }, { question: 'Sample question 2', given: 'B', correct: 'C' }] }, true);
   Logger.log(JSON.stringify(r));
+}
+
+/* Fills in a random code (and Active = yes) for every roster row that has a name but no code. */
+function generateCodes() {
+  var sh = roster_(courses_(false)).getSheetByName('Roster'), values = sh.getDataRange().getValues();
+  var col = rosterCols_(values[0]), used = {}, made = 0;
+  values.slice(1).forEach(function (r) { var c = normCode_(r[col.code]); if (c) used[c] = 1; });
+  for (var i = 1; i < values.length; i++) {
+    var name = String(values[i][col.name] || '').trim();
+    if (!name || String(values[i][col.code] || '').trim()) continue;
+    var code;
+    do { code = randomCode_(); } while (used[normCode_(code)]);
+    used[normCode_(code)] = 1;
+    sh.getRange(i + 1, col.code + 1).setValue(code);
+    if (!String(values[i][col.active] || '').trim()) sh.getRange(i + 1, col.active + 1).setValue('yes');
+    made++;
+  }
+  CacheService.getScriptCache().remove('roster');
+  Logger.log(made ? made + ' new code(s) added. Give each student their code.' : 'Every student with a name already has a code.');
 }
 
 /* ===================== web app ===================== */
@@ -88,21 +120,26 @@ function doPost(e) {
 function handle_(d, isSample) {
   if (d.website) return { ok: true };                       // hidden field filled in = a bot
   var clean = function (v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').slice(0, n || 300); };
-  var student = clean(d.student, 60).trim(), code = clean(d.code, 30).trim();
-  if (!student) return { ok: false, error: 'Missing name.' };
-  if (/^[=+\-@]/.test(student)) student = "'" + student;    // never let a name run as a spreadsheet formula
-
-  var codes = (PROPS.getProperty('STUDENT_CODES') || '').split(',')
-    .map(function (c) { return c.trim().toLowerCase(); }).filter(String);
-  if (codes.length && codes.indexOf(code.toLowerCase()) < 0) return { ok: false, error: 'code' };
-
   var courses = courses_(false), courseId = clean(d.course, 60), course = courses[courseId];
   if (!course) return { ok: false, error: 'Unknown course.' };
+
+  /* who is it? the roster decides; the website only sends the code */
+  var student, code = '';
+  if (isSample) {
+    student = 'Sample Student';
+  } else {
+    var entry = rosterLookup_(d.code);
+    if (!entry) { rejected_(); return { ok: false, error: 'code' }; }
+    if (!entry.active) { rejected_(); return { ok: false, error: 'inactive' }; }
+    if (entry.courses && entry.courses.indexOf(courseId) < 0) return { ok: false, error: 'course' };
+    student = entry.name; code = entry.code;
+  }
+  if (/^[=+\-@]/.test(student)) student = "'" + student;    // never let a name run as a spreadsheet formula
   var week = parseInt(d.week, 10);
   if (!(week >= 1 && week <= course.weeks.length)) return { ok: false, error: 'Unknown week.' };
 
   var cache = CacheService.getScriptCache(), key = 'sub:' + courseId + ':' + week + ':' + student.toLowerCase();
-  if (!isSample && cache.get(key)) return { ok: true, duplicate: true };   // same student, same quiz, within 60s
+  if (!isSample && cache.get(key)) return { ok: true, duplicate: true, student: student.replace(/^'/, '') };   // same student, same quiz, within 60s
 
   var answers = (Array.isArray(d.answers) ? d.answers : []).slice(0, MAX_ANSWERS).map(function (a, i) {
     var given = clean(a.given), correct = clean(a.correct);
@@ -145,7 +182,7 @@ function handle_(d, isSample) {
     }
   }
   if (!isSample) cache.put(key, '1', 60);
-  return { ok: true, score: score, total: total };
+  return { ok: true, score: score, total: total, student: student.replace(/^'/, '') };
 }
 
 /* ===================== spreadsheets ===================== */
@@ -207,6 +244,87 @@ function folder_() {
   var f = DriveApp.createFolder('Quiz results');
   PROPS.setProperty('FOLDER_ID', f.getId());
   return f;
+}
+
+/* ===================== student roster ===================== */
+
+/* Opens (or creates) the private roster spreadsheet and refreshes its "Course IDs" tab. */
+function roster_(courses) {
+  var id = PROPS.getProperty('ROSTER_ID'), ss = null;
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (!ss) {
+    ss = SpreadsheetApp.create('Quiz roster (private)');
+    PROPS.setProperty('ROSTER_ID', ss.getId());
+    try { DriveApp.getFileById(ss.getId()).moveTo(folder_()); } catch (e) { console.warn(e); }
+    var sh = ss.getSheets()[0];
+    sh.setName('Roster');
+    sh.getRange(1, 1, 1, ROSTER_HEADER.length).setValues([ROSTER_HEADER]).setFontWeight('bold').setBackground('#f1efea');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 110); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 320); sh.setColumnWidth(4, 70); sh.setColumnWidth(5, 240);
+    sh.getRange('A2:A').setNumberFormat('@');
+    sh.getRange('D2:D').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['yes', 'no'], true).setAllowInvalid(false).build());
+    sh.getRange('A1').setNote('Leave empty for new students, then run "generateCodes" in Apps Script.');
+    sh.getRange('C1').setNote('Course IDs the student may submit quizzes for, separated by commas (see the "Course IDs" tab). Empty or "all" = every course.');
+    sh.getRange('D1').setNote('yes = can submit. no = paused / left the course.');
+  }
+  var ref = ss.getSheetByName('Course IDs') || ss.insertSheet('Course IDs');
+  ref.clear();
+  var rows = [['Course ID (use in the Courses column)', 'Course', 'Weeks']].concat(
+    Object.keys(courses || {}).map(function (k) { return [k, courses[k].title, courses[k].weeks.length]; }));
+  ref.getRange(1, 1, rows.length, 3).setValues(rows);
+  ref.getRange(1, 1, 1, 3).setFontWeight('bold');
+  return ss;
+}
+
+/* Returns {code, name, courses|null, active} for a code, or null. Cached for a minute. */
+function rosterLookup_(raw) {
+  var want = normCode_(raw);
+  if (!want) return null;
+  var cache = CacheService.getScriptCache(), list = null, hit = cache.get('roster');
+  if (hit) list = JSON.parse(hit);
+  else {
+    var id = PROPS.getProperty('ROSTER_ID');
+    if (!id) return null;
+    var values = SpreadsheetApp.openById(id).getSheetByName('Roster').getDataRange().getValues(), col = rosterCols_(values[0]);
+    list = values.slice(1).map(function (r) {
+      var cs = String(r[col.courses] || '').toLowerCase().split(/[\s,;]+/).filter(String);
+      return { code: normCode_(r[col.code]), name: String(r[col.name] || '').trim(),
+               courses: (!cs.length || cs.indexOf('all') >= 0) ? null : cs,
+               active: !/^(no|n|false|0|inactive|left)$/i.test(String(r[col.active] || '').trim()) };
+    }).filter(function (e) { return e.code && e.name; });
+    var json = JSON.stringify(list);
+    if (json.length < 90000) cache.put('roster', json, 60);
+  }
+  for (var i = 0; i < list.length; i++) if (list[i].code === want) return list[i];
+  return null;
+}
+
+function rosterCols_(header) {
+  var h = header.map(function (x) { return String(x).trim().toLowerCase(); });
+  var at = function (name, fallback) { var i = h.indexOf(name); return i >= 0 ? i : fallback; };
+  return { code: at('code', 0), name: at('student name', 1), courses: at('courses', 2), active: at('active', 3) };
+}
+
+function normCode_(v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
+function randomCode_() {
+  var b = Utilities.getUuid().replace(/-/g, ''), out = '';
+  for (var i = 0; out.length < 6; i += 2) out += CODE_CHARS.charAt(parseInt(b.substr(i % 30, 2), 16) % CODE_CHARS.length);
+  return out.slice(0, 3) + '-' + out.slice(3);
+}
+
+/* Counts wrong or paused codes; emails one warning when a day's count reaches REJECT_ALERT. */
+function rejected_() {
+  try {
+    var key = 'REJ_' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMdd'), n = +(PROPS.getProperty(key) || 0) + 1;
+    PROPS.setProperty(key, String(n));
+    if (n === REJECT_ALERT) {
+      MailApp.sendEmail(recipients_(settings_(false)).join(','), 'Courseware quizzes: many wrong student codes today',
+        n + ' quiz submissions were rejected today because of a wrong or paused student code. ' +
+        'If your students are not having trouble, someone may be trying to guess codes. ' +
+        'Codes are random, so guessing is very unlikely to work, but you can give students new codes with "generateCodes" if you are worried.');
+    }
+  } catch (e) { console.warn(e); }
 }
 
 /* ===================== settings and course list from GitHub ===================== */

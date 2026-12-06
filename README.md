@@ -25,6 +25,8 @@ Every week ends with an 18-question quiz. When a student types their name and pr
 
 Students can also save their own worksheet as a PDF.
 
+**Student codes and the roster.** Students type a personal code instead of their name (`askForCode: true` in `assets/test-config.js`). The script checks it against the private **"Quiz roster (private)"** spreadsheet in the teacher's Google Drive (columns: Code, Student name, Courses, Active, Notes). Only an active code enrolled in that course is accepted, and the name in the results comes from the roster. Run `generateCodes` in Apps Script to create codes for new rows; set Active to `no` or delete the row when a student leaves. Codes and names are never stored in this repository.
+
 **Settings: `config/settings.env`.** Who receives the emails (`RESULTS_EMAIL`), who can edit the spreadsheets (`SHARE_SHEETS_WITH`), whether to email at all (`EMAIL_WORKSHEETS`), and the time zone. The script reads this file from GitHub, so edits apply within about 10 minutes without redeploying. The spreadsheets themselves live in the Drive of the Google account that ran the script's setup. This repo is public: never put passwords or student data in that file.
 
 - One-time setup: follow `apps-script/setup-guide-zh.pdf` (Chinese, about 10 minutes). The script itself is `apps-script/Code.gs`.
