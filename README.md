@@ -18,7 +18,14 @@ Interactive course materials, hosted with GitHub Pages at **https://vickyspianos
 
 ## Weekly quizzes and emailed results
 
-Every week ends with an 18-question quiz. When a student types their name and presses **Submit**, they see their score at once, and `assets/quiz-bridge.js` emails you the marked worksheet (PDF + HTML attachments) and logs it in a Google Sheet. Students can also save their own worksheet as a PDF.
+Every week ends with an 18-question quiz. When a student types their name and presses **Submit**, they see their score at once, and `assets/quiz-bridge.js` sends the result to a Google Apps Script (`apps-script/Code.gs`), which:
+
+- adds a row (Submitted, Student, Score, Out of, Percent) to that course's spreadsheet, in that week's tab: **one spreadsheet per course, one tab per week**, every attempt kept;
+- emails the marked worksheet (PDF + HTML attachments).
+
+Students can also save their own worksheet as a PDF.
+
+**Settings: `config/settings.env`.** Who receives the emails (`RESULTS_EMAIL`), who can edit the spreadsheets (`SHARE_SHEETS_WITH`), whether to email at all (`EMAIL_WORKSHEETS`), and the time zone. The script reads this file from GitHub, so edits apply within about 10 minutes without redeploying. The spreadsheets themselves live in the Drive of the Google account that ran the script's setup. This repo is public: never put passwords or student data in that file.
 
 - One-time setup: follow `apps-script/setup-guide-zh.pdf` (Chinese, about 10 minutes). The script itself is `apps-script/Code.gs`.
 - After deploying, paste the Web app URL into `assets/test-config.js`.
@@ -64,6 +71,7 @@ The Courses page lets students pick a course; each course has its own page at `c
 | `assets/test-config.js` | Where quiz results are sent (paste your Web app URL here) |
 | `assets/quiz-bridge.js`, `assets/worksheet.js` | Sends quiz results, and the worksheet layout |
 | `apps-script/` | Google Apps Script code and the setup guide |
+| `config/settings.env` | Where quiz results go (email, spreadsheet sharing) |
 | `.nojekyll` | Tells GitHub to serve the files as they are |
 
 ---
