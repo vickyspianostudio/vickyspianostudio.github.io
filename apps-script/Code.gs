@@ -20,7 +20,7 @@
  *
  * Students: the private "Quiz roster" spreadsheet (created by setup, in your Drive)
  * lists who may submit. One row per student:
- *   Code | Student name | Courses | Active
+ *   Code | Student name | Courses | Active   (Courses: dropdown of course names, or All courses)
  * Only an active code enrolled in that course is accepted, and the name in the
  * results comes from the roster. Run "generateCodes" to fill in codes for new rows.
  * Removing a student: set Active to "no" or delete the row (takes effect within a minute).
@@ -35,7 +35,7 @@
  *   REPO_RAW        only if the website repository moves
  */
 
-var VERSION = '2026-12-06 roster';
+var VERSION = '2026-12-06 roster + course dropdown';
 var REPO_RAW_DEFAULT = 'https://raw.githubusercontent.com/vickyspianostudio/vickyspianostudio.github.io/main/';
 var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
@@ -43,6 +43,7 @@ var HEADER = ['Submitted', 'Student', 'Score', 'Out of', 'Percent'];
 var PROPS = PropertiesService.getScriptProperties();
 var ROSTER_HEADER = ['Code', 'Student name', 'Courses', 'Active', 'Notes'];
 var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';     // no I, L, O, 0, 1: easy to read aloud
+var ALL_COURSES = 'All courses';
 var REJECT_ALERT = 50;                                   // email a warning after this many wrong codes in a day
 
 /* ===================== functions to run from the editor ===================== */
@@ -266,15 +267,30 @@ function roster_(courses) {
     sh.getRange('A2:A').setNumberFormat('@');
     sh.getRange('D2:D').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['yes', 'no'], true).setAllowInvalid(false).build());
     sh.getRange('A1').setNote('Leave empty for new students, then run "generateCodes" in Apps Script.');
-    sh.getRange('C1').setNote('Course IDs the student may submit quizzes for, separated by commas (see the "Course IDs" tab). Empty or "all" = every course.');
     sh.getRange('D1').setNote('yes = can submit. no = paused / left the course.');
   }
-  var ref = ss.getSheetByName('Course IDs') || ss.insertSheet('Course IDs');
+
+  /* "Courses" tab: the list the Courses dropdown offers (refreshed on every setup / reloadSettings) */
+  var ref = ss.getSheetByName('Courses') || ss.getSheetByName('Course IDs') || ss.insertSheet('Courses');
+  ref.setName('Courses');
   ref.clear();
-  var rows = [['Course ID (use in the Courses column)', 'Course', 'Weeks']].concat(
-    Object.keys(courses || {}).map(function (k) { return [k, courses[k].title, courses[k].weeks.length]; }));
+  var rows = [['Course (shown in the dropdown)', 'Course ID', 'Weeks'], [ALL_COURSES, 'all', '']].concat(
+    Object.keys(courses || {}).map(function (k) { return [courses[k].title, k, courses[k].weeks.length]; }));
   ref.getRange(1, 1, rows.length, 3).setValues(rows);
   ref.getRange(1, 1, 1, 3).setFontWeight('bold');
+  ref.setColumnWidth(1, 300);
+
+  /* Courses column dropdown: added once, then left alone so your "Allow multiple selections" setting stays */
+  var roster = ss.getSheetByName('Roster'), col = roster.getRange('C2:C');
+  roster.getRange('C1').setNote('Pick the courses this student may submit quizzes for (or All courses). ' +
+    'Several courses: in Data > Data validation, set this rule to Display style "Chip" and tick "Allow multiple selections".');
+  if (!roster.getRange('C2').getDataValidation()) {
+    col.setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInRange(ref.getRange('A2:A200'), true)
+      .setAllowInvalid(true)
+      .setHelpText('Choose from the list. Several courses are allowed once "Allow multiple selections" is ticked.')
+      .build());
+  }
   return ss;
 }
 
@@ -288,10 +304,14 @@ function rosterLookup_(raw) {
     var id = PROPS.getProperty('ROSTER_ID');
     if (!id) return null;
     var values = SpreadsheetApp.openById(id).getSheetByName('Roster').getDataRange().getValues(), col = rosterCols_(values[0]);
+    var byName = {}, cmap = courses_(false);
+    Object.keys(cmap).forEach(function (k) { byName[key_(k)] = k; byName[key_(cmap[k].title)] = k; });
     list = values.slice(1).map(function (r) {
-      var cs = String(r[col.courses] || '').toLowerCase().split(/[\s,;]+/).filter(String);
+      var raw = String(r[col.courses] || '').split(/[,;\n]+/).map(key_).filter(String);
+      var all = !raw.length || raw.some(function (t) { return t === 'all' || t === key_(ALL_COURSES); });
+      var cs = raw.map(function (t) { return byName[t] || t; });
       return { code: normCode_(r[col.code]), name: String(r[col.name] || '').trim(),
-               courses: (!cs.length || cs.indexOf('all') >= 0) ? null : cs,
+               courses: all ? null : cs,
                active: !/^(no|n|false|0|inactive|left)$/i.test(String(r[col.active] || '').trim()) };
     }).filter(function (e) { return e.code && e.name; });
     var json = JSON.stringify(list);
@@ -306,6 +326,8 @@ function rosterCols_(header) {
   var at = function (name, fallback) { var i = h.indexOf(name); return i >= 0 ? i : fallback; };
   return { code: at('code', 0), name: at('student name', 1), courses: at('courses', 2), active: at('active', 3) };
 }
+
+function key_(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim(); }
 
 function normCode_(v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 
