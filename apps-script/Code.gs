@@ -38,7 +38,7 @@
  *   REPO_RAW        only if the website repository moves
  */
 
-var VERSION = '2026-12-06 settings tab';
+var VERSION = '2026-12-06 settings tab, no Drive access';
 var REPO_RAW_DEFAULT = 'https://raw.githubusercontent.com/vickyspianostudio/vickyspianostudio.github.io/main/';
 var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
@@ -71,7 +71,6 @@ function setup() {
   rosterTrigger_(roster);
   fillCodes_(roster.getSheetByName('Roster'));
   Logger.log('Automatic student codes: on. Type a student name in the roster and a code appears.');
-  Logger.log('Spreadsheets are in the Drive folder "Quiz results": ' + folder_().getUrl());
   Logger.log('Worksheet emails go to: ' + recipients_(s).join(', ') + (yes_(s.EMAIL_WORKSHEETS) ? '' : '  (EMAIL_WORKSHEETS=no, so none are sent)'));
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
   Logger.log('Quiz roster (private), with the Settings tab: ' + roster.getUrl());
@@ -234,7 +233,6 @@ function spreadsheetFor_(id, course, s) {
   if (!ss) {
     ss = SpreadsheetApp.create('Quiz results · ' + course.title);
     PROPS.setProperty('SS_' + id, ss.getId());
-    try { DriveApp.getFileById(ss.getId()).moveTo(folder_()); } catch (e) { console.warn(e); }
     var first = ss.getSheets()[0];
     tabFor_(ss, 1, course.weeks[0]);
     if (ss.getSheets().length > 1) ss.deleteSheet(first);
@@ -287,18 +285,12 @@ function syncSharing_(s) {
       if (e === me || e === owner || has[e] === 'editor') return;
       try { ss.addEditor(e); added[e] = 1; } catch (err) { problems.push('could not share ' + ss.getName() + ' with ' + e + ': ' + err); }
     });
-    try {
-      var f = DriveApp.getFileById(ss.getId());
-      if (f.getSharingAccess() !== DriveApp.Access.PRIVATE) {
-        f.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
-        problems.push('turned off "anyone with the link" access on ' + ss.getName());
-      }
-    } catch (err) { problems.push('could not check link sharing on ' + ss.getName() + ': ' + err); }
   });
   Logger.log('Results spreadsheets can be opened by: you' + (want.filter(function (e) { return e !== me; }).length ? ', ' + want.filter(function (e) { return e !== me; }).join(', ') : ' only'));
   if (Object.keys(added).length) Logger.log('Access added: ' + Object.keys(added).join(', '));
   if (Object.keys(removed).length) Logger.log('Access removed: ' + Object.keys(removed).join(', '));
   problems.forEach(function (p) { Logger.log('Note: ' + p); });
+  Logger.log('Reminder: in each spreadsheet\'s Share menu, keep "General access" set to Restricted (the script cannot check this).');
   var rid = PROPS.getProperty('ROSTER_ID');
   if (rid) {
     try {
@@ -307,14 +299,6 @@ function syncSharing_(s) {
       if (others.length) Logger.log('Warning: your private roster (student codes and settings) is also shared with ' + others.join(', ') + '. Remove them in its Share menu unless that is intended.');
     } catch (e) {}
   }
-}
-
-function folder_() {
-  var id = PROPS.getProperty('FOLDER_ID');
-  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  var f = DriveApp.createFolder('Quiz results');
-  PROPS.setProperty('FOLDER_ID', f.getId());
-  return f;
 }
 
 /* ===================== student roster ===================== */
@@ -326,7 +310,6 @@ function roster_(courses) {
   if (!ss) {
     ss = SpreadsheetApp.create('Quiz roster (private)');
     PROPS.setProperty('ROSTER_ID', ss.getId());
-    try { DriveApp.getFileById(ss.getId()).moveTo(folder_()); } catch (e) { console.warn(e); }
     var sh = ss.getSheets()[0];
     sh.setName('Roster');
     sh.getRange(1, 1, 1, ROSTER_HEADER.length).setValues([ROSTER_HEADER]).setFontWeight('bold').setBackground('#f1efea');
