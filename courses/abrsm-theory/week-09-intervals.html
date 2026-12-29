@@ -134,7 +134,8 @@ input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;
 <section class="band"><div class="wrap">
   <div class="card">
     <h2>This week's homework</h2>
-    <p class="note-s" style="margin-top:12px">Next week: augmented and diminished intervals, intervals on any note, enharmonic traps and compound intervals.</p>
+    <div id="homework"></div>
+    <p class="note-s" style="margin-top:16px">Next week: augmented and diminished intervals, intervals on any note, enharmonic traps and compound intervals.</p>
   </div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -262,5 +263,96 @@ courseMap(9,{"1": "week-01-rhythm.html", "2": "week-02-compound-time.html", "3":
 <script src="../../assets/worksheet.js"></script>
 <script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory Levels 1 to 5", "week": 9, "title": "Intervals: counting the number and naming the quality"};</script>
 <script src="../../assets/quiz-bridge.js"></script>
+<script>
+window.HOMEWORK = {
+ "course": "abrsm-theory",
+ "week": 9,
+ "groups": [
+  {
+   "title": "Interval numbers",
+   "items": [
+    {
+     "book": 1,
+     "ex": "1",
+     "page": "40",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "2, 3",
+     "page": "41",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "4, 5",
+     "page": "42",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "6",
+     "page": "43",
+     "note": "in melodies"
+    }
+   ]
+  },
+  {
+   "title": "Major, minor and perfect intervals",
+   "items": [
+    {
+     "book": 2,
+     "ex": "1",
+     "page": "35",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "2, 3",
+     "page": "36",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "4",
+     "page": "37",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "1",
+     "page": "38",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "2",
+     "page": "39",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "3, 4",
+     "page": "40",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "5",
+     "page": "41",
+     "note": ""
+    },
+    {
+     "book": 4,
+     "ex": "1",
+     "page": "39",
+     "note": "minor 2nds"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>

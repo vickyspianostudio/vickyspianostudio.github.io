@@ -123,7 +123,8 @@ input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;
 <section class="band"><div class="wrap">
   <div class="card">
     <h2>This week's homework</h2>
-    <p class="note-s" style="margin-top:12px">Next week: the primary chords I, IV and V, the supertonic chord II, and inversions.</p>
+    <div id="homework"></div>
+    <p class="note-s" style="margin-top:16px">Next week: the primary chords I, IV and V, the supertonic chord II, and inversions.</p>
   </div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -251,5 +252,67 @@ courseMap(11,{"1": "week-01-rhythm.html", "2": "week-02-compound-time.html", "3"
 <script src="../../assets/worksheet.js"></script>
 <script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory Levels 1 to 5", "week": 11, "title": "The tonic triad: your first chord"};</script>
 <script src="../../assets/quiz-bridge.js"></script>
+<script>
+window.HOMEWORK = {
+ "course": "abrsm-theory",
+ "week": 11,
+ "groups": [
+  {
+   "title": "Tonic triads",
+   "items": [
+    {
+     "book": 1,
+     "ex": "1, 2",
+     "page": "44",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "3, 4",
+     "page": "45",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "1",
+     "page": "38",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "2",
+     "page": "39",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "1",
+     "page": "42",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "2, 3",
+     "page": "43",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "4",
+     "page": "44",
+     "note": ""
+    },
+    {
+     "book": 4,
+     "ex": "1",
+     "page": "47",
+     "note": "new keys"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>
