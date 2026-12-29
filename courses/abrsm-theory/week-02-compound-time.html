@@ -165,7 +165,8 @@ input[type=text]{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;
 <section class="band"><div class="wrap">
   <div class="card">
     <h2>This week's homework</h2>
-    <p class="note-s" style="margin-top:12px">Next week: irregular time signatures (5/4, 7/8), quintuplets and sextuplets, and rewriting rhythms by doubling and halving.</p>
+    <div id="homework"></div>
+    <p class="note-s" style="margin-top:16px">Next week: irregular time signatures (5/4, 7/8), quintuplets and sextuplets, and rewriting rhythms by doubling and halving.</p>
   </div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -322,5 +323,255 @@ courseMap(2,{"1": "week-01-rhythm.html", "2": "week-02-compound-time.html", "3":
 <script src="../../assets/worksheet.js"></script>
 <script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory Levels 1 to 5", "week": 2, "title": "Grouping notes, double dots, triplets and compound time"};</script>
 <script src="../../assets/quiz-bridge.js"></script>
+<script>
+window.HOMEWORK = {
+ "course": "abrsm-theory",
+ "week": 2,
+ "groups": [
+  {
+   "title": "Double-dotted notes and rests",
+   "items": [
+    {
+     "book": 4,
+     "ex": "4, 5",
+     "page": "3",
+     "note": ""
+    },
+    {
+     "book": 4,
+     "ex": "6",
+     "page": "4",
+     "note": "adding rests"
+    },
+    {
+     "book": 4,
+     "ex": "7",
+     "page": "4",
+     "note": "bar-lines"
+    }
+   ]
+  },
+  {
+   "title": "Grouping notes and rests",
+   "items": [
+    {
+     "book": 1,
+     "ex": "4",
+     "page": "15",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "9",
+     "page": "27",
+     "note": "dotted notes"
+    },
+    {
+     "book": 2,
+     "ex": "1",
+     "page": "19",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "2",
+     "page": "20",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "3",
+     "page": "21–22",
+     "note": "rests"
+    },
+    {
+     "book": 2,
+     "ex": "4",
+     "page": "22",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "5",
+     "page": "23",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "10",
+     "page": "8",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "11, 12",
+     "page": "9",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "7, 8",
+     "page": "16",
+     "note": "compound time"
+    },
+    {
+     "book": 4,
+     "ex": "9",
+     "page": "14",
+     "note": "rests"
+    },
+    {
+     "book": 4,
+     "ex": "10",
+     "page": "15",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "title": "Compound time signatures",
+   "items": [
+    {
+     "book": 3,
+     "ex": "9",
+     "page": "7",
+     "note": "duple, triple, quadruple"
+    },
+    {
+     "book": 3,
+     "ex": "1, 2",
+     "page": "12",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "3, 4",
+     "page": "13",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "5",
+     "page": "14",
+     "note": "some start on an upbeat"
+    },
+    {
+     "book": 3,
+     "ex": "6",
+     "page": "16",
+     "note": "bar-lines"
+    },
+    {
+     "book": 3,
+     "ex": "9",
+     "page": "17",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "10",
+     "page": "18",
+     "note": "6/8 or 3/4"
+    },
+    {
+     "book": 4,
+     "ex": "3",
+     "page": "10",
+     "note": "6/16, 9/16, 12/16"
+    },
+    {
+     "book": 4,
+     "ex": "4, 5",
+     "page": "11",
+     "note": ""
+    },
+    {
+     "book": 4,
+     "ex": "6",
+     "page": "12",
+     "note": ""
+    },
+    {
+     "book": 4,
+     "ex": "7, 8",
+     "page": "13",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "title": "Triplets and duplets",
+   "items": [
+    {
+     "book": 2,
+     "ex": "1",
+     "page": "15",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "2, 3",
+     "page": "16",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "4",
+     "page": "17",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "3",
+     "page": "3",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "4",
+     "page": "3",
+     "note": "questions c–f"
+    },
+    {
+     "book": 3,
+     "ex": "7",
+     "page": "5",
+     "note": "bar-lines"
+    },
+    {
+     "book": 4,
+     "ex": "8",
+     "page": "5",
+     "note": "duplets"
+    },
+    {
+     "book": 4,
+     "ex": "9",
+     "page": "6",
+     "note": "simple and compound versions"
+    },
+    {
+     "book": 4,
+     "ex": "10",
+     "page": "7",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "title": "Starting on an upbeat",
+   "items": [
+    {
+     "book": 3,
+     "ex": "8",
+     "page": "6",
+     "note": ""
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>
