@@ -7,6 +7,9 @@
  *      (one spreadsheet per course, one tab per week; all attempts are kept)
  *   2. emails the marked worksheet (in the email body, plus PDF and HTML attachments)
  *
+ * When a student sends their homework progress (the ticks on a week's homework list),
+ * it adds a row to the "Homework" tab of that course's spreadsheet. No email is sent.
+ *
  * Settings live in the "Settings" tab of your private "Quiz roster" spreadsheet
  * (never on GitHub, so a GitHub break-in cannot redirect student results):
  *   RESULTS_EMAIL      who receives the worksheet emails
@@ -38,11 +41,14 @@
  *   REPO_RAW        only if the website repository moves
  */
 
-var VERSION = '2026-12-06 settings tab, no Drive access';
+var VERSION = '2026-12-28 homework progress';
 var REPO_RAW_DEFAULT = 'https://raw.githubusercontent.com/vickyspianostudio/vickyspianostudio.github.io/main/';
 var CACHE_SECONDS = 600;
 var MAX_ANSWERS = 100;
 var HEADER = ['Submitted', 'Student', 'Score', 'Out of', 'Percent'];
+var HW_TAB = 'Homework';
+var HW_HEADER = ['Submitted', 'Student', 'Week', 'Done', 'Out of', 'Percent', 'Not done yet'];
+var MAX_HW_ITEMS = 80;
 var PROPS = PropertiesService.getScriptProperties();
 var ROSTER_HEADER = ['Code', 'Student name', 'Courses', 'Active', 'Notes'];
 var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';     // no I, L, O, 0, 1: easy to read aloud
@@ -145,12 +151,13 @@ function rosterTrigger_(ss) {
 /* ===================== web app ===================== */
 
 function doGet() {
-  return json_({ ok: true, service: 'courseware quizzes' });
+  return json_({ ok: true, service: 'courseware quizzes', features: ['homework'] });
 }
 
 function doPost(e) {
   try {
-    return json_(handle_(JSON.parse(e.postData.contents), false));
+    var d = JSON.parse(e.postData.contents);
+    return json_(d && d.kind === 'homework' ? homework_(d) : handle_(d, false));
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'Could not read the submission.' });
@@ -223,6 +230,59 @@ function handle_(d, isSample) {
   }
   if (!isSample) cache.put(key, '1', 60);
   return { ok: true, score: score, total: total, student: student.replace(/^'/, '') };
+}
+
+/* Homework progress: one row in the course's "Homework" tab. No email (the teacher checks the tab). */
+function homework_(d) {
+  if (d.website) return { ok: true };
+  var clean = function (v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 120); };
+  var courses = courses_(false), courseId = clean(d.course, 60), course = courses[courseId];
+  if (!course) return { ok: false, error: 'Unknown course.' };
+  var week = parseInt(d.week, 10);
+  if (!(week >= 1 && week <= course.weeks.length)) return { ok: false, error: 'Unknown week.' };
+  var entry = rosterLookup_(d.code);
+  if (!entry) { rejected_(); return { ok: false, error: 'code' }; }
+  if (!entry.active) { rejected_(); return { ok: false, error: 'inactive' }; }
+  if (entry.courses && entry.courses.indexOf(courseId) < 0) return { ok: false, error: 'course' };
+  var student = entry.name, safe = function (t) { return /^[=+\-@]/.test(t) ? "'" + t : t; };
+
+  var items = (Array.isArray(d.items) ? d.items : []).slice(0, MAX_HW_ITEMS)
+    .map(function (it) { return { label: clean(it && it.label), done: !!(it && it.done) }; })
+    .filter(function (it) { return it.label; });
+  if (!items.length) return { ok: false, error: 'Nothing to send.' };
+  var done = items.filter(function (it) { return it.done; }).length, total = items.length;
+  var missing = items.filter(function (it) { return !it.done; }).map(function (it) { return it.label; }).join('; ');
+
+  var cache = CacheService.getScriptCache(), key = 'hw:' + courseId + ':' + week + ':' + student.toLowerCase() + ':' + done;
+  if (cache.get(key)) return { ok: true, duplicate: true, student: student, done: done, total: total };   // same send within 30s
+
+  var s = settings_(false), lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = homeworkTab_(spreadsheetFor_(courseId, course, s));
+    sh.appendRow([new Date(), safe(student), week, done, total, done / total, safe(missing || 'All done')]);
+  } finally {
+    lock.releaseLock();
+  }
+  cache.put(key, '1', 30);
+  return { ok: true, student: student, done: done, total: total };
+}
+
+function homeworkTab_(ss) {
+  var sh = ss.getSheetByName(HW_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(HW_TAB, ss.getSheets().length);
+  sh.getRange(1, 1, 1, HW_HEADER.length).setValues([HW_HEADER]).setFontWeight('bold').setBackground('#f1efea');
+  sh.setFrozenRows(1);
+  sh.getRange('A:A').setNumberFormat('yyyy-mm-dd h:mm am/pm');
+  sh.getRange('F:F').setNumberFormat('0%');
+  sh.setColumnWidth(1, 170); sh.setColumnWidth(2, 180); sh.setColumnWidth(3, 60); sh.setColumnWidth(7, 420);
+  var pct = sh.getRange('F2:F');
+  sh.setConditionalFormatRules([
+    SpreadsheetApp.newConditionalFormatRule().whenNumberLessThan(0.5).setBackground('#fde2dd').setRanges([pct]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenNumberEqualTo(1).setBackground('#dff2e6').setRanges([pct]).build()
+  ]);
+  return sh;
 }
 
 /* ===================== spreadsheets ===================== */
