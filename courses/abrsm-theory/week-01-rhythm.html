@@ -156,7 +156,8 @@ ul{padding-left:1.2em;margin:.2em 0}li{margin:.25em 0}
 <section class="band" style="padding-top:0"><div class="wrap" style="display:grid;gap:24px">
   <div class="card">
     <h2>This week's homework</h2>
-    <p class="note-s" style="margin-top:12px">Next week: double-dotted notes, grouping, compound time, triplets and duplets, starting on an upbeat.</p>
+    <div id="homework"></div>
+    <p class="note-s" style="margin-top:16px">Next week: double-dotted notes, grouping, compound time, triplets and duplets, starting on an upbeat.</p>
   </div>
 </div></section>
 
@@ -290,5 +291,209 @@ document.getElementById('weeks').innerHTML=W.map((w,i)=>{const n=i+1,t=`${n}. ${
 <script src="../../assets/worksheet.js"></script>
 <script>window.QUIZ_META={"course": "abrsm-theory", "courseTitle": "ABRSM Music Theory Levels 1 to 5", "week": 1, "title": "Basic rhythm and extreme time values"};</script>
 <script src="../../assets/quiz-bridge.js"></script>
+<script>
+window.HOMEWORK = {
+ "course": "abrsm-theory",
+ "week": 1,
+ "groups": [
+  {
+   "title": "Note & rest names and values",
+   "items": [
+    {
+     "book": 1,
+     "ex": "1, 2",
+     "page": "2",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "3",
+     "page": "3",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "1, 2",
+     "page": "13",
+     "note": "semiquaver"
+    },
+    {
+     "book": 1,
+     "ex": "5, 6",
+     "page": "16",
+     "note": "rests"
+    },
+    {
+     "book": 1,
+     "ex": "8",
+     "page": "17",
+     "note": "adding rests"
+    }
+   ]
+  },
+  {
+   "title": "Simple time signatures",
+   "items": [
+    {
+     "book": 1,
+     "ex": "4",
+     "page": "4",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "5",
+     "page": "5",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "6, 7",
+     "page": "6",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "8",
+     "page": "7",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "3",
+     "page": "14",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "4",
+     "page": "15",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "7",
+     "page": "17",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "9",
+     "page": "18",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "1, 2",
+     "page": "7",
+     "note": "minim beat"
+    },
+    {
+     "book": 2,
+     "ex": "3",
+     "page": "8",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "4",
+     "page": "9",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "5",
+     "page": "10",
+     "note": "3/8, quaver beat"
+    },
+    {
+     "book": 2,
+     "ex": "6",
+     "page": "11",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "title": "Extreme values, ties and dots",
+   "items": [
+    {
+     "book": 3,
+     "ex": "1",
+     "page": "1",
+     "note": "demisemiquaver"
+    },
+    {
+     "book": 3,
+     "ex": "2",
+     "page": "2",
+     "note": ""
+    },
+    {
+     "book": 3,
+     "ex": "4",
+     "page": "3",
+     "note": "questions a–b only"
+    },
+    {
+     "book": 3,
+     "ex": "5",
+     "page": "4",
+     "note": ""
+    },
+    {
+     "book": 4,
+     "ex": "1, 2",
+     "page": "1",
+     "note": "breve and breve rest"
+    },
+    {
+     "book": 1,
+     "ex": "1, 2",
+     "page": "24",
+     "note": "ties"
+    },
+    {
+     "book": 1,
+     "ex": "3",
+     "page": "25",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "4",
+     "page": "25",
+     "note": "dotted notes"
+    },
+    {
+     "book": 1,
+     "ex": "5, 6, 7",
+     "page": "26",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "8, 9",
+     "page": "27",
+     "note": ""
+    },
+    {
+     "book": 1,
+     "ex": "10",
+     "page": "28",
+     "note": ""
+    },
+    {
+     "book": 2,
+     "ex": "5, 6",
+     "page": "18",
+     "note": "dotted rests; includes triplets from Week 2"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="../../assets/homework.js"></script>
 </body>
 </html>
